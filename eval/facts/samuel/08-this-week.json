@@ -1,0 +1,32 @@
+{
+  "pack": "08-this-week",
+  "files": [
+    {"id": "quiz-9b", "path": "School/9B/week12/quiz3.md", "mtime": "2026-11-23T20:10:00", "kind": "doc", "title": "Quiz 3 (9B) draft",
+     "sections": [{"heading": "Questions", "body": "Q1 to Q4 on forces and pressure. Q4 is a pressure calculation on a dam wall."}]},
+    {"id": "sheet-9b", "path": "School/9B/week12/handout-9b.md", "mtime": "2026-11-23T19:30:00", "kind": "doc", "title": "Handout 9B, week 12",
+     "sections": [{"heading": "Task", "body": "Forces on a moving lift. Draw and label the forces, then calculate the resultant."}]},
+    {"id": "quiz-10a", "path": "School/10A/week12/quiz3.md", "mtime": "2026-11-05T10:00:00", "kind": "doc", "title": "Quiz 3 (10A) draft",
+     "sections": [{"heading": "Questions", "body": "Q1 to Q4 on energy stores and transfers."}]},
+    {"id": "sheet-10a", "path": "School/10A/week12/handout-10a.md", "mtime": "2026-11-24T19:40:00", "kind": "doc", "title": "Handout 10A, week 12",
+     "sections": [{"heading": "Task", "body": "Sort devices by energy store and label the transfers."}]},
+    {"id": "quiz-11c", "path": "School/11C/week12/quiz3.md", "mtime": "2026-11-05T10:00:00", "kind": "doc", "title": "Quiz 3 (11C) draft",
+     "sections": [{"heading": "Questions", "body": "Q1 to Q4 on waves and the electromagnetic spectrum."}]},
+    {"id": "sheet-11c", "path": "School/11C/week12/handout-11c.md", "mtime": "2026-11-25T19:30:00", "kind": "doc", "title": "Handout 11C, week 12",
+     "sections": [{"heading": "Task", "body": "Forces in a spring balance practical. Record the readings and plot the graph."}]},
+    {"id": "quiz-12a", "path": "School/12A/week12/quiz3.md", "mtime": "2026-11-05T10:00:00", "kind": "doc", "title": "Quiz 3 (12A) draft",
+     "sections": [{"heading": "Questions", "body": "Q1 to Q4 on circular motion and gravitation."}]},
+    {"id": "sheet-12a", "path": "School/12A/week12/handout-12a.md", "mtime": "2026-11-26T19:45:00", "kind": "doc", "title": "Handout 12A, week 12",
+     "sections": [{"heading": "Task", "body": "Forces in a banked bend. Draw the free body diagram and find the friction needed."}]}
+  ],
+  "events": [
+    {"t": "2026-11-23T19:30:00", "action": "save", "app": "TextEdit", "file": "sheet-9b"},
+    {"t": "2026-11-23T20:10:00", "action": "edit", "app": "TextEdit", "file": "quiz-9b"},
+    {"t": "2026-11-24T19:40:00", "action": "save", "app": "TextEdit", "file": "sheet-10a"},
+    {"t": "2026-11-25T19:30:00", "action": "save", "app": "TextEdit", "file": "sheet-11c"},
+    {"t": "2026-11-26T19:45:00", "action": "save", "app": "TextEdit", "file": "sheet-12a"}
+  ],
+  "cases": [
+    {"id": "samuel-week-02", "family": "vague", "query": "quiz 3", "now": "2026-11-24T09:00:00", "reason": "The last prep evening before now is Mon 23 Nov, which has an edit event on the 9B quiz at 20:10.", "expect": {"file": "quiz-9b"}},
+    {"id": "samuel-week-04", "family": "vague", "query": "11c worksheet on forcse", "now": "2026-11-26T09:00:00", "reason": "The 11C handout on forces was saved on Wed 25 Nov at 19:30. It is the only 11C file about forces. The other 11C worksheet is about waves.", "expect": {"file": "sheet-11c"}}
+  ]
+}

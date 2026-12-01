@@ -1,0 +1,104 @@
+{
+  "pack": "09-decoded",
+  "files": [
+    {"id": "lease", "path": "Documents/4b7e19d0c3a2.docx", "mtime": "2025-10-14T11:20:00", "kind": "doc",
+     "title": "New lease terms",
+     "sections": [
+       {"heading": "Rent", "body": "From 1 March 2026 the rent rises to CAD 1,865 a month, paid on the first of each month."},
+       {"heading": "Term", "body": "The new term runs twelve months and ends on 28 February 2027."},
+       {"heading": "Parking", "body": "Parking stall 14 is included at no charge."},
+       {"heading": "Pets", "body": "A cat is allowed with written approval from the landlord before 15 January 2026."},
+       {"heading": "Signing", "body": "Sign and return the form by 15 December 2025."}
+     ],
+     "facts": {"rent": "CAD 1,865 a month"}},
+    {"id": "kitchen", "path": "Documents/Volunteering/kitchen-shift-guide.docx", "mtime": "2025-11-03T18:45:00", "kind": "doc",
+     "title": "Community kitchen shift guide",
+     "sections": [
+       {"heading": "Arrival", "body": "Arrive at 16:30 for a 17:00 shift and sign in at the side door."},
+       {"heading": "Parking", "body": "Park on the side street, not in the hall lot, which is kept clear for deliveries."},
+       {"heading": "Allergies", "body": "Label every container with its allergens. Peanuts stay on the top shelf."},
+       {"heading": "Clean up", "body": "The last volunteer locks the walk-in fridge and signs the sheet on the wall."}
+     ]},
+    {"id": "trainplan", "path": "Documents/Training/half-marathon-plan.xlsx", "mtime": "2025-11-02T20:15:00", "kind": "table",
+     "header": ["Week", "Starts", "Long run", "Easy runs"],
+     "rows": [
+       ["Week 1", "2025-09-08", "10 km", "3 x 5 km"],
+       ["Week 2", "2025-09-15", "11 km", "3 x 5 km"],
+       ["Week 3", "2025-09-22", "12 km", "3 x 6 km"],
+       ["Week 4", "2025-09-29", "10 km", "3 x 5 km"],
+       ["Week 5", "2025-10-06", "14 km", "3 x 6 km"],
+       ["Week 6", "2025-10-13", "15 km", "3 x 6 km"],
+       ["Week 7", "2025-10-20", "16 km", "3 x 6 km"],
+       ["Week 8", "2025-10-27", "18 km", "3 x 6 km"]
+     ],
+     "facts": {"week-8-long": "18 km"}},
+    {"id": "carlog", "path": "Documents/Car/service-history.xlsx", "mtime": "2025-10-28T09:40:00", "kind": "table",
+     "header": ["Date", "Odometer", "Work done", "Shop", "Cost"],
+     "rows": [
+       ["2025-03-11", "58210 km", "Oil change", "Dartmouth Auto", "CAD 89.00"],
+       ["2025-06-02", "61475 km", "Tires rotated", "Dartmouth Auto", "CAD 45.00"],
+       ["2025-08-19", "63120 km", "Battery", "Bedford Power", "CAD 210.00"],
+       ["2025-10-27", "64880 km", "Brake pads, front", "Dartmouth Auto", "CAD 412.50"],
+       ["2025-10-27", "64880 km", "Wiper blades", "Dartmouth Auto", "CAD 38.00"]
+     ],
+     "facts": {"brake-cost": "CAD 412.50"}},
+    {"id": "router", "path": "Logs/home-router/router-2025-11.log.gz", "mtime": "2025-11-30T23:59:00", "kind": "text",
+     "content": "2025-11-20 07:01:12 wan link up\n2025-11-28 02:14:07 wan link down\n2025-11-28 02:14:48 wan link up after 41 seconds\n2025-11-30 23:58:10 config backup ok\n",
+     "facts": {"wan-outage": "41 seconds"}},
+    {"id": "bank", "path": "Downloads/export_1107.csv", "mtime": "2025-11-07T08:05:00", "kind": "table", "encoding": "utf-16",
+     "header": ["Date", "Description", "Amount", "Balance"],
+     "rows": [
+       ["2025-11-03", "Harbourside Dental", "-185.00", "2410.55"],
+       ["2025-11-04", "Grocery Hub", "-96.40", "2314.15"],
+       ["2025-11-05", "Payroll deposit", "2850.00", "5164.15"],
+       ["2025-11-06", "Transit pass", "-62.00", "5102.15"],
+       ["2025-11-06", "Bike shop", "-34.90", "5067.25"],
+       ["2025-11-07", "Coffee roasters", "-7.50", "5059.75"]
+     ]},
+    {"id": "catsit", "path": "Downloads/be51a0ff.zip", "mtime": "2025-11-24T17:30:00", "kind": "archive",
+     "members": [
+       {"path": "cat-sitter/feeding.txt", "content": "Feed Miso at 07:30 and 18:00. Use the blue scoop, not the red one.\nFresh water twice a day. Miso gets no treats after 20:00.\n"},
+       {"path": "cat-sitter/vet.txt", "content": "Vet: Riverside Animal Clinic, open weekdays until 17:00.\nIf Miso stops eating for a day, call the clinic before the weekend.\n"},
+       {"path": "cat-sitter/home.txt", "content": "The spare key hangs with the neighbour in unit 3.\nBins go out on Thursday night.\n"}
+     ]},
+    {"id": "recipe", "path": "Documents/Recipes/mamie-dishes.txt", "mtime": "2025-10-22T12:00:00", "kind": "doc",
+     "title": "Potage aux lentilles", "encoding": "latin-1",
+     "sections": [
+       {"heading": "Ingrédients", "body": "250 g de lentilles corail, 2 échalotes, 1 litre de bouillon, une carotte."},
+       {"heading": "Préparation", "body": "Faire revenir les échalotes, ajouter les lentilles et le bouillon, puis cuire 20 minutes."},
+       {"heading": "Service", "body": "Servir avec une cuillère de crème fraîche et du persil haché."},
+       {"heading": "Origine", "body": "Recette de ma grand-mère Hélène Lévesque."}
+     ]}
+  ],
+  "events": [
+    {"t": "2025-11-28T06:30:00", "action": "open", "app": "Text Editor", "file": "recipe"},
+    {"t": "2025-12-05T18:40:00", "action": "download", "app": "Browser", "file": "bank"},
+    {"t": "2025-12-09T07:50:00", "action": "edit", "app": "Excel", "file": "trainplan"}
+  ],
+  "cases": [
+    {"id": "ravi-dec-01", "family": "lookup", "query": "what monthly rent is on the new lease offer", "now": "2025-12-11T09:00:00",
+     "expect": {"file": "lease", "field": "rent"}},
+    {"id": "ravi-dec-02", "family": "lookup", "query": "what is the long run in week 8 of my trainig sheet", "now": "2025-12-11T09:00:00",
+     "expect": {"file": "trainplan", "field": "week-8-long"}},
+    {"id": "ravi-dec-03", "family": "lookup", "query": "what did the brake pds cost on the car", "now": "2025-12-11T09:00:00",
+     "expect": {"file": "carlog", "field": "brake-cost"}},
+    {"id": "ravi-dec-04", "family": "lookup", "query": "how long did the home internt drop in late november", "now": "2025-12-11T09:00:00",
+     "expect": {"file": "router", "field": "wan-outage"}},
+    {"id": "ravi-dec-05", "family": "lookup", "query": "which file has the dentist charge in it", "now": "2025-12-11T09:00:00",
+     "expect": {"file": "bank"}},
+    {"id": "ravi-dec-06", "family": "lookup", "query": "the recipe i saved from helene levesque", "now": "2025-12-11T09:00:00",
+     "expect": {"file": "recipe"}},
+    {"id": "ravi-dec-07", "family": "tie", "query": "the parking details i saved", "now": "2025-12-11T09:00:00",
+     "expect": {"any_of": ["lease", "kitchen"]}},
+    {"id": "ravi-dec-08", "family": "none", "query": "the car insurance papers", "now": "2025-12-11T09:00:00",
+     "expect": {"none": true}},
+    {"id": "ravi-dec-09", "family": "none", "query": "the passport renewal form", "now": "2025-12-11T09:00:00",
+     "expect": {"none": true}},
+    {"id": "ravi-dec-10", "family": "activity", "query": "the bank file i grabbed on friday", "now": "2025-12-08T09:00:00",
+     "reason": "The download event at 18:40 on Friday 5 Dec is for export_1107.csv, the bank file.", "expect": {"file": "bank"}},
+    {"id": "ravi-dec-11", "family": "activity", "query": "the training sheet i was editing on tuesday", "now": "2025-12-10T12:00:00",
+     "reason": "The edit at 07:50 on Tuesday 9 Dec is for half-marathon-plan.xlsx, the training sheet.", "expect": {"file": "trainplan"}},
+    {"id": "ravi-dec-12", "family": "vague", "query": "the spreadsheet", "now": "2025-12-11T08:00:00",
+     "reason": "half-marathon-plan.xlsx has the newest event on a spreadsheet, an edit at 07:50 on 9 Dec. service-history.xlsx has no event.", "expect": {"file": "trainplan"}}
+  ]
+}

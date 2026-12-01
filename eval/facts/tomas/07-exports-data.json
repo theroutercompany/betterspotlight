@@ -1,0 +1,60 @@
+{
+  "pack": "07-exports-data",
+  "files": [
+    {"id": "tk11", "path": "Work/Exports/tickets-export-2025-11.json", "mtime": "2025-11-25T07:30:00", "kind": "json",
+     "content": [
+       {"id": "TKT-4417", "status": "open", "assignee": "Ines Parr", "subject": "Reefer alarm at Doncaster"},
+       {"id": "TKT-4418", "status": "closed", "assignee": "Jonas Kell", "subject": "Dock 3 scanner offline"},
+       {"id": "TKT-4420", "status": "open", "assignee": "Marta Oyelaran", "subject": "Late parcel refund"}
+     ],
+     "facts": {"tkt-4417-assignee": "Ines Parr", "tkt-4420-assignee": "Marta Oyelaran"}},
+    {"id": "tk10", "path": "Work/Exports/tickets-export-2025-10.jsonl", "mtime": "2025-10-31T18:00:00", "kind": "json",
+     "content": [
+       {"id": "TKT-4390", "status": "closed", "assignee": "Helen Strand", "subject": "Mislabelled pallet"},
+       {"id": "TKT-4399", "status": "closed", "assignee": "Priya Nair", "subject": "Refund for damaged seal"}
+     ],
+     "facts": {"tkt-4390-assignee": "Helen Strand"}},
+    {"id": "ship", "path": "Work/Exports/shipments.sqlite", "mtime": "2025-11-25T08:00:00", "kind": "sqlite",
+     "tables": [{"name": "shipments", "columns": ["id", "origin", "destination", "status", "eta"],
+                 "rows": [["SHP-20411", "Leeds", "Rotterdam", "in transit", "2025-11-28"],
+                          ["SHP-20412", "Leeds", "Glasgow", "delivered", "2025-11-21"],
+                          ["SHP-20419", "Doncaster", "Antwerp", "customs hold", "2025-12-02"]]}],
+     "facts": {"shp-20411-dest": "Rotterdam", "shp-20419-status": "customs hold"}},
+    {"id": "late", "path": "Work/Exports/late-deliveries.csv", "mtime": "2025-11-24T18:00:00", "kind": "table",
+     "header": ["date", "shipment", "carrier", "days_late"],
+     "rows": [["2025-11-03", "SHP-20388", "Halvard Road Haulage", "2"],
+              ["2025-11-11", "SHP-20397", "Brightwater Cold Chain", "1"],
+              ["2025-11-18", "SHP-20406", "Halvard Road Haulage", "3"]],
+     "facts": {"late-shp-20406-carrier": "Halvard Road Haulage"}},
+    {"id": "late-old", "path": "Work/Exports/late-deliveries-old.csv", "mtime": "2025-10-15T09:00:00", "kind": "table",
+     "header": ["date", "shipment", "carrier", "days_late"],
+     "rows": [["2025-10-06", "SHP-20311", "Brightwater Cold Chain", "1"],
+              ["2025-10-14", "SHP-20322", "Halvard Road Haulage", "4"]]},
+    {"id": "ec91", "path": "Downloads/ec91d07a.json", "mtime": "2025-11-24T10:14:00", "kind": "json",
+     "content": {"export": "complaints", "range": "2025-11-17 to 2025-11-23",
+                 "rows": [{"ref": "CMP-118", "region": "Yorkshire", "summary": "Pallet damaged in transit"}]},
+     "facts": {"cmp-118-region": "Yorkshire"}},
+    {"id": "dash", "path": "Work/Exports/dashboard-config.jsonc", "mtime": "2025-09-30T12:00:00", "kind": "json",
+     "comments": ["Alert thresholds for the ops dashboard", "Hours for dwell, counts for late parcels"],
+     "content": {"dwell_alert_hours": 40, "late_alert_count": 5}}
+  ],
+  "events": [
+    {"t": "2025-11-22T14:00:00", "action": "open", "app": "DB Browser", "file": "ship"},
+    {"t": "2025-11-24T10:14:00", "action": "download", "app": "Safari", "file": "ec91"}
+  ],
+  "cases": [
+    {"id": "tomas-ticket-4417-lookup", "family": "lookup", "query": "who was given ticket 4417", "now": "2025-11-30T09:00:00",
+     "expect": {"file": "tk11", "field": "tkt-4417-assignee"}},
+    {"id": "tomas-parcel-20411-lookup", "family": "lookup", "query": "where parcel 20411 is headed", "now": "2025-11-30T09:00:00",
+     "expect": {"file": "ship", "field": "shp-20411-dest"}},
+    {"id": "tomas-missed-slot-tie", "family": "tie", "query": "the list of parcels that missed their slot", "now": "2025-11-30T09:00:00",
+     "expect": {"any_of": ["late", "late-old"]}},
+    {"id": "tomas-complaints-september-none", "family": "none", "query": "the complaints export for september", "now": "2025-11-30T09:00:00",
+     "expect": {"none": true}},
+    {"id": "tomas-monday-export-activity", "family": "activity", "query": "the export i downloaded on monday", "now": "2025-11-26T09:00:00",
+     "reason": "The only export downloaded on Monday 24 Nov is the complaints export, which has no name. The other download that day, a dock induction notice from Mail, is not an export.",
+     "expect": {"file": "ec91"}},
+    {"id": "tomas-parcel-db-open-verb", "family": "lookup", "verb": "open", "query": "open the parcles database", "now": "2025-11-30T09:00:00",
+     "expect": {"file": "ship"}}
+  ]
+}

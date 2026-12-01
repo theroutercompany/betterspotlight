@@ -1,0 +1,54 @@
+{
+  "pack": "05-logs-caches",
+  "files": [
+    {"id": "tp-log-mac", "path": "Developer/kiln-wt/texture-pack/build/mac-arm64-release/build-log.jsonl", "mtime": "2026-11-12T10:02:30", "kind": "json",
+     "content": [
+       {"ts": "2026-11-12T10:02:11", "level": "info", "step": "cook", "msg": "start"},
+       {"ts": "2026-11-12T10:02:19", "level": "error", "step": "ktx", "code": "E_KTX_BAD_MIP", "msg": "mip chain ends early"},
+       {"ts": "2026-11-12T10:02:20", "level": "info", "step": "cook", "msg": "stopped"}
+     ],
+     "facts": {"tp-mac-error-code": "E_KTX_BAD_MIP"}},
+    {"id": "tp-log-linux", "path": "Developer/kiln-wt/texture-pack/build/linux-x64-debug/build-log.jsonl", "mtime": "2026-11-13T15:30:05", "kind": "json",
+     "content": [
+       {"ts": "2026-11-13T15:30:00", "level": "error", "step": "pvr", "code": "E_PVR_HEADER", "msg": "bad header"},
+       {"ts": "2026-11-13T15:30:02", "level": "info", "step": "cook", "msg": "stopped"}
+     ],
+     "facts": {"tp-linux-error-code": "E_PVR_HEADER"}},
+    {"id": "tp-cache", "path": "Developer/kiln-wt/texture-pack/build/cache/7e02b9.sqlite", "mtime": "2026-11-12T10:03:00", "kind": "sqlite",
+     "tables": [{"name": "artifacts", "columns": ["key", "hash", "size"],
+                 "rows": [["ktx/albedo_01", "9e41c7d2ab", 412344], ["ktx/normal_02", "3bb0a1e7f4", 98211]]}],
+     "facts": {"tp-cache-hash": "9e41c7d2ab"}},
+    {"id": "tp-crash", "path": "Developer/kiln-wt/texture-pack/build/crash/crashes.db", "mtime": "2026-11-12T16:00:00", "kind": "sqlite",
+     "tables": [{"name": "crashes", "columns": ["id", "ts", "signal", "module"],
+                 "rows": [[1, "2026-11-12T16:00:00", "SIGSEGV", "ktx_mip_walk"], [2, "2026-11-11T09:14:00", "SIGABRT", "pvr_read"]]}],
+     "facts": {"tp-crash-signal": "SIGSEGV"}},
+    {"id": "tp-compile-db", "path": "Developer/kiln-wt/texture-pack/build/mac-arm64-release/compile_commands.json", "mtime": "2026-11-12T10:01:40", "kind": "json",
+     "content": [{"directory": "Developer/kiln-wt/texture-pack/build/mac-arm64-release", "command": "clang++ -I/opt/kiln/ktx/include -c ../src/ktx/mip_walk.cpp", "file": "../src/ktx/mip_walk.cpp"}],
+     "facts": {"tp-ktx-include": "-I/opt/kiln/ktx/include"}},
+    {"id": "tp-mip", "path": "Developer/kiln-wt/texture-pack/src/ktx/mip_walk.cpp", "mtime": "2026-11-12T11:30:00", "kind": "text",
+     "content": "// Walks the mip chain for KTX cooks\nvoid ktx_mip_walk(Chain& c) {\n    while (c.next()) c.emit();\n}\n"},
+    {"id": "tp-cmake", "path": "Developer/kiln-wt/texture-pack/CMakeLists.txt", "mtime": "2026-11-05T12:00:00", "kind": "text",
+     "content": "cmake_minimum_required(VERSION 3.28)\nproject(Texpack LANGUAGES CXX)\nadd_executable(Texpack src/ktx/mip_walk.cpp)\n"}
+  ],
+  "events": [
+    {"t": "2026-11-12T10:00:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset mac-arm64-release", "cwd": "Developer/kiln-wt/texture-pack", "outputs": ["tp-log-mac", "tp-compile-db"]},
+    {"t": "2026-11-12T11:30:00", "action": "edit", "app": "Zed", "file": "tp-mip"},
+    {"t": "2026-11-12T16:20:00", "action": "open", "app": "Console", "file": "tp-crash"},
+    {"t": "2026-11-13T15:29:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset linux-x64-debug", "cwd": "Developer/kiln-wt/texture-pack", "outputs": ["tp-log-linux"]}
+  ],
+  "cases": [
+    {"id": "ilya-tp-01", "family": "lookup", "query": "the error code in the mac texture cook log", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "tp-log-mac", "field": "tp-mac-error-code"}},
+    {"id": "ilya-tp-02", "family": "lookup", "query": "which hash is cached for the albedo texture", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "tp-cache", "field": "tp-cache-hash"}},
+    {"id": "ilya-tp-03", "family": "lookup", "query": "what signal did the latest texture crash report record", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "tp-crash", "field": "tp-crash-signal"}},
+    {"id": "ilya-tp-04", "family": "lookup", "query": "which include flag the ktx headrs get in the mac texture build", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "tp-compile-db", "field": "tp-ktx-include"}},
+    {"id": "ilya-tp-05", "family": "activity", "query": "the texture crash database i opened yesterday", "now": "2026-11-13T09:00:00",
+     "reason": "The open event of 12 Nov 16:20 in Console lists tp-crash. It is the only open event on 12 Nov in the home, so it is the crash database opened yesterday.",
+     "expect": {"file": "tp-crash"}},
+    {"id": "ilya-tp-06", "family": "none", "query": "texture build log from windows", "now": "2026-11-30T08:00:00",
+     "expect": {"none": true}}
+  ]
+}

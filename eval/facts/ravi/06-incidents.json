@@ -1,0 +1,61 @@
+{
+  "pack": "06-incidents",
+  "files": [
+    {"id": "oct-md", "path": "incidents/2025-10-08-feed-outage.md", "mtime": "2025-10-08T18:00:00", "kind": "doc",
+     "title": "Feed outage 8 Oct",
+     "sections": [
+       {"heading": "Summary", "body": "The puller stopped at 02:10 after the API token expired. Incident INC-4412."},
+       {"heading": "Fix", "body": "Token rotated by hand. A rotation job is in the backlog.", "at": 0.5}
+     ],
+     "facts": {"inc-number": "INC-4412"}},
+    {"id": "oct-pdf", "path": "incidents/exports/2025-10-08-feed-outage.pdf", "mtime": "2025-10-09T08:00:00", "kind": "doc",
+     "title": "Feed outage 8 Oct",
+     "sections": [
+       {"heading": "Summary", "body": "The puller stopped at 02:10 after the API token expired. Incident INC-4412."},
+       {"heading": "Fix", "body": "Token rotated by hand. A rotation job is in the backlog.", "at": 0.5}
+     ]},
+    {"id": "nov-md", "path": "incidents/2025-11-04-late-timetable.md", "mtime": "2025-11-04T19:10:00", "kind": "doc",
+     "title": "Late timetable publish",
+     "sections": [{"heading": "Summary", "body": "The timetable went out 40 minutes late because the stops file failed validation. Incident INC-4455."}],
+     "facts": {"inc-455": "INC-4455"}},
+    {"id": "runbook", "path": "runbooks/puller-operations.pdf", "mtime": "2025-09-15T10:00:00", "kind": "doc",
+     "title": "Puller operations",
+     "pages": 25,
+     "filler": [
+       "Check the queue depth before any change to the puller.",
+       "Record each change in the on-call log with the time and your initials.",
+       "Warehouse loads pause while the puller restarts, so tell the fares team first.",
+       "Keep the previous settings file until the new one has run once.",
+       "Escalate to the platform lead if the puller does not come back within ten minutes.",
+       "Do not change the puller during the morning timetable publish window."
+     ],
+     "sections": [{"heading": "Restart", "body": "On production, bounce the puller with: systemctl restart feed-puller@prod", "at": 0.82}],
+     "facts": {"restart-cmd": "systemctl restart feed-puller@prod"}},
+    {"id": "rota", "path": "oncall/rota-q4.csv", "mtime": "2025-10-01T09:00:00", "kind": "table",
+     "header": ["name", "role", "ext"],
+     "rows": [["Dana Okafor", "fare imports", "4417"], ["Mateo Ruiz", "stops feed", "4502"]]},
+    {"id": "vendor-note", "path": "notes/9f3c1e77.md", "mtime": "2025-11-12T14:00:00", "kind": "doc",
+     "title": "Desk notes",
+     "sections": [{"heading": "Hardware", "body": "Replacement router ordered from Northwind Supply, arriving Thursday."}]},
+    {"id": "handoff", "path": "notes/2025-q4-handoff.txt", "mtime": "2025-10-03T16:00:00", "kind": "doc",
+     "title": "Handoff",
+     "sections": [{"heading": "Pager", "body": "The weekend pager changes hands on Fridays at 17:00."}]}
+  ],
+  "events": [
+    {"t": "2025-11-06T15:20:00", "action": "edit", "app": "Writer", "file": "nov-md"}
+  ],
+  "cases": [
+    {"id": "ravi-06-command", "family": "lookup", "query": "what command bounces the production service", "now": "2025-11-10T09:00:00",
+     "expect": {"file": "runbook", "field": "restart-cmd"}},
+    {"id": "ravi-06-oncall-spelled", "family": "lookup", "query": "who is on call for fare impots", "now": "2025-11-10T09:00:00",
+     "expect": {"file": "rota"}},
+    {"id": "ravi-06-pager", "family": "lookup", "query": "when does the weekend pager change hands", "now": "2025-11-10T09:00:00",
+     "expect": {"file": "handoff"}},
+    {"id": "ravi-06-activity", "family": "activity", "query": "the incident doc i edited this afternoon", "now": "2025-11-06T17:00:00",
+     "reason": "The only edit on 6 Nov is on the 4 Nov incident note at 15:20.", "expect": {"file": "nov-md"}},
+    {"id": "ravi-06-tie-postmortem", "family": "tie", "query": "the postmortem from october", "now": "2025-11-10T09:00:00",
+     "expect": {"any_of": ["oct-md", "oct-pdf"]}},
+    {"id": "ravi-06-none", "family": "none", "query": "the ferry strike incident report", "now": "2025-11-10T09:00:00",
+     "expect": {"none": true}}
+  ]
+}

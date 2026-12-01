@@ -1,0 +1,44 @@
+{
+  "pack": "08-personal",
+  "files": [
+    {"id": "ideas-note", "path": "Documents/Notes/ideas.md", "mtime": "2026-09-20T21:00:00", "kind": "doc",
+     "title": "Thesis direction",
+     "sections": [{"body": "Maybe compare two sleep-tracking datasets and ask whether the effect holds on weekends."}]},
+    {"id": "reading-a", "path": "Documents/Reading/reading-list.md", "mtime": "2026-10-01T10:00:00", "kind": "doc",
+     "title": "Reading list, autumn",
+     "sections": [{"body": "Chapters 1 to 4 of the ethics set. Two papers on personal identity. One essay on moral luck."}]},
+    {"id": "reading-b", "path": "Documents/Reading/reading-list-2025.txt", "mtime": "2025-06-14T18:00:00", "kind": "doc",
+     "title": "Reading list 2025 (old)",
+     "sections": [{"body": "Two novels about coming of age, a memoir about a bakery, a history of the rail network."}]},
+    {"id": "habit-export", "path": "Documents/Health/habits-export.json", "mtime": "2026-11-15T07:30:00", "kind": "json",
+     "content": {"exported_at": "2026-11-15T07:30:00", "habits": [
+       {"name": "Morning run", "note": "41 day streak", "last_done": "2026-11-15"},
+       {"name": "Read 20 pages", "note": "9 day streak", "last_done": "2026-11-14"}
+     ]},
+     "facts": {"run-streak": "41 day streak"}},
+    {"id": "flash-db", "path": "Documents/Study/cards.sqlite", "mtime": "2026-11-01T09:00:00", "kind": "sqlite",
+     "tables": [{"name": "cards", "columns": ["front", "back", "deck"], "rows": [
+       ["Krebs cycle: first product", "citrate", "bio-152"],
+       ["Glycolysis: net ATP", "2", "bio-152"],
+       ["Enzyme that unwinds DNA", "helicase", "bio-152"]
+     ]}],
+     "facts": {"krebs-first-product": "citrate"}},
+    {"id": "scan-nonsense", "path": "Desktop/scan_0042.pdf", "mtime": "2026-11-03T16:45:00", "kind": "doc",
+     "title": "Scan 0042",
+     "sections": [{"body": "Parking permit for the west lot. Permit P-22 0917. Keep this on the dashboard."}],
+     "facts": {"permit-number": "Permit P-22 0917"}},
+    {"id": "odd-note", "path": "Documents/misc/x7k2.txt", "mtime": "2026-11-19T22:10:00", "kind": "text",
+     "content": "Call the dentist on Thursday.\nMove the plant to the window.\nAsk about the room key for the 14th.\n"}
+  ],
+  "events": [
+    {"t": "2026-11-19T22:10:00", "action": "save", "app": "Files", "file": "odd-note"}
+  ],
+  "cases": [
+    {"id": "noor-personal-01", "family": "tie", "query": "my reading lists", "now": "2026-11-20T10:00:00", "expect": {"any_of": ["reading-a", "reading-b"]}},
+    {"id": "noor-personal-02", "family": "lookup", "query": "the streak tracker count for running", "now": "2026-11-20T10:00:00", "expect": {"file": "habit-export", "field": "run-streak"}},
+    {"id": "noor-personal-03", "family": "lookup", "query": "the note where i wrote down the thesis direction", "now": "2026-11-20T10:00:00", "expect": {"file": "ideas-note"}},
+    {"id": "noor-personal-04", "family": "lookup", "query": "the flashcard answer about the krebs cycle", "now": "2026-11-20T10:00:00", "expect": {"file": "flash-db", "field": "krebs-first-product"}},
+    {"id": "noor-personal-05", "family": "lookup", "query": "the page i scanned with the parking permit number", "now": "2026-11-20T10:00:00", "expect": {"file": "scan-nonsense", "field": "permit-number"}},
+    {"id": "noor-personal-06", "family": "activity", "query": "the little text file i saved last night from the phone", "now": "2026-11-20T08:00:00", "reason": "The only save event, on 19 Nov at 22:10, is for odd-note.", "expect": {"file": "odd-note"}}
+  ]
+}

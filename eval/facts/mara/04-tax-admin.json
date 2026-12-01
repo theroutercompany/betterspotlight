@@ -1,0 +1,52 @@
+{
+  "pack": "04-tax-admin",
+  "files": [
+    {"id": "tax-assess", "path": "Papers/a1f9.pdf", "mtime": "2025-07-18T09:00:00", "kind": "doc",
+     "title": "Tax assessment 2024",
+     "sections": [
+       {"heading": "Summary", "body": "Freelance translation income declared for 2024. Advance payments are due each quarter."}
+     ]},
+    {"id": "liab-policy", "path": "Papers/Insurance/liab-policy.pdf", "mtime": "2025-03-01T10:00:00", "kind": "doc",
+     "title": "Liability insurance policy",
+     "sections": [
+       {"heading": "Cover", "body": "Professional liability for translation errors, up to 250,000 EUR per claim."}
+     ]},
+    {"id": "tax-letter", "path": "Papers/7c2e9d4b10af.pdf", "mtime": "2025-09-30T14:22:00", "kind": "doc",
+     "title": "Letter from the tax office",
+     "sections": [
+       {"heading": "Notice", "body": "Please confirm your advance payment plan for next year by 31 October."}
+     ]},
+    {"id": "scan", "path": "Scans/scan_0042.pdf", "mtime": "2025-04-10T18:30:00", "kind": "doc",
+     "title": "Health insurance card copy",
+     "sections": [
+       {"heading": "Card", "body": "Member number ends 5531. Valid until 2026."}
+     ]},
+    {"id": "travel-ins", "path": "Downloads/67543aac9a2a.pdf", "mtime": "2025-02-20T12:00:00", "kind": "doc",
+     "title": "Travel insurance certificate",
+     "sections": [
+       {"heading": "Cover", "body": "Covers trip cancellation and medical costs abroad for trips booked in 2025."}
+     ]},
+    {"id": "manual", "path": "Reading/hp-manual.pdf", "mtime": "2023-11-05T16:00:00", "kind": "doc",
+     "title": "Heat pump service manual",
+     "sections": [
+       {"heading": "Maintenance", "body": "Clean the filter every spring. Spare keys for the outdoor unit were left with Douro Housing in Porto.", "at": 0.5}
+     ],
+     "pages": 40,
+     "filler": [
+       "Check the pressure gauge before each heating season.",
+       "Use only the refrigerant named on the unit label.",
+       "Keep the outdoor fan clear of leaves and snow.",
+       "Record each service visit in the log at the back of this manual.",
+       "Switch the unit off at the isolator before opening any panel."
+     ]}
+  ],
+  "events": [],
+  "cases": [
+    {"id": "mara-tax-01", "family": "lookup", "query": "the letter from the tax office asking me to confirm next year's payments","now": "2025-12-01T09:00:00", "expect": {"file": "tax-letter"}},
+    {"id": "mara-tax-02", "family": "lookup", "query": "the travel cover paper with the medical part", "now": "2025-12-01T09:00:00", "expect": {"file": "travel-ins"}},
+    {"id": "mara-tax-03", "family": "lookup", "query": "professional cover for mistakes in my work", "now": "2025-12-01T09:00:00", "expect": {"file": "liab-policy"}},
+    {"id": "mara-tax-04", "family": "lookup", "query": "the heat pump service guide", "now": "2025-12-01T09:00:00", "expect": {"file": "manual"}},
+    {"id": "mara-tax-05", "family": "lookup", "query": "the photo of my health card", "now": "2025-12-01T09:00:00", "expect": {"file": "scan"}},
+    {"id": "mara-tax-06", "family": "none", "query": "dental clinic bill from june", "now": "2025-12-01T09:00:00", "expect": {"none": true}}
+  ]
+}

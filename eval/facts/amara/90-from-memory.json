@@ -1,0 +1,25 @@
+{
+  "pack": "90-from-memory",
+  "cases": [
+    {"id": "amara-bank-01-m", "pair": "amara-bank-01", "family": "lookup", "query": "when is my tax return due", "now": "2025-07-01T09:00:00", "expect": {"file": "05-bank-tax:letter", "field": "filing-deadline"}},
+    {"id": "amara-bank-02-m", "pair": "amara-bank-02", "family": "lookup", "query": "reference code for insurance payment on may bank statement", "now": "2025-06-30T09:00:00", "expect": {"file": "05-bank-tax:may-bank", "field": "insurance-ref"}},
+    {"id": "amara-bank-03-m", "pair": "amara-bank-03", "family": "lookup", "query": "tax i owe from tax office notice", "now": "2025-07-01T09:00:00", "expect": {"file": "05-bank-tax:tax", "field": "tax-payable"}},
+    {"id": "amara-bank-04-m", "pair": "amara-bank-04", "family": "lookup", "query": "open the tax office notice for last year's tax", "now": "2025-07-01T09:00:00", "expect": {"file": "05-bank-tax:tax"}},
+    {"id": "amara-flour-01-m", "pair": "amara-flour-01", "family": "lookup", "query": "flour monthly statment amount owed for february", "now": "2025-07-02T10:00:00", "expect": {"file": "01-flour-supplier:feb", "field": "total"}},
+    {"id": "amara-flour-05-m", "pair": "amara-flour-05", "family": "lookup", "query": "open the first flour invoice of the year", "now": "2025-07-02T10:00:00", "expect": {"file": "01-flour-supplier:jan"}},
+    {"id": "amara-recipe-02-m", "pair": "amara-recipe-02", "family": "lookup", "query": "when does the new menu start", "now": "2025-11-20T12:00:00", "expect": {"file": "07-recipes-notes:notes", "field": "launch-date"}},
+    {"id": "amara-shop-01-m", "pair": "amara-shop-01", "family": "lookup", "query": "shop lease notice period for leaving early", "now": "2025-11-24T12:00:00", "expect": {"file": "03-premises:lease", "field": "notice-period"}},
+    {"id": "amara-shop-04-m", "pair": "amara-shop-04", "family": "lookup", "query": "food registration expiry date", "now": "2025-11-24T12:00:00", "expect": {"file": "03-premises:permit", "field": "permit-expiry"}},
+    {"id": "amara-staff-01-m", "pair": "amara-staff-01", "family": "lookup", "query": "ilse hours for the latest month in payroll", "now": "2025-07-03T09:00:00", "expect": {"file": "04-staff:payroll", "field": "ilse-june-hours"}},
+    {"id": "amara-staff-02-m", "pair": "amara-staff-02", "family": "lookup", "query": "hourly rate in the baker contract", "now": "2025-10-12T10:00:00", "expect": {"file": "04-staff:contract-baker", "field": "rate-baker"}},
+    {"id": "amara-staff-03-m", "pair": "amara-staff-03", "family": "lookup", "query": "open the porter employment contract", "now": "2025-10-12T10:00:00", "expect": {"file": "04-staff:contract-porter"}},
+    {"id": "amara-staff-06-m", "pair": "amara-staff-06", "family": "lookup", "query": "how many days off did staff ask for in august", "now": "2025-07-25T10:00:00", "expect": {"file": "04-staff:notes", "field": "dario-holiday"}},
+    {"id": "amara-supp-01-m", "pair": "amara-supp-01", "family": "lookup", "query": "total paid for deck oven repair", "now": "2025-11-30T09:00:00", "expect": {"file": "02-other-suppliers:repair", "field": "total"}},
+    {"id": "amara-supp-02-m", "pair": "amara-supp-02", "family": "lookup", "query": "dairy statement amount due this month", "now": "2025-11-30T09:00:00", "expect": {"file": "02-other-suppliers:dairy-nov", "field": "total"}},
+    {"id": "amara-supp-03-m", "pair": "amara-supp-03", "family": "lookup", "query": "how many days do i have to pay box and bag supplier", "now": "2025-11-30T09:00:00", "expect": {"file": "02-other-suppliers:terms", "field": "net-days"}},
+    {"id": "amara-till-01-m", "pair": "amara-till-01", "family": "lookup", "query": "price list what do i charge for a sourdough loaf", "now": "2025-11-24T08:00:00", "expect": {"file": "06-pos-data:prices", "field": "sourdough-price"}},
+    {"id": "amara-till-02-m", "pair": "amara-till-02", "family": "lookup", "query": "how many sourdough loaves sold the day before in till database", "now": "2025-06-15T09:00:00", "expect": {"file": "06-pos-data:till", "field": "loaves-14jun"}},
+    {"id": "amara-till-04-m", "pair": "amara-till-04", "family": "lookup", "query": "open the till databse", "now": "2025-06-30T09:00:00", "expect": {"file": "06-pos-data:till"}},
+    {"id": "amara-week-04-m", "pair": "amara-week-04", "family": "lookup", "query": "how big is the dough mixer bowl", "now": "2025-11-27T09:00:00", "expect": {"file": "08-this-week:manual", "field": "bowl-size"}}
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "pack": "01-worktree-a",
+  "files": [
+    {"id": "rp-pass-graph-cpp", "path": "Developer/kiln-wt/render-pass/src/render/pass_graph.cpp", "mtime": "2026-11-21T13:58:00", "kind": "text",
+     "content": "// Pass graph compilation, render worktree\n#include \"pass_graph.h\"\n\nvoid rp_graph_compile_v2(PassGraph& g) {\n    g.sort_topological();\n    g.emit_barriers();\n}\n"},
+    {"id": "rp-pass-graph-h", "path": "Developer/kiln-wt/render-pass/src/render/pass_graph.h", "mtime": "2026-11-15T09:20:00", "kind": "text",
+     "content": "#pragma once\n\nstruct PassGraph {\n    int pass_count = 0;\n};\n"},
+    {"id": "rp-cmake", "path": "Developer/kiln-wt/render-pass/CMakeLists.txt", "mtime": "2026-11-10T12:00:00", "kind": "text",
+     "content": "cmake_minimum_required(VERSION 3.28)\nproject(Kiln LANGUAGES CXX)\nadd_executable(Kiln src/render/pass_graph.cpp)\n"},
+    {"id": "rp-presets", "path": "Developer/kiln-wt/render-pass/CMakePresets.json", "mtime": "2026-11-24T10:55:00", "kind": "json",
+     "content": {"version": 6, "configurePresets": [{"name": "mac-arm64-release", "binaryDir": "build/mac-arm64-release"}, {"name": "mac-arm64-demo", "binaryDir": "build/mac-arm64-demo"}, {"name": "linux-x64-debug", "binaryDir": "build/linux-x64-debug"}]},
+     "facts": {"rp-linux-debug-dir": "build/linux-x64-debug"}},
+    {"id": "rp-editor-settings", "path": "Developer/kiln-wt/render-pass/.vscode/settings.jsonc", "mtime": "2026-11-12T16:30:00", "kind": "json",
+     "content": {"editor.tabSize": 4, "clangd.arguments": ["--query-driver=/opt/llvm-17/bin/clang++"]},
+     "comments": ["render worktree editor settings", "clangd uses the LLVM 17 toolchain"],
+     "facts": {"rp-clangd-query": "--query-driver=/opt/llvm-17/bin/clang++"}},
+    {"id": "rp-obj", "path": "Developer/kiln-wt/render-pass/build/mac-arm64-release/CMakeFiles/kiln.dir/src/render/7c2e91a0.o", "mtime": "2026-11-21T14:20:30", "kind": "binary", "size": 40960,
+     "strings": ["rp_graph_compile_v2", "rp_pass_barrier_emit"]},
+    {"id": "rp-app", "path": "Developer/kiln-wt/render-pass/build/mac-arm64-release/Kiln.app/Contents/MacOS/Kiln", "mtime": "2026-11-21T14:21:10", "kind": "binary", "size": 3145728,
+     "strings": ["KilnRenderPass 0.9.4"]},
+    {"id": "rp-demo-dmg", "path": "Developer/kiln-wt/render-pass/build/mac-arm64-demo/Kiln-demo.dmg", "mtime": "2026-11-22T09:12:00", "kind": "binary", "size": 2097152,
+     "strings": ["KilnDemo rp-reel"]}
+  ],
+  "events": [
+    {"t": "2026-11-21T14:05:00", "action": "edit", "app": "Zed", "file": "rp-pass-graph-cpp"},
+    {"t": "2026-11-21T14:20:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset mac-arm64-release", "cwd": "Developer/kiln-wt/render-pass", "outputs": ["rp-app", "rp-obj"]},
+    {"t": "2026-11-22T09:10:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset mac-arm64-demo", "cwd": "Developer/kiln-wt/render-pass", "outputs": ["rp-demo-dmg"]},
+    {"t": "2026-11-24T11:00:00", "action": "edit", "app": "Zed", "file": "rp-presets"}
+  ],
+  "cases": [
+    {"id": "ilya-rp-01", "family": "lookup", "query": "what is the compile entry point symbol in the render worktree object", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "rp-obj", "field": "string:rp_graph_compile_v2"}},
+    {"id": "ilya-rp-02", "family": "lookup", "query": "where does the linux debug build go in the render worktree", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "rp-presets", "field": "rp-linux-debug-dir"}},
+    {"id": "ilya-rp-03", "family": "lookup", "query": "clangd querry driver in the render worktree editor", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "rp-editor-settings", "field": "rp-clangd-query"}},
+    {"id": "ilya-rp-04", "family": "activity", "query": "the dmg i built in the render worktree on sunday", "now": "2026-11-23T08:00:00",
+     "reason": "The build event of Sun 22 Nov 09:10 with the demo preset lists rp-demo-dmg as its output. It is the only dmg built in the render worktree.",
+     "expect": {"file": "rp-demo-dmg"}},
+    {"id": "ilya-rp-05", "family": "vague", "query": "render cmake", "now": "2026-11-30T08:00:00",
+     "reason": "CMakeLists.txt has no event. The render worktree root holds CMakePresets.json, which was edited on 24 Nov. The root CMake file is the one the person means.",
+     "expect": {"any_of": ["rp-cmake", "rp-presets"]}},
+    {"id": "ilya-rp-06", "family": "none", "query": "render worktree windows build", "now": "2026-11-30T08:00:00",
+     "expect": {"none": true}}
+  ]
+}

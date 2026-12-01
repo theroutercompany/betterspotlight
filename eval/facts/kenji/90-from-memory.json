@@ -1,0 +1,27 @@
+{
+  "pack": "90-from-memory",
+  "cases": [
+    {"id": "kenji-admin-04-m", "pair": "kenji-admin-04", "family": "lookup", "query": "battery salt invoice order number german supplier", "now": "2026-04-01T09:00:00", "expect": {"file": "07-lab-admin:r-lipf6", "field": "meta:Order"}},
+    {"id": "kenji-admin-05-m", "pair": "kenji-admin-05", "family": "lookup", "query": "who booked the x-ray machine late april", "now": "2026-04-10T09:00:00", "expect": {"file": "07-lab-admin:booking", "field": "xrd-user"}},
+    {"id": "kenji-admin-06-m", "pair": "kenji-admin-06", "family": "lookup", "query": "print safety form inrt gas box", "now": "2026-04-02T09:00:00", "expect": {"file": "07-lab-admin:ack-form"}},
+    {"id": "kenji-april-01-m", "pair": "kenji-april-01", "family": "lookup", "query": "capacity midpoint silicon cell thin separator paused", "now": "2026-04-14T10:00:00", "expect": {"file": "03-runs-april:out-0412", "field": "cap-100"}},
+    {"id": "kenji-april-02-m", "pair": "kenji-april-02", "family": "lookup", "query": "graphite cell gas bubble tab capacity after a hundred cycles", "now": "2026-04-14T10:00:00", "expect": {"file": "03-runs-april:out-0403", "field": "cap-100"}},
+    {"id": "kenji-april-03-m", "pair": "kenji-april-03", "family": "lookup", "query": "coating weight graphite cell early april", "now": "2026-04-14T10:00:00", "expect": {"file": "03-runs-april:params-0403", "field": "anode-loading"}},
+    {"id": "kenji-fits-01-m", "pair": "kenji-fits-01", "family": "lookup", "query": "energy value in temperature fit script vs code newer version", "now": "2026-04-30T09:00:00", "expect": {"file": "04-analysis:arrhenius-fit", "field": "ea-value"}},
+    {"id": "kenji-fits-04-m", "pair": "kenji-fits-04", "family": "lookup", "query": "what smoothing value is set in my voltage curve r script", "now": "2026-04-30T09:00:00", "expect": {"file": "04-analysis:dqdv-r", "field": "span"}},
+    {"id": "kenji-march-01-m", "pair": "kenji-march-01", "family": "lookup", "query": "capacity at end silicon run heavier additive mix", "now": "2026-03-20T09:00:00", "expect": {"file": "02-runs-march:out-0318", "field": "cap-200"}},
+    {"id": "kenji-march-02-m", "pair": "kenji-march-02", "family": "lookup", "query": "first silicon test march room temperature additive mix", "now": "2026-03-20T09:00:00", "expect": {"file": "02-runs-march:params-0312", "field": "electrolyte"}},
+    {"id": "kenji-march-03-m", "pair": "kenji-march-03", "family": "lookup", "query": "why was silicon run paused", "now": "2026-03-20T09:00:00", "expect": {"file": "02-runs-march:log-0318", "field": "hold-reason"}},
+    {"id": "kenji-march-04-m", "pair": "kenji-march-04", "family": "lookup", "query": "first silicon test march setup values sheet", "now": "2026-03-20T09:00:00", "expect": {"file": "02-runs-march:params-0312"}},
+    {"id": "kenji-papers-01-m", "pair": "kenji-papers-01", "family": "lookup", "query": "lithium metal paper spiky bits start growing current number", "now": "2026-02-18T08:00:00", "expect": {"file": "01-papers:dendrite-paper", "field": "critical-current"}},
+    {"id": "kenji-papers-02-m", "pair": "kenji-papers-02", "family": "lookup", "query": "how much did the silicon electrode thickness grow percent", "now": "2026-02-18T08:00:00", "expect": {"file": "01-papers:silicon-paper", "field": "swelling"}},
+    {"id": "kenji-papers-06-m", "pair": "kenji-papers-06", "family": "lookup", "query": "open the nickel cathode paper i downloaded", "now": "2026-02-18T08:00:00", "expect": {"file": "01-papers:nmc-paper"}},
+    {"id": "kenji-review-01-m", "pair": "kenji-review-01", "family": "lookup", "query": "what did the journal decide on my lithium paper", "now": "2026-07-03T09:00:00", "expect": {"file": "06-review:decision", "field": "verdict"}},
+    {"id": "kenji-review-06-m", "pair": "kenji-review-06", "family": "lookup", "query": "open the short note attached to the journal when i sent the lithium paper", "now": "2026-06-11T09:30:00", "expect": {"file": "06-review:cover"}},
+    {"id": "kenji-review-07-m", "pair": "kenji-review-07", "family": "lookup", "query": "what the first reviewer asked about statistics samples per condition", "now": "2026-06-11T09:30:00", "expect": {"file": "06-review:r1-letter", "field": "power-note"}},
+    {"id": "kenji-thesis-01-m", "pair": "kenji-thesis-01", "family": "lookup", "query": "fade per cycle in the lithum anode chapter after i redid the fitting", "now": "2026-04-22T09:00:00", "expect": {"file": "05-thesis:ch3-v5", "field": "fade-rate"}},
+    {"id": "kenji-thesis-02-m", "pair": "kenji-thesis-02", "family": "lookup", "query": "citation key for lithium metal paper bibliograhpy", "now": "2026-04-22T09:00:00", "expect": {"file": "05-thesis:bib", "field": "citation-key"}},
+    {"id": "kenji-thesis-06-m", "pair": "kenji-thesis-06", "family": "lookup", "query": "typora figure labels list lithium anode chapter", "now": "2026-04-22T09:00:00", "expect": {"file": "05-thesis:figs-list"}},
+    {"id": "kenji-week-06-m", "pair": "kenji-week-06", "family": "lookup", "query": "electrode material in graphite run settings file may", "now": "2026-05-08T09:00:00", "expect": {"file": "08-this-week:r0507-params", "field": "anode"}}
+  ]
+}

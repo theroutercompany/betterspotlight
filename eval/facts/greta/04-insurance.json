@@ -1,0 +1,63 @@
+{
+  "pack": "04-insurance",
+  "files": [
+    {"id": "home-policy", "path": "Documents/Insurance/6c2e8b1f.pdf", "mtime": "2025-06-02T09:00:00", "kind": "doc",
+     "title": "Home insurance policy schedule", "pages": 25,
+     "filler": ["Please read this schedule together with the policy wording, which sets out every condition of cover.",
+                "Claims must be reported within thirty days of the date the loss was discovered.",
+                "Keep receipts for valuable items above the single-item limit shown in the wording.",
+                "Changes to the property, its occupants or its use must be told to us in writing before they happen.",
+                "Cover for accidental damage to glass applies only where the glass forms part of the building."],
+     "sections": [
+       {"heading": "Cover", "body": "Buildings and contents cover for the house on Elm Row.", "at": 0.0},
+       {"heading": "Policy number", "body": "Your policy number is HMP-7720-146.", "at": 0.7},
+       {"heading": "Excess", "body": "Your excess is EUR 250 for each claim.", "at": 0.75}],
+     "facts": {"home-policy-number": "HMP-7720-146", "home-excess": "EUR 250"}},
+    {"id": "car-policy", "path": "Downloads/scan_0031.pdf", "mtime": "2025-08-14T07:30:00", "kind": "doc",
+     "title": "Motor insurance schedule", "pages": 40,
+     "filler": ["Motor cover applies to the vehicle named in the schedule while it is driven by a named or permitted driver.",
+                "The insurer may ask for a copy of the service history before accepting a claim for mechanical failure.",
+                "Drivers under twenty-five are not covered unless they appear on the schedule.",
+                "Windscreen claims may be handled by an approved repairer without the excess being applied in full.",
+                "Notify the insurer as soon as possible after any accident, even where no claim is made."],
+     "sections": [
+       {"heading": "Policy details", "body": "Certificate reference CMI-3309-812. Cover type comprehensive.", "at": 0.55},
+       {"heading": "Excess", "body": "Compulsory excess EUR 500 for accidental damage.", "at": 0.8}],
+     "facts": {"car-policy-number": "CMI-3309-812", "car-excess": "EUR 500"}},
+    {"id": "claim-letter", "path": "Mail/attachments/0c18ea.md", "mtime": "2026-01-10T16:45:00", "kind": "doc",
+     "title": "Claim acknowledgement",
+     "sections": [{"heading": "Your claim",
+                   "body": "We received your claim for water damage in the kitchen on 9 Jan 2026. Claim reference CLM-88213. Please quote this reference on all letters."}],
+     "facts": {"kitchen-claim-ref": "CLM-88213"}},
+    {"id": "renewal-notice", "path": "Mail/attachments/e7d1b930.txt", "mtime": "2026-05-10T08:00:00", "kind": "doc",
+     "title": "Renewal notice",
+     "sections": [{"heading": "Motor cover", "body": "Your motor cover renews on 2 June 2026. Check the renewal schedule before paying."}]},
+    {"id": "travel-cover", "path": "Documents/Insurance/1b9f40d2.pdf", "mtime": "2025-03-18T13:20:00", "kind": "doc",
+     "title": "Travel cover summary",
+     "sections": [{"heading": "Cover", "body": "Annual multi-trip cover for four people. Policy number TRV-5518-03."}],
+     "facts": {"travel-policy-number": "TRV-5518-03"}},
+    {"id": "home-survey", "path": "Documents/Insurance/7e33c0aa.pdf", "mtime": "2025-05-12T17:10:00", "kind": "doc",
+     "title": "Home survey summary",
+     "sections": [{"heading": "Roof", "body": "Roof tiles in fair condition. Survey carried out on 12 May 2025."}]}
+  ],
+  "events": [
+    {"t": "2026-02-12T14:05:00", "action": "print", "app": "Preview", "file": "home-policy"},
+    {"t": "2026-05-19T10:00:00", "action": "open", "app": "Preview", "file": "car-policy"}
+  ],
+  "cases": [
+    {"id": "greta-ins-01", "family": "lookup", "query": "car insurance number", "now": "2026-02-20T09:00:00",
+     "expect": {"file": "car-policy", "field": "car-policy-number"}},
+    {"id": "greta-ins-02", "family": "lookup", "query": "house excess amount", "now": "2026-02-20T09:00:00",
+     "expect": {"file": "home-policy", "field": "home-excess"}},
+    {"id": "greta-ins-03", "family": "lookup", "query": "kitchen wter claim refrence", "now": "2026-01-20T10:00:00",
+     "expect": {"file": "claim-letter", "field": "kitchen-claim-ref"}},
+    {"id": "greta-ins-04", "family": "none", "query": "home insurance lisbon flat", "now": "2026-02-20T09:00:00",
+     "expect": {"none": true}},
+    {"id": "greta-ins-05", "family": "activity", "query": "the house cover pdf i printed", "now": "2026-02-20T18:00:00",
+     "reason": "The only print event in the insurance files before 20 Feb is home-policy, on 12 Feb.",
+     "expect": {"file": "home-policy"}},
+    {"id": "greta-ins-06", "family": "vague", "query": "motor", "now": "2026-05-20T09:00:00",
+     "reason": "Two files mention motor cover. Greta opened car-policy on 19 May; renewal-notice has no event.",
+     "expect": {"file": "car-policy"}}
+  ]
+}

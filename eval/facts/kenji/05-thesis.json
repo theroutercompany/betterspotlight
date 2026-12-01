@@ -1,0 +1,44 @@
+{
+  "pack": "05-thesis",
+  "files": [
+    {"id": "ch3-v4", "path": "Thesis/ch3_v4.md", "mtime": "2026-03-30T21:10:00", "kind": "doc",
+     "title": "Chapter 3: Dendrite-free anodes",
+     "sections": [{"heading": "Cycle life", "body": "Before the refit the capacity fade rate was 0.021 percent per cycle.", "at": 0.4}],
+     "facts": {"fade-rate": "0.021 percent per cycle"}},
+    {"id": "ch3-v5", "path": "Thesis/ch3_v5.md", "mtime": "2026-04-19T18:40:00", "kind": "doc",
+     "title": "Chapter 3: Dendrite-free anodes",
+     "sections": [{"heading": "Cycle life", "body": "After the refit the capacity fade rate is 0.017 percent per cycle.", "at": 0.4}],
+     "facts": {"fade-rate": "0.017 percent per cycle"}},
+    {"id": "ch3-supervisor", "path": "Thesis/ch3_supervisor.md", "mtime": "2026-04-02T10:05:00", "kind": "doc",
+     "title": "Comments on chapter 3",
+     "sections": [{"heading": "Comments", "body": "Add the Arrhenius fit with its uncertainty. Move the cycle life table into the main text."}]},
+    {"id": "outline", "path": "Thesis/outline.txt", "mtime": "2026-01-20T09:00:00", "kind": "text",
+     "content": "1 Introduction\n2 Background on lithium metal\n3 Dendrite-free anodes\n4 Silicon composites\n"},
+    {"id": "bib", "path": "Thesis/refs.bib", "mtime": "2026-04-15T12:00:00", "kind": "text",
+     "content": "@article{varga2023dendrite,\n  author = {Varga, Ilse and Oyelaran, Tomas},\n  year = {2023},\n  title = {Onset of dendrite growth in thin-film lithium anodes}\n}\n",
+     "facts": {"citation-key": "varga2023dendrite"}},
+    {"id": "figs-list", "path": "Thesis/ch3_figs_list.txt", "mtime": "2026-04-10T19:55:00", "kind": "text",
+     "content": "Fig 3.1 cycle life of thin-film cells\nFig 3.2 impedance after 50 cycles\n"}
+  ],
+  "events": [
+    {"t": "2026-04-10T20:00:00", "action": "edit", "app": "Typora", "file": "figs-list"},
+    {"t": "2026-04-19T18:40:00", "action": "save", "app": "Typora", "file": "ch3-v5"},
+    {"t": "2026-04-21T09:15:00", "action": "open", "app": "Typora", "file": "ch3-v5"}
+  ],
+  "cases": [
+    {"id": "kenji-thesis-01", "family": "lookup", "query": "fade rate in chapter three after the refit", "now": "2026-04-22T09:00:00",
+     "expect": {"file": "ch3-v5", "field": "fade-rate"}},
+    {"id": "kenji-thesis-02", "family": "lookup", "query": "bibliograpy key for the 2023 varga entry", "now": "2026-04-22T09:00:00",
+     "expect": {"file": "bib", "field": "citation-key"}},
+    {"id": "kenji-thesis-03", "family": "activity", "query": "the draft i opened this morning", "now": "2026-04-21T11:00:00",
+     "reason": "The only open event on 21 Apr before 11:00 is chapter 3 v5 at 09:15.",
+     "expect": {"file": "ch3-v5"}},
+    {"id": "kenji-thesis-04", "family": "vague", "query": "the advisor comments on chapter three", "now": "2026-04-22T09:00:00",
+     "reason": "The supervisor comments file has no event. Up to 22 Apr, the only events in Thesis are on chapter 3 files (ch3 v5 and the figure list), so the query points to chapter 3 and the only comment file is ch3_supervisor.",
+     "expect": {"file": "ch3-supervisor"}},
+    {"id": "kenji-thesis-05", "family": "none", "query": "the chapter five plan", "now": "2026-04-22T09:00:00",
+     "expect": {"none": true}},
+    {"id": "kenji-thesis-06", "family": "lookup", "verb": "open", "query": "open the figure numbering for chapter three", "now": "2026-04-22T09:00:00",
+     "expect": {"file": "figs-list"}}
+  ]
+}

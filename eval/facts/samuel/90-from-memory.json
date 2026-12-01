@@ -1,0 +1,27 @@
+{
+  "pack": "90-from-memory",
+  "cases": [
+    {"id": "samuel-09b-02-m", "pair": "samuel-09b-02", "family": "lookup", "query": "9B forces quiz question 1 answer acceleration", "now": "2026-10-20T10:00:00", "expect": {"file": "01-class-9b:9b-quiz3", "field": "9b-quiz3-q1-answer"}},
+    {"id": "samuel-09b-03-m", "pair": "samuel-09b-03", "family": "lookup", "query": "how long warm up 9B speeed slope", "now": "2026-10-20T10:00:00", "expect": {"file": "01-class-9b:9b-lesson", "field": "9b-lesson7-starter"}},
+    {"id": "samuel-10a-05-m", "pair": "samuel-10a-05", "family": "lookup", "query": "10A energy quiz dropped ball movement energy landing", "now": "2026-10-28T08:00:00", "expect": {"file": "02-class-10a:10a-quiz3", "field": "10a-quiz3-q1-energy"}},
+    {"id": "samuel-10a-06-m", "pair": "samuel-10a-06", "family": "lookup", "query": "10A movment worksheet first part answer", "now": "2026-10-28T08:00:00", "expect": {"file": "02-class-10a:10a-ws", "field": "10a-ws-partA-answer"}},
+    {"id": "samuel-11c-03-m", "pair": "samuel-11c-03", "family": "lookup", "query": "answer to sound wave question on 11C sheet", "now": "2026-10-23T09:00:00", "expect": {"file": "03-class-11c:11c-ws", "field": "11c-ws-wavelength"}},
+    {"id": "samuel-11c-04-m", "pair": "samuel-11c-04", "family": "lookup", "query": "speed in first question waves quiz 11C", "now": "2026-10-23T09:00:00", "expect": {"file": "03-class-11c:11c-quiz3", "field": "11c-quiz3-q1-speed"}},
+    {"id": "samuel-11c-06-m", "pair": "samuel-11c-06", "family": "lookup", "query": "11C rope shaking peaks opening activity hw long", "now": "2026-10-23T09:00:00", "expect": {"file": "03-class-11c:11c-lesson", "field": "11c-week9-starter"}},
+    {"id": "samuel-12a-03-m", "pair": "samuel-12a-03", "family": "lookup", "query": "print satelite and car on a bend sheet 12A", "now": "2026-10-25T09:00:00", "expect": {"file": "04-class-12a:12a-ws"}},
+    {"id": "samuel-12a-04-m", "pair": "samuel-12a-04", "family": "lookup", "query": "force for the small weight going round in a circle 12A quiz", "now": "2026-10-25T09:00:00", "expect": {"file": "04-class-12a:12a-quiz3", "field": "12a-quiz3-centripetal"}},
+    {"id": "samuel-12a-06-m", "pair": "samuel-12a-06", "family": "lookup", "query": "how long was the bucket of water warm up", "now": "2026-10-25T09:00:00", "expect": {"file": "04-class-12a:12a-lesson", "field": "12a-l2-starter"}},
+    {"id": "samuel-admin-02-m", "pair": "samuel-admin-02", "family": "lookup", "query": "how soon report pupil photo on work phone", "now": "2026-10-23T09:00:00", "expect": {"file": "05-school-admin:handbook", "field": "handbook-phone-deadline"}},
+    {"id": "samuel-admin-03-m", "pair": "samuel-admin-03", "family": "lookup", "query": "what room is 11C on tuesdays", "now": "2026-10-23T09:00:00", "expect": {"file": "05-school-admin:timetable", "field": "tue-p3-11c-room"}},
+    {"id": "samuel-admin-04-m", "pair": "samuel-admin-04", "family": "lookup", "query": "where do form groups assemble when alarm goes", "now": "2026-10-23T09:00:00", "expect": {"file": "05-school-admin:fire-drill", "field": "firedrill-assembly"}},
+    {"id": "samuel-admin-05-m", "pair": "samuel-admin-05", "family": "lookup", "query": "when does the parking by the lane close council", "now": "2026-10-23T09:00:00", "expect": {"file": "05-school-admin:scan"}},
+    {"id": "samuel-admin-06-m", "pair": "samuel-admin-06", "family": "lookup", "query": "how many pupils does physics lab hold ground floor", "now": "2026-10-23T09:00:00", "expect": {"file": "05-school-admin:rooms", "field": "room-s3-capacity"}},
+    {"id": "samuel-data-02-m", "pair": "samuel-data-02", "family": "lookup", "query": "who sits second row back left 11C seating", "now": "2026-10-27T09:00:00", "expect": {"file": "07-data:seating", "field": "seat-11c-b1-pupil"}},
+    {"id": "samuel-data-03-m", "pair": "samuel-data-03", "family": "lookup", "query": "who was absent from 9B on monday last week", "now": "2026-10-27T09:00:00", "expect": {"file": "07-data:attendance", "field": "attend-9b-1019"}},
+    {"id": "samuel-data-04-m", "pair": "samuel-data-04", "family": "lookup", "query": "dinner balance left 10A pupil", "now": "2026-10-27T09:00:00", "expect": {"file": "07-data:export", "field": "export-p20418-credit"}},
+    {"id": "samuel-data-05-m", "pair": "samuel-data-05", "family": "lookup", "query": "pupil who needs the seat by the glass 12A", "now": "2026-10-27T09:00:00", "expect": {"file": "07-data:seating-notes", "field": "note-12a-window"}},
+    {"id": "samuel-trips-04-m", "pair": "samuel-trips-04", "family": "lookup", "query": "what time to be at the gate for trip finished version", "now": "2026-10-20T09:00:00", "expect": {"file": "06-trips-money:letter-v2", "field": "letter-v2-meet"}},
+    {"id": "samuel-trips-05-m", "pair": "samuel-trips-05", "family": "lookup", "query": "total paid for museum group tickets", "now": "2026-10-20T09:00:00", "expect": {"file": "06-trips-money:museum", "field": "total"}},
+    {"id": "samuel-trips-06-m", "pair": "samuel-trips-06", "family": "lookup", "query": "museum trip consent form return by date", "now": "2026-10-20T09:00:00", "expect": {"file": "06-trips-money:permission", "field": "permission-return"}}
+  ]
+}

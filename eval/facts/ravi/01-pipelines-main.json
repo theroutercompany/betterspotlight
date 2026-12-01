@@ -1,0 +1,41 @@
+{
+  "pack": "01-pipelines-main",
+  "files": [
+    {"id": "yaml", "path": "work/pipelines/config/pipeline.yaml", "mtime": "2025-11-20T16:02:00", "kind": "text",
+     "content": "loader:\n  max_attempts: 5\n  backoff_seconds: 30\nfeed:\n  url_env: FEED_URL\n",
+     "facts": {"retry-limit": "max_attempts: 5", "backoff": "backoff_seconds: 30"}},
+    {"id": "toml", "path": "work/pipelines/config/warehouse.toml", "mtime": "2025-11-14T10:45:00", "kind": "text",
+     "content": "[warehouse]\nhost = \"wh-east.internal\"\nschema = \"transit_ops\"\nstatement_timeout_ms = 120000\n",
+     "facts": {"statement-timeout": "statement_timeout_ms = 120000", "warehouse-host": "wh-east.internal"}},
+    {"id": "settings", "path": "work/pipelines/config/settings.jsonc", "mtime": "2025-11-18T09:30:00", "kind": "json",
+     "comments": ["Feed settings read by the feed job.", "The window is in days back from today."],
+     "content": {"stop_feed": {"window_days": 14, "dedupe": true}, "timezone": "America/Halifax"},
+     "facts": {"feed-window": "\"window_days\": 14"}},
+    {"id": "sql", "path": "work/pipelines/sql/load_stop_times.sql", "mtime": "2025-11-12T13:20:00", "kind": "text",
+     "content": "-- Copies the raw feed into staging.\nINSERT INTO staging.stop_times (trip_id, stop_id, arrival, departure)\nSELECT trip_id, stop_id, arrival, departure\nFROM raw.feed_stop_times\nWHERE service_date = CURRENT_DATE;\n"},
+    {"id": "job", "path": "work/pipelines/jobs/feed_batch.py", "mtime": "2025-11-22T11:00:00", "kind": "text",
+     "content": "import logging\nfrom pipeline.loader import run_load\n\nlog = logging.getLogger('feed')\n\n\ndef main():\n    log.info('start')\n    run_load(config='config/pipeline.yaml', window_days=14)\n    log.info('done')\n\n\nif __name__ == '__main__':\n    main()\n"},
+    {"id": "backfill", "path": "work/pipelines/jobs/backfill_trips.py", "mtime": "2025-11-22T11:05:00", "kind": "text",
+     "content": "from pipeline.loader import run_load\n\n\ndef main():\n    # Re-fetch trips for days the feed missed.\n    run_load(config='config/pipeline.yaml', window_days=3, mode='backfill')\n\n\nif __name__ == '__main__':\n    main()\n"},
+    {"id": "notes", "path": "work/pipelines/NOTES.md", "mtime": "2025-11-02T08:00:00", "kind": "doc",
+     "title": "Checkout notes",
+     "sections": [{"heading": "Running", "body": "Run the jobs from the jobs folder with the project virtualenv. Settings live in the config folder."}]}
+  ],
+  "events": [
+    {"t": "2025-11-26T09:10:00", "action": "edit", "app": "Editor", "file": "yaml", "cwd": "work/pipelines"}
+  ],
+  "cases": [
+    {"id": "ravi-01-where-retry", "family": "lookup", "query": "where do we set the retry limit on main", "now": "2025-11-26T10:00:00",
+     "expect": {"file": "yaml"}},
+    {"id": "ravi-01-what-retry", "family": "lookup", "query": "what retyr limit do the loads allow on main", "now": "2025-11-26T10:00:00",
+     "expect": {"file": "yaml", "field": "retry-limit"}},
+    {"id": "ravi-01-timeout", "family": "lookup", "query": "how long may one statement run before the timeout hits on main", "now": "2025-11-26T10:00:00",
+     "expect": {"file": "toml", "field": "statement-timeout"}},
+    {"id": "ravi-01-verb-open", "family": "lookup", "verb": "open", "query": "open the python file that refetches the missed days on main", "now": "2025-11-26T10:00:00",
+     "expect": {"file": "backfill"}},
+    {"id": "ravi-01-none", "family": "none", "query": "the staging config with the feed url", "now": "2025-11-26T10:00:00",
+     "expect": {"none": true}},
+    {"id": "ravi-01-activity", "family": "activity", "query": "the file i was changing this morning", "now": "2025-11-26T12:00:00",
+     "reason": "The only edit event on 26 Nov before noon is on pipeline.yaml at 09:10.", "expect": {"file": "yaml"}}
+  ]
+}

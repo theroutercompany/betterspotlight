@@ -1,0 +1,38 @@
+{
+  "pack": "06-this-week",
+  "files": [
+    {"id": "cs-w9-lecture", "path": "Uni/CS-341/week9/lecture-notes.md", "mtime": "2026-11-09T08:00:00", "kind": "doc",
+     "title": "Lecture notes: week 9 graphs",
+     "sections": [{"body": "Dijkstra's algorithm with a priority queue."}]},
+    {"id": "cs-w9-a3", "path": "Uni/CS-341/week9/assignment-3.md", "mtime": "2026-11-02T10:00:00", "kind": "doc",
+     "title": "Assignment 3: shortest paths",
+     "sections": [{"body": "Implement Dijkstra and test it on three graphs."}]},
+    {"id": "cs-w9-a4", "path": "Uni/CS-341/week9/assignment-4.md", "mtime": "2026-11-06T12:00:00", "kind": "doc",
+     "title": "Assignment 4: minimum spanning trees",
+     "sections": [{"body": "Kruskal and Prim, with a written comparison."}]},
+    {"id": "math-w9-lecture", "path": "Uni/MATH-225/week9/lecture-notes.md", "mtime": "2026-11-11T08:00:00", "kind": "doc",
+     "title": "Lecture notes: orthogonal projections",
+     "sections": [{"body": "Projection onto a subspace and the Gram-Schmidt steps."}]},
+    {"id": "math-w9-a3", "path": "Uni/MATH-225/week9/assignment-3.md", "mtime": "2026-11-04T10:00:00", "kind": "doc",
+     "title": "Assignment 3: least squares",
+     "sections": [{"body": "Fit a line to five data points with the normal equations."}]},
+    {"id": "math-w9-a4", "path": "Uni/MATH-225/week9/assignment-4.md", "mtime": "2026-11-06T13:00:00", "kind": "doc",
+     "title": "Assignment 4: QR decomposition",
+     "sections": [{"body": "Compute the QR decomposition of two 3x3 matrices by hand."}]}
+  ],
+  "events": [
+    {"t": "2026-11-09T20:10:00", "action": "open", "app": "Editor", "file": "cs-w9-lecture"},
+    {"t": "2026-11-10T20:30:00", "action": "edit", "app": "Editor", "file": "cs-w9-a3"},
+    {"t": "2026-11-11T19:50:00", "action": "open", "app": "Editor", "file": "math-w9-lecture"},
+    {"t": "2026-11-12T20:40:00", "action": "edit", "app": "Editor", "file": "math-w9-a3"},
+    {"t": "2026-11-13T20:15:00", "action": "open", "app": "Editor", "file": "math-w9-lecture"}
+  ],
+  "cases": [
+    {"id": "noor-week-01", "family": "vague", "query": "asignment 4", "now": "2026-11-13T22:00:00", "reason": "Wednesday, Thursday and Friday evenings are MATH-225 week 9 events. The assignment 4 file has no event; the pattern points to MATH-225.", "expect": {"any_of": ["math-w9-a4", "02-math:math-a4", "02-math:math-rubric"]}},
+    {"id": "noor-week-02", "family": "vague", "query": "asignment 4", "now": "2026-11-09T21:00:00", "reason": "The Monday evening event is on the CS-341 week 9 lecture notes. The assignment 4 file has no event; the pattern points to CS-341.", "expect": {"any_of": ["cs-w9-a4", "01-cs:cs-a4", "01-cs:cs-rubric"]}},
+    {"id": "noor-week-03", "family": "vague", "query": "asignment 4", "now": "2026-11-10T22:00:00", "reason": "Monday and Tuesday evenings are CS-341 week 9 events. The assignment 4 file has no event; the pattern points to CS-341.", "expect": {"any_of": ["cs-w9-a4", "01-cs:cs-a4", "01-cs:cs-rubric"]}},
+    {"id": "noor-week-04", "family": "vague", "query": "asignment 3", "now": "2026-11-13T22:00:00", "reason": "The most recent edit event is on MATH-225 week 9 assignment 3 on Thursday, 12 Nov.", "expect": {"file": "math-w9-a3"}},
+    {"id": "noor-week-05", "family": "vague", "query": "the slides", "now": "2026-11-10T22:00:00", "reason": "The latest lecture-notes event before Tuesday 22:00 is the Monday open event on the CS-341 week 9 lecture notes.", "expect": {"file": "cs-w9-lecture"}},
+    {"id": "noor-week-06", "family": "vague", "query": "the slides", "now": "2026-11-12T22:00:00", "reason": "The latest lecture-notes event before Thursday 22:00 is the Wednesday open event on the MATH-225 week 9 lecture notes.", "expect": {"file": "math-w9-lecture"}}
+  ]
+}

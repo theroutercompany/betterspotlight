@@ -1,0 +1,40 @@
+{
+  "pack": "03-shoot-dance",
+  "files": [
+    {"id": "dance-raw-6021", "path": "Pictures/Sessions/2025-08-09/_DSC6021.cr3", "mtime": "2025-08-09T18:22:10", "kind": "binary", "size": 13990, "strings": ["Sigma 35mm f/1.4 Art"]},
+    {"id": "dance-raw-6040", "path": "Pictures/Sessions/2025-08-09/_DSC6040.cr3", "mtime": "2025-08-09T18:40:55", "kind": "binary", "size": 14400, "strings": ["Canon EOS R5"]},
+    {"id": "dance-psd", "path": "Pictures/Sessions/2025-08-09/IMG_0415.psd", "mtime": "2025-08-12T08:30:00", "kind": "binary", "size": 17250, "strings": ["Marisol Vance"]},
+    {"id": "dance-jpg", "path": "Pictures/Sessions/2025-08-09/IMG_0416.jpg", "mtime": "2025-08-11T14:05:00", "kind": "binary", "size": 6040, "strings": ["Corvin Dance Company"]},
+    {"id": "dance-rig", "path": "Pictures/Sessions/2025-08-09/rig-settings.json", "mtime": "2025-08-09T17:50:00", "kind": "json",
+     "content": {"body": "Canon EOS R5", "flash": {"power": "1/16", "channel": 2, "modifier": "octabox"}, "iso": 400},
+     "facts": {"flash-power": "1/16"}},
+    {"id": "dance-brief", "path": "Pictures/Sessions/2025-08-09/studio-brief.md", "mtime": "2025-08-08T21:00:00", "kind": "doc",
+     "title": "Studio call sheet, 9 Aug",
+     "sections": [{"heading": "Call", "body": "Doors 16:00. Warm up on the sprung floor, black tape marks the cross."},
+                  {"heading": "Model", "body": "Marisol Vance, pointe and contemporary. Release signed on the day."}]},
+    {"id": "dance-cue-list", "path": "Pictures/Sessions/2025-08-09/cue-list.txt", "mtime": "2025-08-08T21:30:00", "kind": "text",
+     "content": "Cue 1: plié at the barre, wide frame\nCue 2: lift, shutter 1/250\nCue 3: floor work, low angle\n"}
+  ],
+  "events": [
+    {"t": "2025-08-09T18:30:00", "action": "open", "app": "Grade", "file": "dance-raw-6021"},
+    {"t": "2025-08-09T19:00:00", "action": "open", "app": "Grade", "file": "dance-raw-6040"},
+    {"t": "2025-08-10T09:50:00", "action": "edit", "app": "Grade", "file": "dance-raw-6021"},
+    {"t": "2025-08-11T14:05:00", "action": "print", "app": "Preview", "file": "dance-jpg"}
+  ],
+  "cases": [
+    {"id": "lucia-dance-paperwork", "family": "lookup", "verb": "open", "query": "open the call sheet papperwork for the dance day", "now": "2025-08-12T09:00:00",
+     "expect": {"file": "dance-brief"}},
+    {"id": "lucia-dance-flash", "family": "lookup", "query": "what flash power did the rig run at", "now": "2025-08-12T09:00:00",
+     "expect": {"file": "dance-rig", "field": "flash-power"}},
+    {"id": "lucia-dance-shoot", "family": "activity", "query": "the raw i edited from the dance shoot", "now": "2025-08-12T09:00:00",
+     "reason": "The only edit event on a raw in the home at or before 12 Aug is on 10 Aug at 09:50 and names _DSC6021.cr3. _DSC6040.cr3 has only an open event.",
+     "expect": {"file": "dance-raw-6021"}},
+    {"id": "lucia-dance-none-nov", "family": "none", "query": "dancer headshots in november", "now": "2025-11-10T10:00:00",
+     "expect": {"none": true}},
+    {"id": "lucia-dance-print-monday", "family": "activity", "query": "the jpg i sent to print on monday", "now": "2025-08-11T18:00:00",
+     "reason": "The print event on Monday 11 Aug at 14:05 names IMG_0416.jpg, the only jpg in the dance folder.",
+     "expect": {"file": "dance-jpg"}},
+    {"id": "lucia-dance-tie-raw", "family": "tie", "query": "a raw from the dance session", "now": "2025-08-12T09:00:00",
+     "expect": {"any_of": ["dance-raw-6021", "dance-raw-6040"]}}
+  ]
+}

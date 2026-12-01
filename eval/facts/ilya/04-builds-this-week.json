@@ -1,0 +1,43 @@
+{
+  "pack": "04-builds-this-week",
+  "files": [
+    {"id": "sf-dmg", "path": "Developer/kiln-wt/shadow-fix/build/mac-arm64-demo/Kiln-demo.dmg", "mtime": "2026-11-26T10:16:00", "kind": "binary", "size": 2097152,
+     "strings": ["KilnDemo shadow-fix"]},
+    {"id": "lv-dmg", "path": "Developer/kiln-wt/lighting-v2/build/mac-arm64-demo/Kiln-demo.dmg", "mtime": "2026-11-26T16:41:00", "kind": "binary", "size": 2097152,
+     "strings": ["KilnDemo lighting-v2"]},
+    {"id": "lv-app", "path": "Developer/kiln-wt/lighting-v2/build/mac-arm64-release/Kiln.app/Contents/MacOS/Kiln", "mtime": "2026-11-29T18:21:00", "kind": "binary", "size": 3145728,
+     "strings": ["KilnLighting 2.0-rc1"]},
+    {"id": "ps-linux", "path": "Developer/kiln-wt/physics-spike/build/linux-x64-debug/Kiln", "mtime": "2026-11-27T14:01:00", "kind": "binary", "size": 3500000,
+     "strings": ["Kiln physics-spike debug"]},
+    {"id": "ac-dmg", "path": "Developer/kiln-wt/asset-cook/build/mac-arm64-demo/0c81b7.dmg", "mtime": "2026-11-29T09:06:00", "kind": "binary", "size": 1800000,
+     "strings": ["KilnDemo asset-cook"]},
+    {"id": "sf-app", "path": "Developer/kiln-wt/shadow-fix/build/mac-arm64-release/Kiln.app/Contents/MacOS/Kiln", "mtime": "2026-11-25T09:01:00", "kind": "binary", "size": 3000000,
+     "strings": ["KilnShadow 0.8"]}
+  ],
+  "events": [
+    {"t": "2026-11-25T09:00:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset mac-arm64-release", "cwd": "Developer/kiln-wt/shadow-fix", "outputs": ["sf-app"]},
+    {"t": "2026-11-26T10:15:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset mac-arm64-demo", "cwd": "Developer/kiln-wt/shadow-fix", "outputs": ["sf-dmg"]},
+    {"t": "2026-11-26T16:40:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset mac-arm64-demo", "cwd": "Developer/kiln-wt/lighting-v2", "outputs": ["lv-dmg"]},
+    {"t": "2026-11-27T14:00:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset linux-x64-debug", "cwd": "Developer/kiln-wt/physics-spike", "outputs": ["ps-linux"]},
+    {"t": "2026-11-29T09:05:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset mac-arm64-demo", "cwd": "Developer/kiln-wt/asset-cook", "outputs": ["ac-dmg"]},
+    {"t": "2026-11-29T18:20:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset mac-arm64-release", "cwd": "Developer/kiln-wt/lighting-v2", "outputs": ["lv-app"]}
+  ],
+  "cases": [
+    {"id": "ilya-bd-01", "family": "activity", "query": "where is that new macos demo build i built yesterday", "now": "2026-11-30T08:30:00",
+     "reason": "The build event of Sun 29 Nov 09:05 with the demo preset in asset-cook lists ac-dmg as output. No other demo build happened on 29 Nov.",
+     "expect": {"file": "ac-dmg"}},
+    {"id": "ilya-bd-02", "family": "activity", "query": "open the new macos build", "now": "2026-11-30T08:30:00", "verb": "open",
+     "reason": "The latest macos build is the release build of lighting-v2 on 29 Nov 18:20, which lists lv-app as output.",
+     "expect": {"file": "lv-app"}},
+    {"id": "ilya-bd-03", "family": "tie", "query": "the macos demo build from thursday", "now": "2026-11-30T08:30:00",
+     "reason": "Two demo builds ran on Thu 26 Nov, one in shadow-fix at 10:15 and one in lighting-v2 at 16:40. Both answer the query equally.",
+     "expect": {"any_of": ["sf-dmg", "lv-dmg"]}},
+    {"id": "ilya-bd-04", "family": "lookup", "query": "open the shdow fix demo image", "now": "2026-11-30T08:30:00", "verb": "open",
+     "expect": {"file": "sf-dmg"}},
+    {"id": "ilya-bd-05", "family": "vague", "query": "the physics build", "now": "2026-11-30T08:30:00",
+     "reason": "The query is short. The only physics-spike build event is the linux debug build of 27 Nov 14:00, which lists ps-linux as output.",
+     "expect": {"file": "ps-linux"}},
+    {"id": "ilya-bd-06", "family": "none", "query": "lighting tree windows build", "now": "2026-11-30T08:30:00",
+     "expect": {"none": true}}
+  ]
+}

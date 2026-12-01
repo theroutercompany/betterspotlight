@@ -1,0 +1,38 @@
+{
+  "pack": "03-class-11c",
+  "files": [
+    {"id": "11c-quiz3", "path": "Dept/11C/Quizzes/quiz3.md", "mtime": "2026-10-14T15:00:00", "kind": "doc", "title": "Quiz 3: waves (11C)",
+     "sections": [{"heading": "Questions", "body": "Q1. A wave has frequency 50 Hz and wavelength 6 m. Find its speed. Q2. Name two transverse waves."},
+                  {"heading": "Answer key", "body": "Q1: 300 m/s. Q2: light and water ripples."}],
+     "facts": {"11c-quiz3-q1-speed": "300 m/s"}},
+    {"id": "11c-lesson", "path": "Dept/11C/Plans/week-09-plan.md", "mtime": "2026-10-21T18:00:00", "kind": "doc", "title": "Week 9 plan (11C)",
+     "sections": [{"heading": "Starter", "body": "Shake a rope and mark the crests. Allow 6 minutes."},
+                  {"heading": "Main task", "body": "Pupils build a ripple tank demonstration."}],
+     "facts": {"11c-week9-starter": "Allow 6 minutes"}},
+    {"id": "11c-ws", "path": "Dept/11C/Handouts/waves-ws.txt", "mtime": "2026-10-22T07:45:00", "kind": "doc", "title": "Waves worksheet (11C)",
+     "sections": [{"heading": "Part A", "body": "Label the crest, the trough and the amplitude on the diagram."},
+                  {"heading": "Part B", "body": "A sound wave has speed 340 m/s and frequency 170 Hz. Find the wavelength. Answer: 2 m."}],
+     "facts": {"11c-ws-wavelength": "2 m"}},
+    {"id": "11c-grades", "path": "Dept/11C/Marks/11C-marks.csv", "mtime": "2026-10-16T12:00:00", "kind": "table",
+     "header": ["name", "quiz2", "quiz3"],
+     "rows": [["Oyelaran Ibekwe", "14", "15"], ["Ilse Marchetti", "9", "11.5"], ["Rafi Dunmore", "17", "18"]],
+     "facts": {"11c-ilse-quiz3": "11.5"}},
+    {"id": "11c-exam-a", "path": "Dept/11C/Papers/paper-a-2026.pdf", "mtime": "2026-10-05T09:00:00", "kind": "doc", "title": "Mock exam, paper A (11C)",
+     "sections": [{"heading": "Section 1", "body": "Questions on waves, light and sound. Allow 50 minutes."}]},
+    {"id": "11c-exam-b", "path": "Dept/11C/Papers/paper-b-2026.pdf", "mtime": "2026-10-05T09:04:00", "kind": "doc", "title": "Mock exam, paper B (11C)",
+     "sections": [{"heading": "Section 1", "body": "Questions on waves, light and sound. Allow 50 minutes."}]}
+  ],
+  "events": [
+    {"t": "2026-10-16T12:00:00", "action": "open", "app": "Numbers", "file": "11c-grades"},
+    {"t": "2026-10-21T18:00:00", "action": "edit", "app": "TextEdit", "file": "11c-lesson"},
+    {"t": "2026-10-22T07:45:00", "action": "print", "app": "Preview", "file": "11c-ws"}
+  ],
+  "cases": [
+    {"id": "samuel-11c-01", "family": "tie", "query": "the mock exam for 11c", "now": "2026-10-23T09:00:00", "expect": {"any_of": ["11c-exam-a", "11c-exam-b"]}},
+    {"id": "samuel-11c-02", "family": "activity", "query": "the thing i printed before first period yesterday", "now": "2026-10-23T09:00:00", "reason": "The only print event on 22 Oct is the 11C waves worksheet at 07:45. The lesson plan was edited, not printed.", "expect": {"file": "11c-ws"}},
+    {"id": "samuel-11c-03", "family": "lookup", "query": "wavelength in the sound wave question", "now": "2026-10-23T09:00:00", "expect": {"file": "11c-ws", "field": "11c-ws-wavelength"}},
+    {"id": "samuel-11c-04", "family": "lookup", "query": "speed of the wave in quiz three", "now": "2026-10-23T09:00:00", "expect": {"file": "11c-quiz3", "field": "11c-quiz3-q1-speed"}},
+    {"id": "samuel-11c-05", "family": "lookup", "query": "ilse marchety quiz 3 score", "now": "2026-10-23T09:00:00", "expect": {"file": "11c-grades", "field": "11c-ilse-quiz3"}},
+    {"id": "samuel-11c-06", "family": "lookup", "query": "how long is the starter in the week nine plan", "now": "2026-10-23T09:00:00", "expect": {"file": "11c-lesson", "field": "11c-week9-starter"}}
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "pack": "02-stays-2025",
+  "files": [
+    {"id": "rcpt-cdmx", "path": "Downloads/a7d20e5b.pdf", "mtime": "2025-06-09T12:20:00", "kind": "receipt",
+     "currency": "MXN", "symbol": "$", "symbol_after": false, "number_style": "1,234.56", "layout": "inline",
+     "charges": [["Stay, 5 nights", 8450.00], ["Cleaning", 650.00], ["Service fee", 1290.50]],
+     "decoys": [["Deposit, held not charged", 3000.00]],
+     "total_sentence": "You paid {total} for the stay in Roma Norte.", "total_position": "bottom",
+     "header": ["Calle Norte Stays", "Booking MX-88213"],
+     "footer": ["Roma Norte, Mexico City"],
+     "meta": [["Check-in", "3 Jun 2025"], ["Check-out", "8 Jun 2025"]],
+     "facts": {"booking": "MX-88213"}},
+    {"id": "doc-cdmx", "path": "Mail/fwd/msg_0603.txt", "mtime": "2025-06-03T08:05:00", "kind": "doc",
+     "title": "Your stay details",
+     "sections": [
+       {"heading": "Arrival", "body": "Keys in the lockbox by the door. Booking MX-88213."},
+       {"heading": "Paid", "body": "Amount paid to the host: {total:rcpt-cdmx}."}
+     ]},
+    {"id": "rcpt-edi", "path": "Downloads/inv-88a.pdf", "mtime": "2025-08-29T09:50:00", "kind": "receipt",
+     "currency": "GBP", "symbol": "£", "symbol_after": false, "number_style": "1,234.56", "layout": "table",
+     "charges": [["Two-bedroom flat, 7 nights", 1124.00], ["Final clean", 95.00]],
+     "decoys": [["Refund to card, not a charge", 120.00]],
+     "total_label": "Amount paid (GBP)", "total_position": "bottom",
+     "header": ["Moorland Lets Ltd", "Leith, Edinburgh"],
+     "footer": ["Deposit returned in five working days."],
+     "meta": [["Check-in", "21 Aug 2025"], ["Check-out", "28 Aug 2025"]]},
+    {"id": "doc-edi", "path": "Mail/fwd/msg_0821.txt", "mtime": "2025-08-21T17:30:00", "kind": "doc",
+     "title": "Arrival notes",
+     "sections": [
+       {"heading": "Keys", "body": "Keys are with the neighbour at number 4. Settled in full: {total:rcpt-edi}."}
+     ]},
+    {"id": "rcpt-porto", "path": "Downloads/0c9d2f61.pdf", "mtime": "2025-11-16T19:10:00", "kind": "receipt",
+     "currency": "EUR", "symbol": "€", "symbol_after": true, "number_style": "1 234,56", "layout": "table",
+     "charges": [["Apartment, 4 nights", 612.40], ["Booking fee", 18.90]],
+     "decoys": [["Card hold, released", 350.00]],
+     "total_label": "Total charged (EUR)", "total_position": "top",
+     "header": ["Douro Housing Lda", "Porto, Cedofeita"],
+     "footer": ["Questions go to the front desk."],
+     "meta": [["Check-in", "14 Nov 2025"]]},
+    {"id": "doc-porto", "path": "Mail/fwd/msg_1114.txt", "mtime": "2025-11-14T10:00:00", "kind": "doc",
+     "title": "Porto keys",
+     "sections": [
+       {"heading": "Pickup", "body": "The lockbox code is on the card taped inside the door. Amount charged: {total:rcpt-porto}."}
+     ]}
+  ],
+  "events": [],
+  "cases": [
+    {"id": "mara-stays25-01", "family": "lookup", "query": "the bill for the scottish flat", "now": "2025-12-01T09:00:00", "expect": {"file": "rcpt-edi", "field": "total"}},
+    {"id": "mara-stays25-02", "family": "lookup", "query": "how much I paid for the mexico city place in june", "now": "2025-12-01T09:00:00", "expect": {"file": "rcpt-cdmx", "field": "total"}},
+    {"id": "mara-stays25-03", "family": "lookup", "query": "the check-in day on the porto bill", "now": "2025-12-01T09:00:00", "expect": {"file": "rcpt-porto", "field": "meta:Check-in"}},
+    {"id": "mara-stays25-04", "family": "lookup", "query": "the mail with the porto key pickup details", "now": "2025-12-01T09:00:00", "expect": {"file": "doc-porto"}},
+    {"id": "mara-stays25-05", "family": "none", "query": "pharmacy receipt from last month", "now": "2025-12-01T09:00:00", "expect": {"none": true}},
+    {"id": "mara-stays25-06", "family": "none", "query": "tokyo ryokan booking from spring", "now": "2025-12-01T09:00:00", "expect": {"none": true}}
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "pack": "07-catalog-presets",
+  "files": [
+    {"id": "catalog-db", "path": "Library/Catalog/c9e4f1.sqlite", "mtime": "2025-10-14T08:30:00", "kind": "sqlite",
+     "tables": [
+       {"name": "collections", "columns": ["name", "images", "export_size"],
+        "rows": [["Vineyard selects", "14", "2400px"], ["Bakery test", "6", "1200px"]]},
+       {"name": "keywords", "columns": ["image", "keyword"],
+        "rows": [["IMG_0092.psd", "vineyard-grade"], ["_DSC7301.cr3", "bakery"]]}
+     ],
+     "facts": {"vine-selects-size": "2400px"}},
+    {"id": "presets", "path": "Library/Presets/2f81c0.jsonc", "mtime": "2025-09-01T10:00:00", "kind": "json",
+     "comments": ["Export presets. The web preset is used for client previews."],
+     "content": {"presets": [
+       {"name": "Web 2048", "long_edge": 2048, "quality": 82, "sharpen": "standard"},
+       {"name": "Print 300", "long_edge": 6000, "quality": 95, "sharpen": "off"}
+     ]},
+     "facts": {"long-edge-web": "2048"}},
+    {"id": "export-log", "path": "Library/Logs/3d7a19.jsonl", "mtime": "2025-10-23T16:44:00", "kind": "json",
+     "content": [
+       {"t": "2025-09-17T11:02:00", "preset": "Web 2048", "files": 14, "dest": "Exports/Vineyard"},
+       {"t": "2025-10-23T16:44:00", "preset": "Web 2048", "files": 23, "dest": "Exports/Bakery"}
+     ],
+     "facts": {"last-export-count": "23"}},
+    {"id": "tags-db", "path": "Library/Catalog/5a1e0c.db", "mtime": "2025-10-02T09:00:00", "kind": "sqlite",
+     "tables": [{"name": "tags", "columns": ["tag", "count"], "rows": [["wedding", "41"], ["dance", "27"], ["vineyard", "19"]]}]},
+    {"id": "note", "path": "Library/Notes/ce21.txt", "mtime": "2025-10-03T17:20:00", "kind": "text",
+     "content": "Back up the catalog before the wedding invoice run.\nKeep Web 2048 for client previews.\n"},
+    {"id": "tags-json", "path": "Library/Keywords/8e4b.json", "mtime": "2025-06-20T12:00:00", "kind": "json",
+     "content": {"vocabulary": ["wedding", "dance", "vineyard", "bakery"], "synonyms": {"vines": "vineyard"}}}
+  ],
+  "events": [
+    {"t": "2025-10-14T08:30:00", "action": "open", "app": "Lumen Catalog", "file": "catalog-db"}
+  ],
+  "cases": [
+    {"id": "lucia-cat-selects-size", "family": "lookup", "query": "what export size is set on the vineyard selects collection", "now": "2025-10-15T09:00:00",
+     "expect": {"file": "catalog-db", "field": "vine-selects-size"}},
+    {"id": "lucia-cat-web-edge", "family": "lookup", "query": "what long edge the web export preset uses", "now": "2025-10-15T09:00:00",
+     "expect": {"file": "presets", "field": "long-edge-web"}},
+    {"id": "lucia-cat-last-count", "family": "lookup", "query": "how many files the last web export sent", "now": "2025-10-24T09:00:00",
+     "expect": {"file": "export-log", "field": "last-export-count"}},
+    {"id": "lucia-cat-open", "family": "lookup", "verb": "open", "query": "open the vineyard catalog", "now": "2025-10-15T09:00:00",
+     "expect": {"file": "catalog-db"}},
+    {"id": "lucia-cat-tuesday", "family": "activity", "query": "the database i opened on tuesday", "now": "2025-10-15T09:00:00",
+     "reason": "Lumen Catalog opened c9e4f1.sqlite at 08:30 on Tuesday 14 Oct. No other open event that day names a database.",
+     "expect": {"file": "catalog-db"}},
+    {"id": "lucia-cat-note", "family": "lookup", "query": "the note about backing up before the wedding", "now": "2025-10-15T09:00:00",
+     "expect": {"file": "note"}}
+  ]
+}

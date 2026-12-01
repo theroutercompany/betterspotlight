@@ -1,0 +1,55 @@
+{
+  "pack": "01-stays-2024",
+  "files": [
+    {"id": "rcpt-alfama", "path": "Downloads/9c3e0f1a.pdf", "mtime": "2024-02-19T08:41:00", "kind": "receipt",
+     "currency": "EUR", "symbol": "€", "symbol_after": true, "number_style": "1.234,56", "layout": "table",
+     "charges": [["Accommodation, 6 nights", 540.00], ["Cleaning fee", 45.00], ["Tourist tax", 12.30]],
+     "decoys": [["Security deposit, refunded", 200.00]],
+     "total_label": "Amount paid (EUR)", "total_position": "bottom",
+     "header": ["Lusa Stays", "Rua Verde 14, Alfama, Lisbon"],
+     "footer": ["Thank you for staying with us."],
+     "meta": [["Check-in", "12 Feb 2024"], ["Check-out", "18 Feb 2024"]]},
+    {"id": "conf-alfama", "path": "Mail/attachments/conf_4471.pdf", "mtime": "2024-01-22T10:12:00", "kind": "doc",
+     "title": "Booking confirmation",
+     "sections": [
+       {"heading": "Stay", "body": "Studio in Alfama, Lisbon. Two guests. Host replies within a day."},
+       {"heading": "Payment", "body": "Paid in full by card. Amount paid: {total:rcpt-alfama}."}
+     ]},
+    {"id": "itin-alfama", "path": "Notes/itin_0212.md", "mtime": "2024-02-12T07:30:00", "kind": "doc",
+     "title": "Itinerary",
+     "sections": [
+       {"heading": "Week", "body": "Tram 28 for groceries. Train from the airport on day one. Money spent on the flat so far: {total:rcpt-alfama}."}
+     ]},
+    {"id": "rcpt-oct", "path": "Downloads/Invoice_1102.pdf", "mtime": "2024-10-24T19:05:00", "kind": "receipt",
+     "currency": "EUR", "symbol": "€", "symbol_after": false, "number_style": "1 234,56", "layout": "inline",
+     "charges": [["Stay, 7 nights", 1180.50], ["Cleaning", 60.00], ["Late check-out", 35.00]],
+     "decoys": [["Earlier balance", 300.00]],
+     "total_label": "Total (EUR)", "total_position": "top",
+     "header": ["Belém flat, Lisbon"],
+     "footer": ["Payment received by card."],
+     "meta": [["Check-in", "7 Oct 2024"], ["Check-out", "14 Oct 2024"]]},
+    {"id": "conf-oct", "path": "Mail/attachments/conf_9902.pdf", "mtime": "2024-09-02T16:40:00", "kind": "doc",
+     "title": "Booking confirmation",
+     "sections": [
+       {"heading": "Stay", "body": "Flat in Belém, Lisbon. Two guests, seven nights."},
+       {"heading": "Code", "body": "Confirmation code CF-9902-OB."},
+       {"heading": "Payment", "body": "Amount paid: {total:rcpt-oct}."}
+     ],
+     "facts": {"code": "CF-9902-OB"}},
+    {"id": "itin-oct", "path": "Notes/itin_1019.md", "mtime": "2024-10-19T21:02:00", "kind": "doc",
+     "title": "Itinerary",
+     "sections": [
+       {"heading": "Week", "body": "Pastel de nata on Rua de Belém. Bus 15E to the river. Spent so far: {total:rcpt-oct}."}
+     ]}
+  ],
+  "events": [],
+  "cases": [
+    {"id": "mara-stays24-01", "family": "lookup", "query": "how much was the alfama bill in the end", "now": "2025-03-01T10:00:00", "expect": {"file": "rcpt-alfama", "field": "total"}},
+    {"id": "mara-stays24-02", "family": "tie", "query": "lisbon receipts from last year", "now": "2025-03-01T10:00:00", "expect": {"any_of": ["rcpt-alfama", "rcpt-oct"]}},
+    {"id": "mara-stays24-03", "family": "sum", "query": "everything I paid for my two lisbon stays", "now": "2025-03-01T10:00:00", "expect": {"sum": ["rcpt-alfama", "rcpt-oct"], "field": "total"}},
+    {"id": "mara-stays24-04", "family": "lookup", "query": "when did I leave the alfama flat", "now": "2025-03-01T10:00:00", "expect": {"file": "rcpt-alfama", "field": "meta:Check-out"}},
+    {"id": "mara-stays24-05", "family": "none", "query": "receipt from the oslo hotel in march", "now": "2025-03-01T10:00:00", "expect": {"none": true}},
+    {"id": "mara-stays24-06", "family": "none", "query": "my car rental agreement from the summer", "now": "2025-03-01T10:00:00", "expect": {"none": true}},
+    {"id": "mara-stays24-07", "family": "lookup", "query": "the code for the october booking", "now": "2025-03-01T10:00:00", "expect": {"file": "conf-oct", "field": "code"}}
+  ]
+}

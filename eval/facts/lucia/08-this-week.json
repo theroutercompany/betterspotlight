@@ -1,0 +1,47 @@
+{
+  "pack": "08-this-week",
+  "files": [
+    {"id": "raw-7301", "path": "Pictures/Sessions/2025-10-18/_DSC7301.cr3", "mtime": "2025-10-18T11:05:00", "kind": "binary", "size": 14100, "strings": ["Canon EOS R5"]},
+    {"id": "raw-7302", "path": "Pictures/Sessions/2025-10-18/_DSC7302.cr3", "mtime": "2025-10-18T11:31:00", "kind": "binary", "size": 14900, "strings": ["RF 100mm F2.8L Macro"]},
+    {"id": "bakery-psd", "path": "Pictures/Sessions/2025-10-18/IMG_0520.psd", "mtime": "2025-10-21T17:00:00", "kind": "binary", "size": 18800, "strings": ["Nordal Bakery"]},
+    {"id": "bakery-jpg", "path": "Pictures/Sessions/2025-10-18/IMG_0524.jpg", "mtime": "2025-10-22T16:40:00", "kind": "binary", "size": 6200, "strings": ["sRGB IEC61966-2.1"]},
+    {"id": "bakery-sidecar", "path": "Pictures/Sessions/2025-10-18/0d5e.json", "mtime": "2025-10-18T18:10:00", "kind": "json",
+     "content": {"body": "Canon EOS R5", "frame_count": 12, "lighting": "two strips, tent"},
+     "facts": {"frame-count": "12"}},
+    {"id": "bakery-brief", "path": "Pictures/Sessions/2025-10-18/7c1f.txt", "mtime": "2025-10-17T18:00:00", "kind": "text",
+     "content": "Product shots: three loaves, plain sheet, no props.\n"},
+    {"id": "bakery-invoice", "path": "Documents/Billing/e8a4b2c1.pdf", "mtime": "2025-10-22T09:15:00", "kind": "receipt",
+     "currency": "EUR", "symbol": "€", "symbol_after": true, "number_style": "1.234,56", "layout": "table",
+     "total_position": "after_charges", "total_label": "Balance (EUR)",
+     "header": ["Brennan-Akintola Photography", "Invoice BA-0431"],
+     "meta": [["Client", "Nordal Bakery GmbH"], ["Issued", "22 Oct 2025"]],
+     "charges": [["Product shoot, half day", 640.0], ["Retouch, 12 frames", 180.0]],
+     "decoys": [["Deposit received", 250.0]]}
+  ],
+  "events": [
+    {"t": "2025-10-21T09:00:00", "action": "open", "app": "Grade", "file": "bakery-sidecar"},
+    {"t": "2025-10-21T15:10:00", "action": "edit", "app": "Grade", "file": "bakery-psd"},
+    {"t": "2025-10-21T17:00:00", "action": "save", "app": "Grade", "file": "bakery-psd"},
+    {"t": "2025-10-22T16:40:00", "action": "edit", "app": "Grade", "file": "bakery-jpg"},
+    {"t": "2025-10-23T09:30:00", "action": "save", "app": "Invoicer", "file": "bakery-invoice"}
+  ],
+  "cases": [
+    {"id": "lucia-week-the-edit", "family": "vague", "query": "the edit", "now": "2025-10-24T18:00:00",
+     "reason": "The latest edit before now is Grade's edit of IMG_0524.jpg on 22 Oct at 16:40. The psd edit on 21 Oct is older.",
+     "expect": {"file": "bakery-jpg"}},
+    {"id": "lucia-week-raws", "family": "vague", "query": "last weekends raws", "now": "2025-10-24T18:00:00",
+     "reason": "Both raws from the 18 Oct shoot have no event. The psd and the sidecar in the same folder have edit, save and open events, so the pattern of use points to that folder and its raws.",
+     "expect": {"any_of": ["raw-7301", "raw-7302"]}},
+    {"id": "lucia-week-bakery-one", "family": "vague", "query": "the bakery photo i edited and saved", "now": "2025-10-24T18:00:00",
+     "reason": "IMG_0520.psd is the only bakery photo with both an edit and a save: Grade edited it at 15:10 and saved it at 17:00 on 21 Oct. The jpg has an edit only.",
+     "expect": {"file": "bakery-psd"}},
+    {"id": "lucia-week-invoice-thu", "family": "activity", "query": "the invoice i saved on thursday", "now": "2025-10-24T18:00:00",
+     "reason": "The save event on Thursday 23 Oct at 09:30 names the Nordal invoice.",
+     "expect": {"file": "bakery-invoice"}},
+    {"id": "lucia-week-camera-tue", "family": "activity", "query": "the camera data i opened on tuesday", "now": "2025-10-24T18:00:00",
+     "reason": "The only open event on Tuesday 21 Oct is on the sidecar 0d5e.json at 09:00.",
+     "expect": {"file": "bakery-sidecar"}},
+    {"id": "lucia-week-frames", "family": "lookup", "query": "how many frames the camera logged for the bakery session", "now": "2025-10-24T18:00:00",
+     "expect": {"file": "bakery-sidecar", "field": "frame-count"}}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "pack": "03-phil",
+  "files": [
+    {"id": "phil-a4", "path": "Uni/PHIL-110/a4.pdf", "mtime": "2026-10-05T11:00:00", "kind": "doc",
+     "title": "Ethics handout: essay on Mill",
+     "sections": [{"heading": "Prompt", "body": "Write 1500 words on whether Mill's harm principle survives the case of compulsory vaccination."}]},
+    {"id": "phil-hw", "path": "Uni/PHIL-110/hw4.md", "mtime": "2026-10-08T13:20:00", "kind": "doc",
+     "title": "Homework 4: reading questions",
+     "sections": [{"body": "Week 4 reading: answer three questions on Hobbes. Not marked."}]},
+    {"id": "phil-ps", "path": "Uni/PHIL-110/ps4.pdf", "mtime": "2026-10-12T10:10:00", "kind": "doc",
+     "title": "Problem set 4: logic warm-ups",
+     "sections": [{"body": "Truth tables for five short arguments."}]},
+    {"id": "phil-rubric", "path": "Uni/PHIL-110/assignment-4.md", "mtime": "2026-10-06T18:40:00", "kind": "doc",
+     "title": "Marking rubric: ethics essay",
+     "sections": [{"body": "Argument 5 marks, use of sources 3 marks, clarity 2 marks."}]},
+    {"id": "phil-lab", "path": "Uni/PHIL-110/lab4.py", "mtime": "2026-10-14T09:45:00", "kind": "text",
+     "content": "# Tutorial 4: word counter for essay drafts\n\n\ndef count_words(text):\n    return len(text.split())\n\n\nprint(count_words(\"harm principle\"))\n"},
+    {"id": "phil-lecture", "path": "Uni/PHIL-110/lecture-notes.md", "mtime": "2026-10-19T21:00:00", "kind": "doc",
+     "title": "Lecture notes: Mill and harm",
+     "sections": [{"body": "The harm principle says the state may limit liberty only to prevent harm to others."}]},
+    {"id": "phil-syllabus", "path": "Uni/PHIL-110/syllabus.md", "mtime": "2026-09-08T10:00:00", "kind": "doc",
+     "title": "PHIL-110 Ethics: course outline",
+     "sections": [{"heading": "Assessment", "body": "Two short papers 30 percent. Final essay: 40 percent. Participation 10 percent."}],
+     "facts": {"phil-final-weight": "Final essay: 40 percent"}}
+  ],
+  "events": [
+    {"t": "2026-10-20T08:40:00", "action": "print", "app": "Preview", "file": "phil-lecture"}
+  ],
+  "cases": [
+    {"id": "noor-phil-01", "family": "lookup", "query": "the mill essay prompt for number four", "now": "2026-11-20T10:00:00", "expect": {"file": "phil-a4"}},
+    {"id": "noor-phil-02", "family": "lookup", "query": "ethics rubric, marks for each part", "now": "2026-11-20T10:00:00", "expect": {"file": "phil-rubric"}},
+    {"id": "noor-phil-03", "family": "none", "query": "kant essay due date", "now": "2026-11-20T10:00:00", "expect": {"none": true}},
+    {"id": "noor-phil-04", "family": "activity", "query": "the sheet i printed before class on tuesday", "now": "2026-10-20T12:00:00", "reason": "The only print event on Tuesday 20 Oct, at 08:40, is for phil-lecture.", "expect": {"file": "phil-lecture"}},
+    {"id": "noor-phil-05", "family": "lookup", "query": "ethcis course outline, what is the final essay worth", "now": "2026-11-20T10:00:00", "expect": {"file": "phil-syllabus", "field": "phil-final-weight"}},
+    {"id": "noor-phil-06", "family": "lookup", "verb": "open", "query": "open the ethics slides for the class", "now": "2026-11-20T10:00:00", "expect": {"file": "phil-lecture"}}
+  ]
+}

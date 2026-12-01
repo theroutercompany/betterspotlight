@@ -1,0 +1,51 @@
+{
+  "pack": "02-runs-march",
+  "files": [
+    {"id": "log-0312", "path": "Lab/runs/r0312/log.jsonl", "mtime": "2026-03-12T16:56:00", "kind": "json",
+     "content": [
+       {"t": "2026-03-12T09:05:00", "cycle": 1, "event": "start"},
+       {"t": "2026-03-12T16:55:00", "cycle": 200, "event": "stop"}
+     ]},
+    {"id": "out-0312", "path": "Lab/runs/r0312/out.csv", "mtime": "2026-03-12T17:40:00", "kind": "table",
+     "header": ["cycle", "capacity_mAh_g", "coulombic_eff"],
+     "rows": [["1", "1812", "0.9921"], ["100", "1544", "0.9968"], ["200", "1431", "0.9974"]],
+     "facts": {"cap-200": "1431"}},
+    {"id": "params-0312", "path": "Lab/runs/r0312/params.json", "mtime": "2026-03-11T16:10:00", "kind": "json",
+     "content": {"run": "r0312", "anode": "Si-C 30 wt%", "electrolyte": "LP57 + 2% FEC", "rate": "C/5", "temp_C": 25, "cutoff_V": [2.7, 4.2]},
+     "facts": {"electrolyte": "LP57 + 2% FEC"}},
+    {"id": "log-0318", "path": "Lab/runs/r0318/log.jsonl", "mtime": "2026-03-18T18:02:00", "kind": "json",
+     "content": [
+       {"t": "2026-03-18T09:00:00", "cycle": 1, "event": "start"},
+       {"t": "2026-03-18T13:20:00", "cycle": 143, "event": "hold", "note": "thermal trip at 61 C, cell paused"},
+       {"t": "2026-03-18T18:00:00", "cycle": 200, "event": "stop"}
+     ],
+     "facts": {"hold-reason": "thermal trip at 61 C"}},
+    {"id": "out-0318", "path": "Lab/runs/r0318/out.csv", "mtime": "2026-03-18T18:50:00", "kind": "table",
+     "header": ["cycle", "capacity_mAh_g", "coulombic_eff"],
+     "rows": [["1", "1798", "0.9919"], ["100", "1510", "0.9963"], ["200", "1288", "0.9961"]],
+     "facts": {"cap-200": "1288"}},
+    {"id": "params-0318", "path": "Lab/runs/r0318/params.json", "mtime": "2026-03-17T15:40:00", "kind": "json",
+     "content": {"run": "r0318", "anode": "Si-C 30 wt%", "electrolyte": "LP57 + 5% FEC", "rate": "C/5", "temp_C": 25, "cutoff_V": [2.7, 4.2]},
+     "facts": {"electrolyte": "LP57 + 5% FEC"}}
+  ],
+  "events": [
+    {"t": "2026-03-12T17:41:00", "action": "save", "app": "Terminal", "file": "out-0312"},
+    {"t": "2026-03-18T18:55:00", "action": "save", "app": "Terminal", "file": "out-0318"},
+    {"t": "2026-03-19T17:02:00", "action": "save", "app": "Terminal", "file": "log-0318"}
+  ],
+  "cases": [
+    {"id": "kenji-march-01", "family": "lookup", "query": "capacity at two hundred cycles in run 0318", "now": "2026-03-20T09:00:00",
+     "expect": {"file": "out-0318", "field": "cap-200"}},
+    {"id": "kenji-march-02", "family": "lookup", "query": "electrolyte mix used in run 0312", "now": "2026-03-20T09:00:00",
+     "expect": {"file": "params-0312", "field": "electrolyte"}},
+    {"id": "kenji-march-03", "family": "lookup", "query": "what hold reasn was logged in run 0318", "now": "2026-03-20T09:00:00",
+     "expect": {"file": "log-0318", "field": "hold-reason"}},
+    {"id": "kenji-march-04", "family": "lookup", "verb": "open", "query": "open the anode settings for run 0312", "now": "2026-03-20T09:00:00",
+     "expect": {"file": "params-0312"}},
+    {"id": "kenji-march-05", "family": "activity", "query": "the run log i saved yesterday", "now": "2026-03-20T09:00:00",
+     "reason": "The only save event on 19 Mar is the run 0318 log at 17:02.",
+     "expect": {"file": "log-0318"}},
+    {"id": "kenji-march-06", "family": "none", "query": "capacity at cycle 200 in run 0325", "now": "2026-03-20T09:00:00",
+     "expect": {"none": true}}
+  ]
+}

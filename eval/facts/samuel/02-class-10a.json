@@ -1,0 +1,37 @@
+{
+  "pack": "02-class-10a",
+  "files": [
+    {"id": "10a-quiz3", "path": "Physics/10A/Assessments/quiz3.md", "mtime": "2026-10-09T13:55:00", "kind": "doc", "title": "Quiz 3: energy transfers (10A)",
+     "sections": [{"heading": "Questions", "body": "Q1. A 2 kg ball is dropped from a height of 5 m. Find its kinetic energy at the bottom, taking g as 10 m/s squared. Q2. State the law of conservation of energy."},
+                  {"heading": "Answer key", "body": "Q1: 100 J. Q2: energy cannot be created or destroyed."}],
+     "facts": {"10a-quiz3-q1-energy": "100 J"}},
+    {"id": "10a-lesson", "path": "Physics/10A/Plans/energy-stores.md", "mtime": "2026-10-27T22:40:00", "kind": "doc", "title": "Energy stores plan (10A)",
+     "sections": [{"heading": "Starter", "body": "Show a stretched band and ask where the energy goes. Allow 5 minutes."},
+                  {"heading": "Main task", "body": "Pupils sort devices by energy store."}]},
+    {"id": "10a-ws", "path": "Physics/10A/Handouts/energy-ws-b.txt", "mtime": "2026-10-16T13:00:00", "kind": "doc", "title": "Energy worksheet B (10A)",
+     "sections": [{"heading": "Part A", "body": "Calculate the kinetic energy of a 1.5 kg cart moving at 4 m/s. Answer: 12 J."},
+                  {"heading": "Part B", "body": "Explain why a moving bicycle eventually stops without a pedal force."}],
+     "facts": {"10a-ws-partA-answer": "12 J"}},
+    {"id": "10a-grades", "path": "Physics/10A/Records/10A-term-2-scores.csv", "mtime": "2026-10-20T08:25:00", "kind": "table",
+     "header": ["pupil", "quiz1", "quiz2", "quiz3"],
+     "rows": [["Aziz Marrero-Lund", "13", "14", "16"], ["Kalani Oduya", "10", "11", "12.5"], ["Sunniva Brandt", "17", "18", "18"]],
+     "facts": {"10a-kalani-quiz3": "12.5"}},
+    {"id": "10a-exam-a", "path": "Physics/10A/Tests/10A-test-version-A.pdf", "mtime": "2026-10-02T10:15:00", "kind": "doc", "title": "End of term test, version A (10A)",
+     "sections": [{"heading": "Section 1", "body": "Twelve questions on energy, work and power. Allow 45 minutes."}]},
+    {"id": "10a-exam-b", "path": "Physics/10A/Tests/10A-test-version-B.pdf", "mtime": "2026-10-02T10:20:00", "kind": "doc", "title": "End of term test, version B (10A)",
+     "sections": [{"heading": "Section 1", "body": "Twelve questions on energy, work and power. Allow 45 minutes."}]}
+  ],
+  "events": [
+    {"t": "2026-10-09T13:55:00", "action": "edit", "app": "TextEdit", "file": "10a-quiz3"},
+    {"t": "2026-10-20T08:30:00", "action": "open", "app": "Numbers", "file": "10a-grades"},
+    {"t": "2026-10-27T22:40:00", "action": "save", "app": "TextEdit", "file": "10a-lesson"}
+  ],
+  "cases": [
+    {"id": "samuel-10a-01", "family": "tie", "query": "10a end of term test", "now": "2026-10-28T08:00:00", "expect": {"any_of": ["10a-exam-a", "10a-exam-b"]}},
+    {"id": "samuel-10a-02", "family": "none", "query": "10a test version C", "now": "2026-10-28T08:00:00", "expect": {"none": true}},
+    {"id": "samuel-10a-03", "family": "activity", "query": "the file i saved late last night for 10a", "now": "2026-10-28T08:00:00", "reason": "The only save event before now is the 10A energy stores plan on 27 Oct at 22:40.", "expect": {"file": "10a-lesson"}},
+    {"id": "samuel-10a-04", "family": "lookup", "query": "score for kalani on quiz 3", "now": "2026-10-28T08:00:00", "expect": {"file": "10a-grades", "field": "10a-kalani-quiz3"}},
+    {"id": "samuel-10a-05", "family": "lookup", "query": "kinetc energy of the falling ball at the bottom", "now": "2026-10-28T08:00:00", "expect": {"file": "10a-quiz3", "field": "10a-quiz3-q1-energy"}},
+    {"id": "samuel-10a-06", "family": "lookup", "query": "cart kinetic energy worksheet answer", "now": "2026-10-28T08:00:00", "expect": {"file": "10a-ws", "field": "10a-ws-partA-answer"}}
+  ]
+}

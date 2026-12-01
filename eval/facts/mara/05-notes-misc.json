@@ -1,0 +1,45 @@
+{
+  "pack": "05-notes-misc",
+  "files": [
+    {"id": "ideas", "path": "Notes/ideas-misc.md", "mtime": "2025-05-02T20:00:00", "kind": "text",
+     "content": "# Ideas\n\n- Short post on pricing for freelance translators\n- Ask Kasia about the Lusa Stays deposit\n- Glossary of kiln terms for the next client\n"},
+    {"id": "bag", "path": "Notes/bag_v2.txt", "mtime": "2025-06-30T18:10:00", "kind": "text",
+     "content": "Packing list, city trip\n\n- charger and two plug adapters\n- rain jacket\n- ID card in the blue sleeve\n- reading glasses, spare case\n- laptop sleeve, mouse\n- medication for three days\n"},
+    {"id": "expenses", "path": "Finance/expenses-export.json", "mtime": "2025-05-31T07:00:00", "kind": "json",
+     "content": [
+       {"date": "2025-05-02", "vendor": "Cafe Lumen", "category": "food", "amount": 4.20, "currency": "EUR"},
+       {"date": "2025-05-09", "vendor": "Bahnhof Kiosk", "category": "travel", "amount": 12.80, "currency": "EUR"},
+       {"date": "2025-05-14", "vendor": "Papierwelt", "category": "office", "amount": 23.50, "currency": "EUR"},
+       {"date": "2025-05-21", "vendor": "Cafe Lumen", "category": "food", "amount": 3.90, "currency": "EUR"}
+     ],
+     "facts": {"vendor": "Cafe Lumen"}},
+    {"id": "synclog", "path": "Finance/sync.log.jsonl", "mtime": "2025-06-14T03:12:00", "kind": "json",
+     "content": [
+       {"ts": "2025-06-13T23:40:00", "event": "backup", "status": "ok", "files": 412},
+       {"ts": "2025-06-14T03:10:00", "event": "backup", "status": "error", "detail": "quota exceeded on remote"},
+       {"ts": "2025-06-14T03:15:00", "event": "backup", "status": "retry", "files": 19}
+     ]},
+    {"id": "glossary", "path": "Work/gl.sqlite", "mtime": "2025-03-22T10:00:00", "kind": "sqlite",
+     "tables": [
+       {"name": "terms", "columns": ["source_de", "target_en", "note"],
+        "rows": [
+          ["Wirkungsgrad", "efficiency", "engineering, not finance"],
+          ["Dichtung", "gasket", "seal, rubber"],
+          ["Lieferant", "supplier", "business"]
+        ]}
+     ]},
+    {"id": "fridge", "path": "Notes/fridge-list.md", "mtime": "2025-05-29T19:45:00", "kind": "text",
+     "content": "Groceries\n\n- oat milk\n- lentils, two bags\n- lemons\n- coffee beans, dark roast\n"},
+    {"id": "wordlist", "path": "Notes/word-list-old.txt", "mtime": "2024-11-20T12:00:00", "kind": "text",
+     "content": "Old word list from the spring project. Mostly verbs of motion.\nmove, carry, drift, fold\n"}
+  ],
+  "events": [],
+  "cases": [
+    {"id": "mara-misc-01", "family": "lookup", "query": "the german word for efficiency in my glossary", "now": "2025-06-30T09:00:00", "expect": {"file": "glossary"}},
+    {"id": "mara-misc-02", "family": "lookup", "query": "the coffee place I logged in the spending app", "now": "2025-06-30T09:00:00", "expect": {"file": "expenses", "field": "vendor"}},
+    {"id": "mara-misc-03", "family": "lookup", "query": "the backup run that errored with a quota message", "now": "2025-06-30T09:00:00", "expect": {"file": "synclog"}},
+    {"id": "mara-misc-04", "family": "lookup", "query": "the bag checklist with the charger", "now": "2025-06-30T09:00:00", "expect": {"file": "bag"}},
+    {"id": "mara-misc-05", "family": "none", "query": "sourdough starter feeding schedule", "now": "2025-06-30T09:00:00", "expect": {"none": true}},
+    {"id": "mara-misc-06", "family": "none", "query": "passport renewal reminder", "now": "2025-06-30T09:00:00", "expect": {"none": true}}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "pack": "01-cs",
+  "files": [
+    {"id": "cs-a4", "path": "Uni/CS-341/a4.pdf", "mtime": "2026-10-05T10:12:00", "kind": "doc",
+     "title": "Algorithms handout: assignment 4",
+     "sections": [
+       {"heading": "Question 1", "body": "Implement union-find with path compression and submit the code with a short test."},
+       {"heading": "Question 2", "body": "Compare the running time of two sorting methods on 10000 random items."}
+     ]},
+    {"id": "cs-hw", "path": "Uni/CS-341/hw4.md", "mtime": "2026-10-08T14:00:00", "kind": "doc",
+     "title": "Homework 4: practice questions",
+     "sections": [{"body": "Practice on heaps and priority queues. This sheet is not marked."}]},
+    {"id": "cs-ps", "path": "Uni/CS-341/ps4.pdf", "mtime": "2026-10-12T09:00:00", "kind": "doc",
+     "title": "Problem set 4: graph search",
+     "sections": [{"body": "Breadth-first and depth-first search on the three sample graphs."}]},
+    {"id": "cs-rubric", "path": "Uni/CS-341/assignment-4.md", "mtime": "2026-10-06T16:30:00", "kind": "doc",
+     "title": "Marking sheet: algorithms task 4",
+     "sections": [{"body": "Union-find code: 6 marks. Tests and style: 4 marks."}]},
+    {"id": "cs-lab", "path": "Uni/CS-341/lab4.py", "mtime": "2026-10-14T11:20:00", "kind": "text",
+     "content": "# Lab 4: random graph generator\nimport random\n\nSEED = 4187\n\n\ndef make_graph(n, p):\n    rng = random.Random(SEED)\n    return [(i, j) for i in range(n) for j in range(i + 1, n) if rng.random() < p]\n\n\nif __name__ == \"__main__\":\n    print(len(make_graph(20, 0.3)))\n"},
+    {"id": "cs-lecture", "path": "Uni/CS-341/lecture-notes.md", "mtime": "2026-09-30T18:00:00", "kind": "doc",
+     "title": "Lecture notes: week 6 hashing",
+     "sections": [{"body": "Hash tables with chaining. Load factor and resizing."}]},
+    {"id": "cs-syllabus", "path": "Uni/CS-341/syllabus.pdf", "mtime": "2026-09-10T09:00:00", "kind": "doc",
+     "title": "CS-341 Algorithms: course outline",
+     "sections": [
+       {"heading": "Assessment", "body": "Assignments 40 percent, midterm 20 percent, final exam 40 percent."},
+       {"heading": "Final exam", "body": "Final exam: Monday 14 December, 09:00, main hall."}
+     ],
+     "facts": {"cs-final-exam": "Monday 14 December"}}
+  ],
+  "events": [
+    {"t": "2026-10-27T22:40:00", "action": "open", "app": "Editor", "file": "cs-lecture"}
+  ],
+  "cases": [
+    {"id": "noor-cs-01", "family": "lookup", "query": "the algorithms handout for assignment four with the union find question", "now": "2026-11-20T10:00:00", "expect": {"file": "cs-a4"}},
+    {"id": "noor-cs-02", "family": "lookup", "query": "marking sheet for the algorithms task number four", "now": "2026-11-20T10:00:00", "expect": {"file": "cs-rubric"}},
+    {"id": "noor-cs-03", "family": "lookup", "query": "algoritms course outline, when is the final exam", "now": "2026-11-20T10:00:00", "expect": {"file": "cs-syllabus", "field": "cs-final-exam"}},
+    {"id": "noor-cs-04", "family": "none", "query": "algorithms assignment nine", "now": "2026-11-20T10:00:00", "expect": {"none": true}},
+    {"id": "noor-cs-05", "family": "activity", "query": "the file i had open late on the 27th of october", "now": "2026-10-28T09:00:00", "reason": "The only open event, on 27 Oct at 22:40, is on cs-lecture.", "expect": {"file": "cs-lecture"}},
+    {"id": "noor-cs-06", "family": "lookup", "query": "lab scrpit with the seed in it", "now": "2026-11-20T10:00:00", "expect": {"file": "cs-lab"}}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "pack": "05-school-admin",
+  "files": [
+    {"id": "handbook", "path": "Admin/Handbook/staff-handbook-2026.pdf", "mtime": "2026-09-01T08:00:00", "kind": "doc", "title": "Staff handbook 2026-27",
+     "pages": 40,
+     "filler": ["Staff arrive at the site by 8:10 each morning.", "Registers are completed in the first five minutes of each period.", "Requests for leave go to the business manager on the official form.", "Corridors are kept clear of bags during changeover.", "The first aid room is open from 8:00 to 16:00.", "Trips need approval from the educational visits co-ordinator.", "Displays are updated at the start of each half term."],
+     "sections": [{"heading": "Canteen", "body": "The canteen contract is held by Brookfield Catering. Menus change each half term.", "at": 0.4},
+                  {"heading": "Phones", "body": "Mobile phones stay in lockers during lessons. If a pupil's photo is found on a staff phone, report it within 24 hours to the head of year.", "at": 0.9}],
+     "facts": {"handbook-phone-deadline": "within 24 hours"}},
+    {"id": "timetable", "path": "Admin/Timetable/timetable-2026-27.json", "mtime": "2026-09-02T09:00:00", "kind": "json",
+     "content": {"week": "A", "lessons": [{"day": "Mon", "period": 1, "class": "9B", "room": "S3"}, {"day": "Tue", "period": 3, "class": "11C", "room": "Room L4"}, {"day": "Wed", "period": 2, "class": "12A", "room": "S1"}]},
+     "facts": {"tue-p3-11c-room": "Room L4"}},
+    {"id": "rooms", "path": "Admin/Site/rooms-plan.txt", "mtime": "2026-08-28T10:00:00", "kind": "text",
+     "content": "Ground floor: S1 to S4 are science labs.\nS3 physics lab: capacity 30, bench count 12.\nL4 is the sixth-form study room.\nThe key cabinet is in office 2.\n",
+     "facts": {"room-s3-capacity": "capacity 30"}},
+    {"id": "minutes", "path": "Admin/Meetings/staff-meeting-minutes-oct.md", "mtime": "2026-10-22T19:45:00", "kind": "doc", "title": "Staff meeting minutes, 16 October",
+     "sections": [{"heading": "Actions", "body": "Lab bench inspection moved to 3 November. Facilities to fix the S3 fume cupboard before half term."}]},
+    {"id": "scan", "path": "Admin/Scans/scan_0042.pdf", "mtime": "2026-10-09T08:30:00", "kind": "doc", "title": "Letter from the council",
+     "sections": [{"heading": "Notice", "body": "The car park entrance on Mill Lane closes from 4 January for resurfacing. Staff use the north gate."}]},
+    {"id": "fire-drill", "path": "Admin/Site/fire-drill-plan.md", "mtime": "2026-09-15T11:00:00", "kind": "doc", "title": "Fire drill plan 2026",
+     "sections": [{"heading": "Assembly", "body": "Form tutors meet their group at the far end of the netball court. Roll call must finish within 5 minutes."}],
+     "facts": {"firedrill-assembly": "far end of the netball court"}}
+  ],
+  "events": [
+    {"t": "2026-10-22T19:45:00", "action": "edit", "app": "Pages", "file": "minutes"}
+  ],
+  "cases": [
+    {"id": "samuel-admin-01", "family": "activity", "query": "the meeting notes i was editing on thursday evening", "now": "2026-10-23T09:00:00", "reason": "The only edit event on Thu 22 Oct in the evening is the minutes file at 19:45.", "expect": {"file": "minutes"}},
+    {"id": "samuel-admin-02", "family": "lookup", "query": "how soon must a phone rule breach be reported", "now": "2026-10-23T09:00:00", "expect": {"file": "handbook", "field": "handbook-phone-deadline"}},
+    {"id": "samuel-admin-03", "family": "lookup", "query": "tuesday period three room for 11c", "now": "2026-10-23T09:00:00", "expect": {"file": "timetable", "field": "tue-p3-11c-room"}},
+    {"id": "samuel-admin-04", "family": "lookup", "query": "where do we muster in a fire drll", "now": "2026-10-23T09:00:00", "expect": {"file": "fire-drill", "field": "firedrill-assembly"}},
+    {"id": "samuel-admin-05", "family": "lookup", "query": "the council letter about the car park", "now": "2026-10-23T09:00:00", "expect": {"file": "scan"}},
+    {"id": "samuel-admin-06", "family": "lookup", "query": "capacity of the s3 physics lab", "now": "2026-10-23T09:00:00", "expect": {"file": "rooms", "field": "room-s3-capacity"}}
+  ]
+}

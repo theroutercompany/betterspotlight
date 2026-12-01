@@ -1,0 +1,89 @@
+{
+  "pack": "09-decoded",
+  "files": [
+    {"id": "style-rail", "path": "Work/briefs/4e1b07.docx", "mtime": "2025-09-22T10:20:00", "kind": "doc",
+     "title": "Style guide for rail manuals, DE to EN",
+     "sections": [
+       {"heading": "Units", "body": "Put a space before each unit symbol, for example 4,5 kN becomes 4.5 kN. Keep the symbols themselves unchanged."},
+       {"heading": "Warnings", "body": "Translate Achtung as Caution and Gefahr as Danger. Use Warning only for hazards that are not immediate."},
+       {"heading": "Brake terms", "body": "Bremsbelag is brake pad. Bremsklotz is brake block. Never use the two words for one part in the same manual."},
+       {"heading": "Delivery", "body": "Send the first 20 pages by 3 October 2025. The client reviewer is Ruth Eberle."}
+     ]},
+    {"id": "cpd-plan", "path": "Papers/cpd_plan_2026.docx", "mtime": "2025-10-06T15:00:00", "kind": "doc",
+     "title": "Professional development plan 2026",
+     "sections": [
+       {"heading": "Goals", "body": "Finish the sworn-translation prep course by June 2026. Add one medical-device client by autumn."},
+       {"heading": "Courses", "body": "Terminology workshop on pharmaceutical labels, 9 hours, on 11 March 2026. Course fee: 280 EUR."},
+       {"heading": "Reading", "body": "One book on post-editing machine translation per quarter."},
+       {"heading": "Budget", "body": "Set aside 600 EUR for training this year. Keep the receipts in the training folder."}
+     ],
+     "facts": {"course-fee": "280 EUR"}},
+    {"id": "fees-forum", "path": "Work/conf/fees_matrix.xlsx", "mtime": "2025-10-14T11:45:00", "kind": "table",
+     "header": ["tier", "member", "early_fee_eur", "late_fee_eur", "sponsor_code"],
+     "rows": [
+       ["Student", "no", "90", "120", "none"],
+       ["Member", "yes", "150", "190", "none"],
+       ["Non-member", "no", "210", "260", "none"],
+       ["Speaker", "yes", "0", "0", "none"],
+       ["Sponsor guest", "no", "175", "220", "HX-4410"]
+     ],
+     "facts": {"sponsor-code": "HX-4410"}},
+    {"id": "plants", "path": "Notes/tab_0604.xlsx", "mtime": "2025-11-03T08:10:00", "kind": "table",
+     "header": ["plant", "spot", "water_every_days", "last_repot", "note"],
+     "rows": [
+       ["Monstera", "living room window", "7", "Mar 2025", "Yellow leaves after the heater is on"],
+       ["Fiddle leaf fig", "hall", "10", "Jun 2024", "Turn a quarter turn each week"],
+       ["Peace lily", "bathroom", "5", "Sep 2025", "Droops when dry, recovers in an hour"],
+       ["Jade plant", "kitchen sill", "21", "Feb 2023", "Water only when the soil is fully dry"],
+       ["Basil", "kitchen sill", "2", "Oct 2025", "Pinch the flower heads"]
+     ],
+     "facts": {"peace-lily-note": "Droops when dry, recovers in an hour"}},
+    {"id": "almond-cake", "path": "Notes/kitchen/almond-cake.txt", "mtime": "2025-08-17T16:05:00", "kind": "text",
+     "encoding": "latin-1",
+     "content": "Bolo de amêndoa da Avó Conceição\n\n250 g de açúcar\n200 g de amêndoa moída\n4 ovos, separados\nraspa de um limão\nforma de 22 cm, untada com manteiga\nforno a 170 graus, 35 minutos\n",
+     "facts": {"cake-oven": "forno a 170 graus, 35 minutos"}},
+    {"id": "choir", "path": "Notes/Choir/rehearsal_plan.txt", "mtime": "2025-09-30T19:20:00", "kind": "text",
+     "encoding": "utf-16",
+     "content": "Choir rehearsal plan, autumn\n\nTuesday: full choir, Sanctus\nThursday: sopranos and altos, bars 1 to 32\nConcert: 13 December 2025, St. Ana church\nBring the blue folder with the pencil marks\n"},
+    {"id": "choir-dates", "path": "Notes/Choir/dates.csv.gz", "mtime": "2025-11-10T20:00:00", "kind": "table",
+     "header": ["date", "event", "place"],
+     "rows": [
+       ["2025-11-29", "Sectional rehearsal, altos", "Hall B"],
+       ["2025-12-09", "Full run-through", "St. Ana church"],
+       ["2025-12-13", "Concert", "St. Ana church"]
+     ]},
+    {"id": "house-sit", "path": "Downloads/4b2d91.zip", "mtime": "2025-11-24T08:04:00", "kind": "archive",
+     "members": [
+       {"path": "handover/bins.txt", "content": "Grey bin on Tuesday evening, paper bin on alternate Thursdays. The key to the bin store hangs by the fridge.\n"},
+       {"path": "handover/cat.txt", "content": "The cat is called Pimenta. Two spoons of wet food at 08:00, and keep the dry bowl full.\n"},
+       {"path": "handover/wifi.txt", "content": "Coimbra flat, third floor. Router sits under the stairs. Guest network is Azulejo-Guest. The password is on the router label.\n"}
+     ]}
+  ],
+  "events": [
+    {"t": "2025-11-24T08:05:00", "action": "download", "app": "Safari", "outputs": ["house-sit"]},
+    {"t": "2025-11-27T21:10:00", "action": "edit", "app": "TextEdit", "file": "choir"},
+    {"t": "2025-10-15T19:00:00", "action": "edit", "app": "Numbers", "file": "fees-forum"},
+    {"t": "2025-10-29T20:15:00", "action": "edit", "app": "Numbers", "file": "fees-forum"},
+    {"t": "2025-11-19T21:30:00", "action": "edit", "app": "Numbers", "file": "fees-forum"}
+  ],
+  "cases": [
+    {"id": "mara-dec-01", "family": "lookup", "query": "what the pharma labels course costs me", "now": "2025-12-03T09:00:00", "expect": {"file": "cpd-plan", "field": "course-fee"}},
+    {"id": "mara-dec-02", "family": "lookup", "query": "the sponsor code for the langauge forum", "now": "2025-12-03T09:00:00", "expect": {"file": "fees-forum", "field": "sponsor-code"}},
+    {"id": "mara-dec-03", "family": "lookup", "query": "what the peace lily does when it dries out", "now": "2025-12-03T09:00:00", "expect": {"file": "plants", "field": "peace-lily-note"}},
+    {"id": "mara-dec-04", "family": "lookup", "query": "the coimbra flat instructions", "now": "2025-12-03T09:00:00", "expect": {"file": "house-sit"}},
+    {"id": "mara-dec-05", "family": "lookup", "query": "oven heat for avo conceicao's recipe", "now": "2025-12-03T09:00:00", "expect": {"file": "almond-cake", "field": "cake-oven"}},
+    {"id": "mara-dec-06", "family": "lookup", "query": "my style notes for the rail manuals", "now": "2025-12-03T09:00:00", "expect": {"file": "style-rail"}},
+    {"id": "mara-dec-07", "family": "tie", "query": "when the choir concert is", "now": "2025-12-03T09:00:00", "expect": {"any_of": ["choir", "choir-dates"]}},
+    {"id": "mara-dec-08", "family": "none", "query": "the cat vaccination certificate", "now": "2025-12-03T09:00:00", "expect": {"none": true}},
+    {"id": "mara-dec-09", "family": "none", "query": "dark chocolate torte recipe", "now": "2025-12-03T09:00:00", "expect": {"none": true}},
+    {"id": "mara-dec-10", "family": "activity", "query": "the cat papers i grabbed off the web monday", "now": "2025-11-25T20:00:00",
+     "reason": "Download event on the house-sit archive, 2025-11-24 08:05, which is a Monday and before now.",
+     "expect": {"file": "house-sit"}},
+    {"id": "mara-dec-11", "family": "activity", "query": "the choir sheet i was editing thursday night", "now": "2025-11-28T08:00:00",
+     "reason": "Edit event on the choir rehearsal plan, 2025-11-27 21:10, which is a Thursday and before now.",
+     "expect": {"file": "choir"}},
+    {"id": "mara-dec-12", "family": "vague", "query": "the spreadsheet", "now": "2025-12-03T09:00:00",
+     "reason": "Edit events on the fee table on three evenings, 15 Oct to 19 Nov. The plant sheet has no event, so the pattern of use points to the fee table.",
+     "expect": {"file": "fees-forum"}}
+  ]
+}

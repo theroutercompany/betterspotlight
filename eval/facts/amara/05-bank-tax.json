@@ -1,0 +1,54 @@
+{
+  "pack": "05-bank-tax",
+  "files": [
+    {"id": "apr-bank", "path": "Finance/bank/ex-0401.csv", "mtime": "2025-04-30T20:00:00", "kind": "table",
+     "header": ["date", "description", "amount_eur", "reference"],
+     "rows": [["2025-04-01", "Harrow Cleaning Co.", "-312.66", "HC-0401"], ["2025-04-22", "Card terminal fee", "-39.20", "TF-0422"]]},
+    {"id": "may-bank", "path": "Finance/bank/ex-0501.csv", "mtime": "2025-05-31T20:00:00", "kind": "table",
+     "header": ["date", "description", "amount_eur", "reference"],
+     "rows": [["2025-05-02", "Harrow Cleaning Co.", "-312.66", "HC-0502"], ["2025-05-14", "Tellwell Insurance premium", "-262.40", "INS-55017"], ["2025-05-20", "Card terminal fee", "-41.85", "TF-0520"], ["2025-05-29", "Transfer to savings", "-500.00", "SAV-0529"]],
+     "facts": {"insurance-ref": "INS-55017"}},
+    {"id": "jun-bank", "path": "Finance/bank/ex-0601.csv", "mtime": "2025-06-27T18:04:00", "kind": "table",
+     "header": ["date", "description", "amount_eur", "reference"],
+     "rows": [["2025-06-03", "Harrow Cleaning Co.", "-312.66", "HC-0603"], ["2025-06-17", "Quill Accountancy", "-180.00", "QA-0617"], ["2025-06-26", "Card terminal fee", "-38.10", "TF-0626"]]},
+    {"id": "tax", "path": "Finance/tax/9b1e0c47.pdf", "mtime": "2025-05-20T09:00:00", "kind": "doc",
+     "title": "Notice of assessment, 2024/25",
+     "pages": 20,
+     "filler": [
+       "Returns must be filed online before the due date.",
+       "Please keep your records for at least six years.",
+       "Interest is charged on late payments at the statutory rate.",
+       "Allowances are shown in the schedule attached to this notice.",
+       "Contact the office if any details of this notice are incorrect."],
+     "sections": [
+       {"heading": "Amount payable", "body": "Tax payable for 2024/25: EUR 4,180.22.", "at": 0.05},
+       {"heading": "Reliefs", "body": "Trading losses carried forward have been applied in full.", "at": 0.5}],
+     "facts": {"tax-payable": "4,180.22"}},
+    {"id": "letter", "path": "Finance/tax/3d8a0f61.txt", "mtime": "2025-06-18T11:00:00", "kind": "doc",
+     "title": "Letter from Quill Accountancy",
+     "sections": [
+       {"heading": "Next steps", "body": "Please send the bank exports for the year by 15 July. Your return is due by 31 January 2026."}],
+     "facts": {"filing-deadline": "31 January 2026"}},
+    {"id": "tsv", "path": "Finance/tax/d07c52a9.tsv", "mtime": "2025-03-11T10:00:00", "kind": "table",
+     "header": ["date", "item", "paid_eur"],
+     "rows": [["2025-02-04", "Accounting software", "19.90"], ["2025-03-11", "Domain renewal", "12.00"]]}
+  ],
+  "events": [
+    {"t": "2025-06-27T18:05:00", "action": "download", "app": "Browser", "file": "jun-bank"}
+  ],
+  "cases": [
+    {"id": "amara-bank-01", "family": "lookup", "query": "when is the accountnt filing deadline", "now": "2025-07-01T09:00:00",
+     "expect": {"file": "letter", "field": "filing-deadline"}},
+    {"id": "amara-bank-02", "family": "lookup", "query": "insurance premium reference in may", "now": "2025-06-30T09:00:00",
+     "expect": {"file": "may-bank", "field": "insurance-ref"}},
+    {"id": "amara-bank-03", "family": "lookup", "query": "how much tax do i owe for 2024 25", "now": "2025-07-01T09:00:00",
+     "expect": {"file": "tax", "field": "tax-payable"}},
+    {"id": "amara-bank-04", "family": "lookup", "verb": "open", "query": "open the assessment from the revenue", "now": "2025-07-01T09:00:00",
+     "expect": {"file": "tax"}},
+    {"id": "amara-bank-05", "family": "activity", "query": "the bank export I downloaded on friday", "now": "2025-06-28T09:00:00",
+     "reason": "The only download event on a bank file is the June export, Friday 27 June at 18:05.",
+     "expect": {"file": "jun-bank"}},
+    {"id": "amara-bank-06", "family": "none", "query": "fee from the bank in december", "now": "2025-12-05T09:00:00",
+     "expect": {"none": true}}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "pack": "05-bio",
+  "files": [
+    {"id": "bio-a4", "path": "Uni/BIO-152/a4.pdf", "mtime": "2026-10-05T13:00:00", "kind": "doc",
+     "title": "Biology handout: assignment 4",
+     "sections": [{"body": "Short answers on mitosis and the cell cycle. Draw the phases."}]},
+    {"id": "bio-hw", "path": "Uni/BIO-152/hw4.md", "mtime": "2026-10-08T17:00:00", "kind": "doc",
+     "title": "Homework 4: ATP and respiration",
+     "sections": [{"body": "Balance the glycolysis equation. Not marked."}]},
+    {"id": "bio-ps", "path": "Uni/BIO-152/ps4.pdf", "mtime": "2026-10-12T12:30:00", "kind": "doc",
+     "title": "Problem set 4: enzyme kinetics",
+     "sections": [{"body": "Michaelis-Menten questions 1 to 5."}]},
+    {"id": "bio-rubric", "path": "Uni/BIO-152/assignment-4.md", "mtime": "2026-10-06T20:00:00", "kind": "doc",
+     "title": "Mark scheme: biology task 4",
+     "sections": [{"body": "Diagram 4 marks, short answers 6 marks."}]},
+    {"id": "bio-lab", "path": "Uni/BIO-152/lab4.py", "mtime": "2026-10-15T10:00:00", "kind": "text",
+     "content": "# Lab 4: count cells under the microscope\n\n\ndef cells_per_field(counts):\n    return sum(counts) / len(counts)\n\n\nprint(cells_per_field([12, 9, 15]))\n"},
+    {"id": "bio-lecture", "path": "Uni/BIO-152/lecture-notes.md", "mtime": "2026-10-02T18:30:00", "kind": "doc",
+     "title": "Lecture notes: cell membranes and transport",
+     "sections": [{"body": "Diffusion, osmosis and active transport across the membrane."}]},
+    {"id": "bio-syllabus", "path": "Uni/BIO-152/syllabus.md", "mtime": "2026-09-11T09:00:00", "kind": "doc",
+     "title": "BIO-152 Cell biology: course outline",
+     "sections": [{"heading": "Grading", "body": "Labs 25 percent, exams 55 percent, problem sets 20 percent."}],
+     "facts": {"bio-lab-weight": "Labs 25 percent"}}
+  ],
+  "events": [
+    {"t": "2026-10-18T15:20:00", "action": "edit", "app": "Editor", "file": "bio-hw"}
+  ],
+  "cases": [
+    {"id": "noor-bio-01", "family": "lookup", "query": "mitosis questions in the biology handout", "now": "2026-11-20T10:00:00", "expect": {"file": "bio-a4"}},
+    {"id": "noor-bio-02", "family": "lookup", "query": "the biology session on cell membranes", "now": "2026-11-20T10:00:00", "expect": {"file": "bio-lecture"}},
+    {"id": "noor-bio-03", "family": "lookup", "query": "mark scheme for the biology task number four", "now": "2026-11-20T10:00:00", "expect": {"file": "bio-rubric"}},
+    {"id": "noor-bio-04", "family": "activity", "query": "the file i was editing on sunday afternoon for biology", "now": "2026-10-18T18:00:00", "reason": "The only edit event on Sunday 18 Oct, at 15:20, is on bio-hw.", "expect": {"file": "bio-hw"}},
+    {"id": "noor-bio-05", "family": "lookup", "query": "bio syllabs, how much the labs count", "now": "2026-11-20T10:00:00", "expect": {"file": "bio-syllabus", "field": "bio-lab-weight"}},
+    {"id": "noor-bio-06", "family": "lookup", "verb": "run", "query": "run the bio lab script", "now": "2026-11-20T10:00:00", "expect": {"file": "bio-lab"}}
+  ]
+}
