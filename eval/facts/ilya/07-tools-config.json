@@ -1,0 +1,48 @@
+{
+  "pack": "07-tools-config",
+  "files": [
+    {"id": "tl-cook", "path": "Developer/kiln-tools/scripts/cook_assets.py", "mtime": "2026-11-02T16:00:00", "kind": "text",
+     "content": "import sys\n\nJOBS = 6\n\ndef cook(paths):\n    for p in paths:\n        print('cook', p, 'jobs', JOBS)\n",
+     "facts": {"cook-jobs": "JOBS = 6"}},
+    {"id": "tl-bump", "path": "Developer/kiln-tools/scripts/bump_version.sh", "mtime": "2026-10-20T09:00:00", "kind": "text",
+     "content": "#!/bin/sh\nset -e\nTARGET=release/1.5\ngit checkout -b \"$TARGET\"\n",
+     "facts": {"bump-target": "release/1.5"}},
+    {"id": "tl-gh-release", "path": "Developer/kiln-tools/ci/github-release.yml", "mtime": "2026-11-05T10:00:00", "kind": "text",
+     "content": "name: release\non:\n  push:\n    tags: ['v*']\njobs:\n  publish:\n    runs-on: macos-15-arm64\n",
+     "facts": {"ci-runner-os": "macos-15-arm64"}},
+    {"id": "tl-linux-debug", "path": "Developer/kiln-tools/ci/linux-debug.yml", "mtime": "2026-10-29T13:00:00", "kind": "text",
+     "content": "name: linux-debug\non: [pull_request]\njobs:\n  build:\n    runs-on: ubuntu-24.04\n"},
+    {"id": "tl-launch", "path": "Developer/kiln-tools/.vscode/launch.jsonc", "mtime": "2026-11-03T12:00:00", "kind": "json",
+     "content": {"version": "0.2.0", "configurations": [{"name": "demo reel", "type": "lldb", "args": ["--scene", "demo_reel", "--no-vsync"]}]},
+     "comments": ["debugger launch profiles", "demo reel arguments follow the demo preset"],
+     "facts": {"launch-demo-args": "--no-vsync"}},
+    {"id": "tl-tooling", "path": "Developer/kiln-tools/tooling.json", "mtime": "2026-11-01T09:30:00", "kind": "json",
+     "content": {"name": "kiln-tools", "version": "3.7.1", "private": true},
+     "facts": {"tooling-version": "3.7.1"}},
+    {"id": "tl-notarize", "path": "Developer/kiln-tools/scripts/notarize.sh", "mtime": "2026-10-22T15:00:00", "kind": "text",
+     "content": "#!/bin/sh\nxcrun notarytool submit \"$1\" --keychain-profile kiln-notary --wait\n"}
+  ],
+  "events": [
+    {"t": "2026-11-03T08:00:00", "action": "run", "app": "Terminal", "file": "tl-cook"},
+    {"t": "2026-11-04T08:10:00", "action": "run", "app": "Terminal", "file": "tl-cook"},
+    {"t": "2026-11-05T10:00:00", "action": "edit", "app": "Zed", "file": "tl-gh-release"}
+  ],
+  "cases": [
+    {"id": "ilya-tl-01", "family": "lookup", "query": "runner image the publish job uses", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "tl-gh-release", "field": "ci-runner-os"}},
+    {"id": "ilya-tl-02", "family": "lookup", "query": "which debugger switch turns off vsync for the demo reel run", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "tl-launch", "field": "launch-demo-args"}},
+    {"id": "ilya-tl-03", "family": "lookup", "query": "which version the kiln tools are at", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "tl-tooling", "field": "tooling-version"}},
+    {"id": "ilya-tl-04", "family": "lookup", "query": "run the script that bakes the art", "now": "2026-11-30T08:00:00", "verb": "run",
+     "expect": {"file": "tl-cook"}},
+    {"id": "ilya-tl-05", "family": "vague", "query": "the bake script", "now": "2026-11-30T08:00:00",
+     "reason": "The query is short. The bake script is the only file in the tools folder with run events, on 3 and 4 Nov.",
+     "expect": {"file": "tl-cook"}},
+    {"id": "ilya-tl-06", "family": "tie", "query": "the yaml file for the build pipeline", "now": "2026-11-30T08:00:00",
+     "reason": "Both CI yaml files define a pipeline in the ci folder. Either one fits the query equally.",
+     "expect": {"any_of": ["tl-gh-release", "tl-linux-debug"]}},
+    {"id": "ilya-tl-07", "family": "none", "query": "linux runner for the release workflow", "now": "2026-11-30T08:00:00",
+     "expect": {"none": true}}
+  ]
+}

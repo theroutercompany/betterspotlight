@@ -1,0 +1,90 @@
+{
+  "pack": "09-decoded",
+  "files": [
+    {"id": "foodbank", "path": "Documents/Notes/foodbank-shifts.docx", "mtime": "2026-10-14T19:30:00", "kind": "doc",
+     "title": "Campus food bank: volunteer shifts",
+     "sections": [
+       {"heading": "Role", "body": "Sorting donated tins and checking best-before dates. Shifts run in the basement of the student centre."},
+       {"heading": "Schedule", "body": "Every Tuesday from 17:30 to 19:30, starting 20 October. Swap shifts in the group chat."},
+       {"heading": "Training", "body": "Food safety course, forty minutes, before the first shift."},
+       {"heading": "Contact", "body": "Coordinator office: room B-07. Bring a reusable bag on the first shift."}
+     ],
+     "facts": {"foodbank-room": "B-07"}},
+    {"id": "physio-plan", "path": "Documents/Health/pt-exercises.docx", "mtime": "2026-11-03T12:00:00", "kind": "doc",
+     "title": "Physio plan: knee strengthening",
+     "sections": [
+       {"heading": "Exercises", "body": "Single-leg step-downs, three sets of ten on each side, every other day."},
+       {"heading": "Load", "body": "Keep runs under 5 km until the pain has been gone for two weeks."},
+       {"heading": "Return visit", "body": "Back at the clinic on 2 December for a gait review."}
+     ],
+     "facts": {"physio-return": "2 December"}},
+    {"id": "library-loans", "path": "Documents/Study/library-loans.xlsx", "mtime": "2026-10-30T14:00:00", "kind": "table",
+     "header": ["title", "borrowed", "due", "renewals", "branch"],
+     "rows": [
+       ["Ecology of wetlands", "2026-10-01", "2026-10-29", "1", "Main"],
+       ["A field guide to lichens", "2026-10-06", "2026-11-05", "0", "Science"],
+       ["The Dutch canal age", "2026-10-12", "2026-11-09", "2", "Main"],
+       ["Field notes on trees", "2026-10-20", "2026-11-17", "0", "Science"],
+       ["Gardening in clay soil", "2026-10-27", "2026-12-10", "0", "Branch East"],
+       ["Short history of the bicycle", "2026-11-02", "2026-11-30", "1", "Main"]
+     ],
+     "facts": {"library-due": "2026-12-10"}},
+    {"id": "tutor-pay", "path": "Documents/Finance/sheet_b.xlsx", "mtime": "2026-11-10T09:00:00", "kind": "table",
+     "header": ["week", "hours", "rate_cad", "note"],
+     "rows": [
+       ["12 Oct", "3", "22.50", "homework help"],
+       ["26 Oct", "4", "22.50", "drop-in"],
+       ["2 Nov", "4", "24.00", "new rate"],
+       ["5 Nov", "3", "24.00", "exam prep"],
+       ["9 Nov", "5", "24.00", "homework help"]
+     ],
+     "facts": {"raised-rate": "24.00"}},
+    {"id": "steps-export", "path": "Documents/Health/export_77.csv.gz", "mtime": "2026-11-09T07:00:00", "kind": "table",
+     "header": ["date", "steps", "distance_km"],
+     "rows": [
+       ["2026-11-02", "8120", "6.1"],
+       ["2026-11-03", "10455", "7.9"],
+       ["2026-11-04", "6012", "4.5"],
+       ["2026-11-05", "9870", "7.4"],
+       ["2026-11-06", "12003", "9.0"]
+     ]},
+    {"id": "club-roster", "path": "Desktop/club-roster.csv", "mtime": "2026-09-22T17:20:00", "kind": "table", "encoding": "utf-16",
+     "header": ["name", "role", "dues_paid"],
+     "rows": [
+       ["Priya", "treasurer", "yes"],
+       ["Sam", "secretary", "no"],
+       ["Jonah", "member", "yes"],
+       ["Hana", "member", "yes"],
+       ["Marco", "member", "no"]
+     ]},
+    {"id": "trip-kit", "path": "Downloads/bd7e2a.zip", "mtime": "2026-11-12T10:14:00", "kind": "archive",
+     "members": [
+       {"path": "trip/route.txt", "content": "Day 1: train to the lake hut. Day 2: loop trail, 14 km. Meet at the car park at 08:00."},
+       {"path": "trip/packing.txt", "content": "Waterproof shell, two wool layers, headlamp, first-aid kit, two litres of water."},
+       {"path": "trip/contacts.txt", "content": "Group leader: Ines. Phone ends in 4410. The hut booking is under her name."}
+     ]},
+    {"id": "leg-workout", "path": "Documents/Health/leg-workout.txt", "mtime": "2026-10-27T18:00:00", "kind": "text", "encoding": "latin-1",
+     "content": "Leg workout at home: sit-to-stand, calf raises and step-ups, three sets of ten.\nHold a wall for balance. Keep a rest day between sessions: deux jours, c'est très bien.\nCoach: Hélène Dupré. Each session lasts 25 minutes.\n",
+     "facts": {"leg-session-length": "25 minutes"}}
+  ],
+  "events": [
+    {"t": "2026-11-16T07:40:00", "action": "open", "app": "Numbers", "file": "steps-export"},
+    {"t": "2026-11-17T19:05:00", "action": "open", "app": "Numbers", "file": "tutor-pay"},
+    {"t": "2026-11-12T10:15:00", "action": "download", "app": "Browser", "file": "trip-kit"}
+  ],
+  "cases": [
+    {"id": "noor-dec-01", "family": "lookup", "query": "which room the coordinater sits in at the campus pantry", "now": "2026-11-20T10:00:00", "expect": {"file": "foodbank", "field": "foodbank-room"}},
+    {"id": "noor-dec-02", "family": "lookup", "query": "when do I go back to the physio clinic", "now": "2026-11-20T10:00:00", "expect": {"file": "physio-plan", "field": "physio-return"}},
+    {"id": "noor-dec-03", "family": "lookup", "query": "when does the gardening book have to go back", "now": "2026-11-20T10:00:00", "expect": {"file": "library-loans", "field": "library-due"}},
+    {"id": "noor-dec-04", "family": "lookup", "query": "the hourly figure after my raise on the tutoring pay", "now": "2026-11-20T10:00:00", "expect": {"file": "tutor-pay", "field": "raised-rate"}},
+    {"id": "noor-dec-05", "family": "lookup", "query": "my step counts for the autumn", "now": "2026-11-20T10:00:00", "expect": {"file": "steps-export"}},
+    {"id": "noor-dec-06", "family": "lookup", "query": "the society list of who still owes dues", "now": "2026-11-20T10:00:00", "expect": {"file": "club-roster"}},
+    {"id": "noor-dec-07", "family": "tie", "query": "the at-home set I do for my leg", "now": "2026-11-20T10:00:00", "expect": {"any_of": ["physio-plan", "leg-workout"]}},
+    {"id": "noor-dec-08", "family": "none", "query": "the food bank shift on a saturday morning", "now": "2026-11-20T10:00:00", "expect": {"none": true}},
+    {"id": "noor-dec-09", "family": "none", "query": "the clinic invoice for my last physio visit", "now": "2026-11-20T10:00:00", "expect": {"none": true}},
+    {"id": "noor-dec-10", "family": "activity", "query": "the workbook with my tutoring pay that i opened tuesday evening", "now": "2026-11-17T21:00:00", "reason": "The only open event on Tuesday 17 Nov is at 19:05, for tutor-pay.", "expect": {"file": "tutor-pay"}},
+    {"id": "noor-dec-11", "family": "activity", "query": "that bundle i grabbed off the internet on thursday morning", "now": "2026-11-12T12:00:00", "reason": "The only download event on Thursday 12 Nov is at 10:15, for trip-kit.", "expect": {"file": "trip-kit"}},
+    {"id": "noor-dec-12", "family": "vague", "query": "knee", "now": "2026-11-18T10:00:00", "reason": "Only the physio plan has the word knee, and it has no event. The Monday 16 Nov open event is on the steps export in the same folder.", "expect": {"file": "physio-plan"}},
+    {"id": "noor-dec-13", "family": "lookup", "query": "helene dupre how long", "now": "2026-11-20T10:00:00", "expect": {"file": "leg-workout", "field": "leg-session-length"}}
+  ]
+}

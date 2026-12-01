@@ -1,0 +1,32 @@
+{
+  "pack": "90-from-memory",
+  "cases": [
+    {"id": "noor-bio-01-m", "pair": "noor-bio-01", "family": "lookup", "query": "biology handout cell division questions with stage drawing", "now": "2026-11-20T10:00:00", "expect": {"file": "05-bio:bio-a4"}},
+    {"id": "noor-bio-02-m", "pair": "noor-bio-02", "family": "lookup", "query": "open biology lecture notes moving in and out of cells", "now": "2026-11-20T10:00:00", "expect": {"file": "05-bio:bio-lecture"}},
+    {"id": "noor-bio-03-m", "pair": "noor-bio-03", "family": "lookup", "query": "biology mark scheme marks split diagram and short answers", "now": "2026-11-20T10:00:00", "expect": {"file": "05-bio:bio-rubric"}},
+    {"id": "noor-bio-05-m", "pair": "noor-bio-05", "family": "lookup", "query": "cell biology course outline how much the labs count", "now": "2026-11-20T10:00:00", "expect": {"file": "05-bio:bio-syllabus", "field": "bio-lab-weight"}},
+    {"id": "noor-bio-06-m", "pair": "noor-bio-06", "family": "lookup", "query": "run the biology lab script that counts cells", "now": "2026-11-20T10:00:00", "expect": {"file": "05-bio:bio-lab"}},
+    {"id": "noor-cs-01-m", "pair": "noor-cs-01", "family": "lookup", "query": "algorithms handout with disjoint sets question", "now": "2026-11-20T10:00:00", "expect": {"file": "01-cs:cs-a4"}},
+    {"id": "noor-cs-02-m", "pair": "noor-cs-02", "family": "lookup", "query": "algorithms coursework marking guide marks for code and testing", "now": "2026-11-20T10:00:00", "expect": {"file": "01-cs:cs-rubric"}},
+    {"id": "noor-cs-03-m", "pair": "noor-cs-03", "family": "lookup", "query": "date of algorithms end of term exam", "now": "2026-11-20T10:00:00", "expect": {"file": "01-cs:cs-syllabus", "field": "cs-final-exam"}},
+    {"id": "noor-cs-06-m", "pair": "noor-cs-06", "family": "lookup", "query": "algoritms lab script for random connection patterns", "now": "2026-11-20T10:00:00", "expect": {"file": "01-cs:cs-lab"}},
+    {"id": "noor-math-01-m", "pair": "noor-math-01", "family": "lookup", "query": "linear algebera problem sheet with special vectors", "now": "2026-11-20T10:00:00", "expect": {"file": "02-math:math-ps"}},
+    {"id": "noor-math-02-m", "pair": "noor-math-02", "family": "lookup", "query": "linear algebra lab script that checks if a matrix can be inverted", "now": "2026-11-20T10:00:00", "expect": {"file": "02-math:math-lab"}},
+    {"id": "noor-math-03-m", "pair": "noor-math-03", "family": "lookup", "query": "linear algebra course plan how much the exams count", "now": "2026-11-20T10:00:00", "expect": {"file": "02-math:math-syllabus", "field": "math-grade-split"}},
+    {"id": "noor-math-06-m", "pair": "noor-math-06", "family": "lookup", "query": "linear algebra lecture notes columns fill up space", "now": "2026-11-20T10:00:00", "expect": {"file": "02-math:math-lecture"}},
+    {"id": "noor-money-05-m", "pair": "noor-money-05", "family": "lookup", "query": "scholarship letter yearly amount", "now": "2026-11-20T10:00:00", "expect": {"file": "07-admin-money:scholarship", "field": "bursary-amount"}},
+    {"id": "noor-money-06-m", "pair": "noor-money-06", "family": "lookup", "query": "mark for statstics course in my results spreadsheet", "now": "2026-11-26T10:00:00", "expect": {"file": "07-admin-money:grades", "field": "stat-final-mark"}},
+    {"id": "noor-personal-02-m", "pair": "noor-personal-02", "family": "lookup", "query": "running streak count in habit app export", "now": "2026-11-20T10:00:00", "expect": {"file": "08-personal:habit-export", "field": "run-streak"}},
+    {"id": "noor-personal-03-m", "pair": "noor-personal-03", "family": "lookup", "query": "open my note on sleep data research paper idea", "now": "2026-11-20T10:00:00", "expect": {"file": "08-personal:ideas-note"}},
+    {"id": "noor-personal-04-m", "pair": "noor-personal-04", "family": "lookup", "query": "answer on the first product flashcard for cells making energy", "now": "2026-11-20T10:00:00", "expect": {"file": "08-personal:flash-db", "field": "krebs-first-product"}},
+    {"id": "noor-personal-05-m", "pair": "noor-personal-05", "family": "lookup", "query": "parking permit number from my desktop scan", "now": "2026-11-20T10:00:00", "expect": {"file": "08-personal:scan-nonsense", "field": "permit-number"}},
+    {"id": "noor-phil-01-m", "pair": "noor-phil-01", "family": "lookup", "query": "what is the ethics essay question on forced vaccines", "now": "2026-11-20T10:00:00", "expect": {"file": "03-phil:phil-a4"}},
+    {"id": "noor-phil-02-m", "pair": "noor-phil-02", "family": "lookup", "query": "ethics essay grading guide marks per section", "now": "2026-11-20T10:00:00", "expect": {"file": "03-phil:phil-rubric"}},
+    {"id": "noor-phil-05-m", "pair": "noor-phil-05", "family": "lookup", "query": "how much does the last ethics essay count", "now": "2026-11-20T10:00:00", "expect": {"file": "03-phil:phil-syllabus", "field": "phil-final-weight"}},
+    {"id": "noor-phil-06-m", "pair": "noor-phil-06", "family": "lookup", "query": "open my ethics lecture notes on limiting freedom", "now": "2026-11-20T10:00:00", "expect": {"file": "03-phil:phil-lecture"}},
+    {"id": "noor-stat-01-m", "pair": "noor-stat-01", "family": "lookup", "query": "statistcs course outline due date", "now": "2026-11-20T10:00:00", "expect": {"file": "04-stat:stat-syllabus", "field": "stat-a4-due"}},
+    {"id": "noor-stat-02-m", "pair": "noor-stat-02", "family": "lookup", "query": "open the statistics lab script that charts averages", "now": "2026-11-20T10:00:00", "expect": {"file": "04-stat:stat-lab"}},
+    {"id": "noor-stat-05-m", "pair": "noor-stat-05", "family": "lookup", "query": "statistics midterm date", "now": "2026-11-20T10:00:00", "expect": {"file": "04-stat:stat-syllabus", "field": "stat-midterm"}},
+    {"id": "noor-stat-06-m", "pair": "noor-stat-06", "family": "lookup", "query": "print the statistics handout on estimating an average", "now": "2026-11-20T10:00:00", "expect": {"file": "04-stat:stat-a4"}}
+  ]
+}

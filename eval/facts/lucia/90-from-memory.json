@@ -1,0 +1,30 @@
+{
+  "pack": "90-from-memory",
+  "cases": [
+    {"id": "lucia-cat-last-count-m", "pair": "lucia-cat-last-count", "family": "lookup", "query": "how many photos in last export batch", "now": "2025-10-24T09:00:00", "expect": {"file": "07-catalog-presets:export-log", "field": "last-export-count"}},
+    {"id": "lucia-cat-note-m", "pair": "lucia-cat-note", "family": "lookup", "query": "text reminder about safety copy of catalogue", "now": "2025-10-15T09:00:00", "expect": {"file": "07-catalog-presets:note"}},
+    {"id": "lucia-cat-open-m", "pair": "lucia-cat-open", "family": "lookup", "query": "open wine estate picks catalogue lumen", "now": "2025-10-15T09:00:00", "expect": {"file": "07-catalog-presets:catalog-db"}},
+    {"id": "lucia-cat-selects-size-m", "pair": "lucia-cat-selects-size", "family": "lookup", "query": "export size set on the estate picks collection", "now": "2025-10-15T09:00:00", "expect": {"file": "07-catalog-presets:catalog-db", "field": "vine-selects-size"}},
+    {"id": "lucia-cat-web-edge-m", "pair": "lucia-cat-web-edge", "family": "lookup", "query": "longst side pixels web export preset", "now": "2025-10-15T09:00:00", "expect": {"file": "07-catalog-presets:presets", "field": "long-edge-web"}},
+    {"id": "lucia-con-dancer-release-m", "pair": "lucia-con-dancer-release", "family": "lookup", "query": "dancer signed permission form studio shoot", "now": "2025-08-20T09:00:00", "expect": {"file": "05-contracts:release-dancer"}},
+    {"id": "lucia-con-licence-m", "pair": "lucia-con-licence", "family": "lookup", "query": "end date usage agreement wine estate", "now": "2025-10-01T09:00:00", "expect": {"file": "05-contracts:licence", "field": "licence-period"}},
+    {"id": "lucia-con-model-m", "pair": "lucia-con-model", "family": "lookup", "query": "model name wine estate permission form", "now": "2025-10-01T09:00:00", "expect": {"file": "05-contracts:release-vineyard", "field": "model-name"}},
+    {"id": "lucia-con-venue-date-m", "pair": "lucia-con-venue-date", "family": "lookup", "query": "country house wedding venue agreement date", "now": "2025-06-01T09:00:00", "expect": {"file": "05-contracts:venue", "field": "venue-date"}},
+    {"id": "lucia-dance-flash-m", "pair": "lucia-dance-flash", "family": "lookup", "query": "flsh power dancer shoot softbox", "now": "2025-08-12T09:00:00", "expect": {"file": "03-shoot-dance:dance-rig", "field": "flash-power"}},
+    {"id": "lucia-dance-paperwork-m", "pair": "lucia-dance-paperwork", "family": "lookup", "query": "dancer shoot plan arrival time", "now": "2025-08-12T09:00:00", "expect": {"file": "03-shoot-dance:dance-brief"}},
+    {"id": "lucia-gear-kit-serial-m", "pair": "lucia-gear-kit-serial", "family": "lookup", "query": "serial studio flash head equipment list", "now": "2025-07-01T10:00:00", "expect": {"file": "06-gear:gear-table", "field": "strobe-serial"}},
+    {"id": "lucia-gear-policy-serial-m", "pair": "lucia-gear-policy-serial", "family": "lookup", "query": "seriel number main camera for claim", "now": "2025-07-01T10:00:00", "expect": {"file": "06-gear:policy", "field": "serial-r5"}},
+    {"id": "lucia-gear-repair-m", "pair": "lucia-gear-repair", "family": "lookup", "query": "how long camera repair takes", "now": "2025-10-01T10:00:00", "expect": {"file": "06-gear:repair", "field": "turnaround"}},
+    {"id": "lucia-gear-strobe-cost-m", "pair": "lucia-gear-strobe-cost", "family": "lookup", "query": "amount i paid for studio light head and softbox", "now": "2025-07-01T10:00:00", "expect": {"file": "06-gear:strobe", "field": "total"}},
+    {"id": "lucia-inv-dance-recipt-m", "pair": "lucia-inv-dance-recipt", "family": "lookup", "query": "total billed studio august dancing invoice", "now": "2025-09-01T10:00:00", "expect": {"file": "04-invoices:inv-corvin", "field": "total"}},
+    {"id": "lucia-inv-sortcode-m", "pair": "lucia-inv-sortcode", "family": "lookup", "query": "bank code for clients paying directly", "now": "2025-06-02T10:00:00", "expect": {"file": "04-invoices:bank-details", "field": "sort-code"}},
+    {"id": "lucia-inv-wedding-may-m", "pair": "lucia-inv-wedding-may", "family": "lookup", "query": "balance owed spring wedding invoice", "now": "2025-06-02T10:00:00", "expect": {"file": "04-invoices:inv-oyelaran", "field": "total"}},
+    {"id": "lucia-vine-clicks-m", "pair": "lucia-vine-clicks", "family": "lookup", "query": "lifetime firing count camera log", "now": "2025-09-16T09:00:00", "expect": {"file": "01-shoot-vineyard:vine-camera-log", "field": "shutter-count"}},
+    {"id": "lucia-vine-gate-m", "pair": "lucia-vine-gate", "family": "lookup", "query": "entry code for wine estate call sheet", "now": "2025-09-16T09:00:00", "expect": {"file": "01-shoot-vineyard:vine-call-sheet", "field": "meet-code"}},
+    {"id": "lucia-vine-lens-m", "pair": "lucia-vine-lens", "family": "lookup", "query": "which lens second raw wine estate shoot", "now": "2025-09-16T09:00:00", "expect": {"file": "01-shoot-vineyard:vine-raw-4411", "field": "string:RF 85mm F1.2L"}},
+    {"id": "lucia-vine-open-m", "pair": "lucia-vine-open", "family": "lookup", "query": "open grade project wine estate photos", "now": "2025-09-16T09:00:00", "expect": {"file": "01-shoot-vineyard:vine-psd"}},
+    {"id": "lucia-wed-iso-m", "pair": "lucia-wed-iso", "family": "lookup", "query": "sensitivity for garden part of wedding", "now": "2025-05-20T09:00:00", "expect": {"file": "02-shoot-wedding:wed-sidecar", "field": "ceremony-iso"}},
+    {"id": "lucia-wed-lens-m", "pair": "lucia-wed-lens", "family": "lookup", "query": "lens used garden ceremony wedding", "now": "2025-05-20T09:00:00", "expect": {"file": "02-shoot-wedding:wed-raw-5102", "field": "string:EF 24-70mm f/2.8L"}},
+    {"id": "lucia-week-frames-m", "pair": "lucia-week-frames", "family": "lookup", "query": "shot count bakery product session", "now": "2025-10-24T18:00:00", "expect": {"file": "08-this-week:bakery-sidecar", "field": "frame-count"}}
+  ]
+}

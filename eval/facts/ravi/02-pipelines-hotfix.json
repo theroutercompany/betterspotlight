@@ -1,0 +1,43 @@
+{
+  "pack": "02-pipelines-hotfix",
+  "files": [
+    {"id": "yaml", "path": "work/pipelines-hotfix/config/pipeline.yaml", "mtime": "2025-11-27T18:10:00", "kind": "text",
+     "content": "loader:\n  max_attempts: 9\n  backoff_seconds: 60\nfeed:\n  url_env: FEED_URL\n",
+     "facts": {"retry-limit": "max_attempts: 9", "backoff": "backoff_seconds: 60"}},
+    {"id": "toml", "path": "work/pipelines-hotfix/config/warehouse.toml", "mtime": "2025-11-26T16:30:00", "kind": "text",
+     "content": "[warehouse]\nhost = \"wh-east.internal\"\nschema = \"transit_ops\"\nstatement_timeout_ms = 300000\n",
+     "facts": {"statement-timeout": "statement_timeout_ms = 300000"}},
+    {"id": "settings", "path": "work/pipelines-hotfix/config/settings.jsonc", "mtime": "2025-11-26T16:35:00", "kind": "json",
+     "comments": ["Feed settings read by the feed job.", "Hotfix: shorter window while the feed is patched."],
+     "content": {"stop_feed": {"window_days": 3, "dedupe": true}, "timezone": "America/Halifax"},
+     "facts": {"feed-window": "\"window_days\": 3"}},
+    {"id": "sql", "path": "work/pipelines-hotfix/sql/load_stop_times.sql", "mtime": "2025-11-26T16:40:00", "kind": "text",
+     "content": "-- Copies the patched feed into staging.\nINSERT INTO staging.stop_times (trip_id, stop_id, arrival, departure)\nSELECT trip_id, stop_id, arrival, departure\nFROM raw.stop_times_patch\nWHERE service_date = CURRENT_DATE;\n"},
+    {"id": "job", "path": "work/pipelines-hotfix/jobs/feed_batch.py", "mtime": "2025-11-27T21:50:00", "kind": "text",
+     "content": "import logging\nfrom pipeline.loader import run_load\n\nlog = logging.getLogger('feed')\n\n\ndef main():\n    log.info('start')\n    run_load(config='config/pipeline.yaml', window_days=3)\n    log.info('done')\n\n\nif __name__ == '__main__':\n    main()\n"},
+    {"id": "backfill", "path": "work/pipelines-hotfix/jobs/backfill_trips.py", "mtime": "2025-11-27T21:55:00", "kind": "text",
+     "content": "from pipeline.loader import run_load\n\n\ndef main():\n    # Re-fetch trips for days the feed missed.\n    run_load(config='config/pipeline.yaml', window_days=7, mode='backfill')\n\n\nif __name__ == '__main__':\n    main()\n"},
+    {"id": "notes", "path": "work/pipelines-hotfix/NOTES.md", "mtime": "2025-11-27T18:00:00", "kind": "doc",
+     "title": "Hotfix checkout notes",
+     "sections": [{"heading": "Scope", "body": "This checkout carries the retry change. Do not merge it to main without a review."}]}
+  ],
+  "events": [
+    {"t": "2025-11-27T22:05:00", "action": "open", "app": "Editor", "file": "job", "cwd": "work/pipelines-hotfix"}
+  ],
+  "cases": [
+    {"id": "ravi-02-where-retry", "family": "lookup", "query": "where do we set the retry limit on the hotfix branch", "now": "2025-11-28T07:00:00",
+     "expect": {"file": "yaml"}},
+    {"id": "ravi-02-what-retry", "family": "lookup", "query": "what max retry limit does the hotfix copy allow", "now": "2025-11-28T07:00:00",
+     "expect": {"file": "yaml", "field": "retry-limit"}},
+    {"id": "ravi-02-timeout-spelled", "family": "lookup", "query": "how long can a statemnt run on the hotfix before the timeout hits", "now": "2025-11-28T07:00:00",
+     "expect": {"file": "toml", "field": "statement-timeout"}},
+    {"id": "ravi-02-window", "family": "lookup", "query": "how many days back does the hotfix feed look in the settings file", "now": "2025-11-28T07:00:00",
+     "expect": {"file": "settings", "field": "feed-window"}},
+    {"id": "ravi-02-verb-run", "family": "lookup", "verb": "run", "query": "run the job that refills the gaps on hotfix", "now": "2025-11-28T07:00:00",
+     "expect": {"file": "backfill"}},
+    {"id": "ravi-02-none", "family": "none", "query": "the database password on the hotfix branch", "now": "2025-11-28T07:00:00",
+     "expect": {"none": true}},
+    {"id": "ravi-02-activity", "family": "activity", "query": "the python file i had open late last night", "now": "2025-11-28T07:00:00",
+     "reason": "The only open event on a python file before this morning is feed_batch.py at 22:05 on 27 Nov.", "expect": {"file": "job"}}
+  ]
+}

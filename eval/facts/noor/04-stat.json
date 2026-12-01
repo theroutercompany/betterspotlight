@@ -1,0 +1,51 @@
+{
+  "pack": "04-stat",
+  "files": [
+    {"id": "stat-a4", "path": "Uni/STAT-260/a4.pdf", "mtime": "2026-10-05T12:00:00", "kind": "doc",
+     "title": "Statistics handout: assignment 4",
+     "sections": [{"heading": "Question 1", "body": "Estimate a mean and a 95 percent confidence interval from the sample."}]},
+    {"id": "stat-hw", "path": "Uni/STAT-260/hw4.md", "mtime": "2026-10-08T16:10:00", "kind": "doc",
+     "title": "Homework 4: distributions",
+     "sections": [{"body": "Practice on the binomial and the Poisson distributions."}]},
+    {"id": "stat-ps", "path": "Uni/STAT-260/ps4.pdf", "mtime": "2026-10-12T11:40:00", "kind": "doc",
+     "title": "Problem set 4: hypothesis tests",
+     "sections": [{"body": "Two-sample t tests, problems 1 to 6."}]},
+    {"id": "stat-rubric", "path": "Uni/STAT-260/assignment-4.md", "mtime": "2026-10-06T19:20:00", "kind": "doc",
+     "title": "Marking sheet: statistics task 4",
+     "sections": [{"body": "Calculations 6 marks, interpretation 4 marks."}]},
+    {"id": "stat-lab", "path": "Uni/STAT-260/lab4.py", "mtime": "2026-10-23T18:05:00", "kind": "text",
+     "content": "# Lab 4: plot a histogram of sample means\nimport random\n\n\ndef sample_means(n):\n    return [sum(random.random() for _ in range(10)) / 10 for _ in range(n)]\n\n\nprint(len(sample_means(500)))\n"},
+    {"id": "stat-lecture", "path": "Uni/STAT-260/lecture-notes.md", "mtime": "2026-09-28T17:30:00", "kind": "doc",
+     "title": "Lecture notes: sampling distributions",
+     "sections": [{"body": "The spread of the sample mean shrinks with the square root of n."}]},
+    {"id": "stat-syllabus", "path": "Uni/STAT-260/syllabus.pdf", "mtime": "2026-09-09T08:30:00", "kind": "doc",
+     "title": "STAT-260 Statistics: course outline",
+     "pages": 22,
+     "filler": [
+       "Attendance is recorded at the start of each lecture.",
+       "Office hours are on Wednesday afternoons in room 3.14.",
+       "Late submissions lose ten percent per day.",
+       "Calculators are allowed in the midterm but not in the final.",
+       "Group work is allowed for labs only.",
+       "Academic integrity rules apply to every assignment.",
+       "Lecture handouts are posted after each class.",
+       "Read the textbook chapter before each lecture."
+     ],
+     "sections": [
+       {"heading": "Dates", "body": "Midterm: Tuesday 20 October, in the lecture hall.", "at": 0.05},
+       {"heading": "Assignment 4", "body": "Assignment 4 is due Friday 4 December at 23:59.", "at": 0.9}
+     ],
+     "facts": {"stat-midterm": "Tuesday 20 October", "stat-a4-due": "Friday 4 December"}}
+  ],
+  "events": [
+    {"t": "2026-10-23T18:30:00", "action": "run", "app": "Terminal", "file": "stat-lab"}
+  ],
+  "cases": [
+    {"id": "noor-stat-01", "family": "lookup", "query": "when is stats assignment four due", "now": "2026-11-20T10:00:00", "expect": {"file": "stat-syllabus", "field": "stat-a4-due"}},
+    {"id": "noor-stat-02", "family": "lookup", "query": "the stats script that draws a histogram", "now": "2026-11-20T10:00:00", "expect": {"file": "stat-lab"}},
+    {"id": "noor-stat-03", "family": "none", "query": "stats lab report", "now": "2026-11-20T10:00:00", "expect": {"none": true}},
+    {"id": "noor-stat-04", "family": "activity", "query": "the script i ran last friday evening", "now": "2026-10-24T09:00:00", "reason": "The only run event on Friday 23 Oct, at 18:30, is for stat-lab.", "expect": {"file": "stat-lab"}},
+    {"id": "noor-stat-05", "family": "lookup", "query": "stats course outlin, when are the midterms", "now": "2026-11-20T10:00:00", "expect": {"file": "stat-syllabus", "field": "stat-midterm"}},
+    {"id": "noor-stat-06", "family": "lookup", "verb": "print", "query": "print the stats handout for number four", "now": "2026-11-20T10:00:00", "expect": {"file": "stat-a4"}}
+  ]
+}

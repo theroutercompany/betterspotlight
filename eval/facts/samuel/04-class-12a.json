@@ -1,0 +1,36 @@
+{
+  "pack": "04-class-12a",
+  "files": [
+    {"id": "12a-quiz3", "path": "12A/Assessment/quiz3.md", "mtime": "2026-10-15T15:30:00", "kind": "doc", "title": "Quiz 3: circular motion (12A)",
+     "sections": [{"heading": "Questions", "body": "Q1. A 0.5 kg mass moves in a circle of radius 2 m at 4 m/s. Find the centripetal force. Q2. What provides the centripetal force for a car on a bend?"},
+                  {"heading": "Answer key", "body": "Q1: 4 N. Q2: friction between the tyres and the road."}],
+     "facts": {"12a-quiz3-centripetal": "4 N"}},
+    {"id": "12a-lesson", "path": "12A/Plans/unit-4-lesson-2.md", "mtime": "2026-10-08T10:00:00", "kind": "doc", "title": "Unit 4 lesson 2 (12A)",
+     "sections": [{"heading": "Starter", "body": "Swing a bucket of water slowly in a circle. Allow 10 minutes."},
+                  {"heading": "Main task", "body": "Demonstrate centripetal force with a string and a bung."}],
+     "facts": {"12a-l2-starter": "Allow 10 minutes"}},
+    {"id": "12a-ws", "path": "12A/Practice/practice-sheet-c.txt", "mtime": "2026-10-19T12:00:00", "kind": "doc", "title": "Practice sheet C (12A)",
+     "sections": [{"heading": "Part A", "body": "Derive an expression for the centripetal acceleration of a satellite."},
+                  {"heading": "Part B", "body": "A car of mass 1200 kg turns on a bend of radius 50 m at 10 m/s. Find the friction force. Answer: 2400 N."}],
+     "facts": {"12a-sheetc-friction": "2400 N"}},
+    {"id": "12a-grades", "path": "12A/Records/12A-scores-2026.csv", "mtime": "2026-10-20T09:00:00", "kind": "table",
+     "header": ["candidate", "quiz1", "quiz2", "quiz3"],
+     "rows": [["Priyanka Osei-Waite", "15", "17", "18.5"], ["Callum Brisbane", "12", "13", "14"], ["Hanne Velasco", "19", "18", "19.5"]],
+     "facts": {"12a-priyanka-quiz3": "18.5"}},
+    {"id": "12a-exam-a", "path": "12A/Exams/mock-12a-set-A.pdf", "mtime": "2026-10-03T09:00:00", "kind": "doc", "title": "Mock paper, set A (12A)",
+     "sections": [{"heading": "Section 1", "body": "Circular motion, gravitation and fields. Allow 90 minutes."}]},
+    {"id": "12a-exam-b", "path": "12A/Exams/mock-12a-set-B.pdf", "mtime": "2026-10-03T09:02:00", "kind": "doc", "title": "Mock paper, set B (12A)",
+     "sections": [{"heading": "Section 1", "body": "Circular motion, gravitation and fields. Allow 90 minutes."}]}
+  ],
+  "events": [
+    {"t": "2026-10-19T12:05:00", "action": "edit", "app": "TextEdit", "file": "12a-ws"}
+  ],
+  "cases": [
+    {"id": "samuel-12a-01", "family": "tie", "query": "12a mock paper for the exam", "now": "2026-10-25T09:00:00", "expect": {"any_of": ["12a-exam-a", "12a-exam-b"]}},
+    {"id": "samuel-12a-02", "family": "none", "query": "quiz 4 marks for 12a", "now": "2026-10-25T09:00:00", "expect": {"none": true}},
+    {"id": "samuel-12a-03", "family": "lookup", "verb": "print", "query": "practice sheet c", "now": "2026-10-25T09:00:00", "expect": {"file": "12a-ws"}},
+    {"id": "samuel-12a-04", "family": "lookup", "query": "centripetl force for the 0.5 kg mass", "now": "2026-10-25T09:00:00", "expect": {"file": "12a-quiz3", "field": "12a-quiz3-centripetal"}},
+    {"id": "samuel-12a-05", "family": "lookup", "query": "priyanka osei waite quiz three mark", "now": "2026-10-25T09:00:00", "expect": {"file": "12a-grades", "field": "12a-priyanka-quiz3"}},
+    {"id": "samuel-12a-06", "family": "lookup", "query": "starter time for the bucket swing demo", "now": "2026-10-25T09:00:00", "expect": {"file": "12a-lesson", "field": "12a-l2-starter"}}
+  ]
+}

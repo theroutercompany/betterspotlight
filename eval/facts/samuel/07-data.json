@@ -1,0 +1,34 @@
+{
+  "pack": "07-data",
+  "files": [
+    {"id": "seating", "path": "Classes/Seating/7f2a91c4.sqlite", "mtime": "2026-09-20T12:00:00", "kind": "sqlite",
+     "tables": [{"name": "seats", "columns": ["class", "seat", "pupil"], "rows": [["11C", "A3", "Dorota Fell"], ["11C", "B1", "Kieran Adeyemi-Holt"], ["12A", "C2", "Mirela Shaw"]]}],
+     "facts": {"seat-11c-b1-pupil": "Kieran Adeyemi-Holt"}},
+    {"id": "attendance", "path": "Classes/Attendance/attendance-2026-10.jsonl", "mtime": "2026-10-19T16:00:00", "kind": "json",
+     "content": [{"date": "2026-10-19", "class": "9B", "absent": ["Tobiah Nwosu"]}, {"date": "2026-10-19", "class": "10A", "absent": []}, {"date": "2026-10-20", "class": "9B", "absent": ["Ines Halvorsen"]}],
+     "facts": {"attend-9b-1019": "Tobiah Nwosu"}},
+    {"id": "export", "path": "Exports/ba77.tsv", "mtime": "2026-10-27T08:10:00", "kind": "table",
+     "header": ["pupil_id", "form", "dinner_credit"],
+     "rows": [["P-20417", "9B", "4.50"], ["P-20418", "10A", "0.00"], ["P-20419", "11C", "2.25"]],
+     "facts": {"export-p20418-credit": "0.00"}},
+    {"id": "seating-notes", "path": "Classes/Seating/seating-notes.txt", "mtime": "2026-10-11T09:00:00", "kind": "text",
+     "content": "11C: move Dorota to the front after the trip.\n12A: Mirela needs the window seat.\n",
+     "facts": {"note-12a-window": "Mirela needs the window seat"}},
+    {"id": "lab-config", "path": "Classes/Lab/lab-settings.ini", "mtime": "2026-08-30T10:00:00", "kind": "text",
+     "content": "[lab]\nbench_count=12\ngas_tap_default=off\n",
+     "facts": {"lab-bench-count": "bench_count=12"}},
+    {"id": "roster-9b", "path": "Classes/Rosters/9B-roster.json", "mtime": "2026-09-01T09:00:00", "kind": "json",
+     "content": {"class": "9B", "room": "S3", "form_tutor": "Samuel Iweala-Thorsen"}}
+  ],
+  "events": [
+    {"t": "2026-10-26T15:00:00", "action": "open", "app": "Numbers", "file": "roster-9b"},
+    {"t": "2026-10-27T08:10:00", "action": "open", "app": "Numbers", "file": "export"}
+  ],
+  "cases": [
+    {"id": "samuel-data-01", "family": "activity", "query": "the school export i opened first thing today", "now": "2026-10-27T09:00:00", "reason": "The only open event on 27 Oct before 09:00 is the export file at 08:10.", "expect": {"file": "export"}},
+    {"id": "samuel-data-02", "family": "lookup", "query": "who sits in seat b1 in 11c", "now": "2026-10-27T09:00:00", "expect": {"file": "seating", "field": "seat-11c-b1-pupil"}},
+    {"id": "samuel-data-03", "family": "lookup", "query": "who was absent from 9b on the 19th of octber", "now": "2026-10-27T09:00:00", "expect": {"file": "attendance", "field": "attend-9b-1019"}},
+    {"id": "samuel-data-04", "family": "lookup", "query": "dinner credit left for pupil P-20418", "now": "2026-10-27T09:00:00", "expect": {"file": "export", "field": "export-p20418-credit"}},
+    {"id": "samuel-data-05", "family": "lookup", "query": "who needs the window seat", "now": "2026-10-27T09:00:00", "expect": {"file": "seating-notes", "field": "note-12a-window"}}
+  ]
+}

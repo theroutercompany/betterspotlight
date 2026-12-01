@@ -1,0 +1,53 @@
+{
+  "pack": "06-trips-money",
+  "files": [
+    {"id": "coach-out", "path": "Trips/Receipts/coach-hire-oct.pdf", "mtime": "2026-10-10T10:00:00", "kind": "receipt",
+     "currency": "GBP", "symbol": "£", "symbol_after": false, "number_style": "1,234.56", "layout": "table",
+     "total_position": "after_charges", "total_label": "Amount paid (GBP)",
+     "header": ["Harbourline Coaches", "Receipt"],
+     "meta": [["Booking", "HC-30917"], ["Trip date", "14 Oct 2026"]],
+     "charges": [["Coach hire, outbound", 240.0], ["Driver waiting fee", 18.5]],
+     "decoys": [["Deposit (refundable)", 100.0]]},
+    {"id": "coach-back", "path": "Trips/Receipts/coach-return-oct.pdf", "mtime": "2026-10-15T09:00:00", "kind": "receipt",
+     "currency": "GBP", "symbol": "£", "symbol_after": false, "number_style": "1,234.56", "layout": "inline",
+     "total_position": "bottom", "total_sentence": "Amount paid for the return coach: {total}",
+     "header": ["Harbourline Coaches", "Return invoice"],
+     "meta": [["Booking", "HC-30917"]],
+     "charges": [["Coach hire, return", 240.0], ["Motorway tolls", 12.75]],
+     "decoys": [["Booking fee, not refundable", 4.5]]},
+    {"id": "museum", "path": "Trips/Receipts/museum-tickets.pdf", "mtime": "2026-10-14T13:30:00", "kind": "receipt",
+     "currency": "GBP", "symbol": "£", "symbol_after": false, "number_style": "1,234.56", "layout": "table",
+     "total_position": "top", "total_label": "Total paid",
+     "header": ["Riverside Museum", "Group booking"],
+     "meta": [["Group ref", "GB-8812"]],
+     "charges": [["Entry, 32 pupils at 6.50", 208.0], ["Workshop add-on", 45.0]],
+     "decoys": [["Gift shop card, not for pupils", 12.0]]},
+    {"id": "lunch", "path": "Trips/Receipts/lunch-invoice.pdf", "mtime": "2026-10-13T16:00:00", "kind": "receipt",
+     "currency": "GBP", "symbol": "£", "symbol_after": false, "number_style": "1,234.56", "layout": "table",
+     "total_position": "after_charges", "total_label": "Amount paid (GBP)",
+     "header": ["Brackenfield Deli", "Invoice"],
+     "meta": [["Invoice", "BD-2291"]],
+     "charges": [["Packed lunches x 32", 128.0], ["Juice cartons", 19.2]],
+     "decoys": [["Staff lunch top-up", 25.0]]},
+    {"id": "permission", "path": "Trips/Forms/permission-slip.md", "mtime": "2026-09-28T08:00:00", "kind": "doc", "title": "Permission slip: Riverside Museum trip",
+     "sections": [{"heading": "Consent", "body": "I give permission for my child to attend the trip on 14 October. Return by 9 October."}],
+     "facts": {"permission-return": "Return by 9 October"}},
+    {"id": "letter-v1", "path": "Trips/Letters/letter-parents-draft.md", "mtime": "2026-09-29T17:00:00", "kind": "doc", "title": "Letter to parents (draft)",
+     "sections": [{"heading": "Meeting", "body": "Please meet at the school gate at 7:40 on the day."}]},
+    {"id": "letter-v2", "path": "Trips/Letters/letter-parents-final.md", "mtime": "2026-10-01T09:10:00", "kind": "doc", "title": "Letter to parents (final)",
+     "sections": [{"heading": "Meeting", "body": "Please meet at the school gate at 8:05 on the day."}],
+     "facts": {"letter-v2-meet": "8:05"}}
+  ],
+  "events": [
+    {"t": "2026-10-01T09:10:00", "action": "edit", "app": "Pages", "file": "letter-v2"},
+    {"t": "2026-10-10T10:05:00", "action": "download", "app": "Browser", "file": "coach-out"}
+  ],
+  "cases": [
+    {"id": "samuel-trips-01", "family": "sum", "query": "bus money for the trip both ways", "now": "2026-10-20T09:00:00", "expect": {"sum": ["coach-out", "coach-back"], "field": "total"}},
+    {"id": "samuel-trips-02", "family": "sum", "query": "entry tickets and food for the day out", "now": "2026-10-20T09:00:00", "expect": {"sum": ["museum", "lunch"], "field": "total"}},
+    {"id": "samuel-trips-03", "family": "none", "query": "the entry receipt from the april outing", "now": "2026-10-20T09:00:00", "expect": {"none": true}},
+    {"id": "samuel-trips-04", "family": "lookup", "query": "meeting time in the final parents letter", "now": "2026-10-20T09:00:00", "expect": {"file": "letter-v2", "field": "letter-v2-meet"}},
+    {"id": "samuel-trips-05", "family": "lookup", "query": "how much did the group tickets come to", "now": "2026-10-20T09:00:00", "expect": {"file": "museum", "field": "total"}},
+    {"id": "samuel-trips-06", "family": "lookup", "query": "when do the trip permision slips have to come back", "now": "2026-10-20T09:00:00", "expect": {"file": "permission", "field": "permission-return"}}
+  ]
+}

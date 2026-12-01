@@ -1,0 +1,44 @@
+{
+  "pack": "03-worktree-c",
+  "files": [
+    {"id": "vk-swap-cpp", "path": "Developer/kiln-wt/vk-port/src/gfx/swapchain.cpp", "mtime": "2026-11-19T09:40:00", "kind": "text",
+     "content": "// Vulkan swap chain recreation\n#include \"swapchain.h\"\n\nvoid vk_swap_recreate_chain(Swap& s) {\n    s.wait_idle();\n    s.rebuild();\n}\n"},
+    {"id": "vk-swap-h", "path": "Developer/kiln-wt/vk-port/src/gfx/swapchain.h", "mtime": "2026-11-14T13:10:00", "kind": "text",
+     "content": "#pragma once\n\nstruct Swap {\n    int images = 3;\n};\n"},
+    {"id": "vk-cmake", "path": "Developer/kiln-wt/vk-port/CMakeLists.txt", "mtime": "2026-11-08T15:00:00", "kind": "text",
+     "content": "cmake_minimum_required(VERSION 3.28)\nproject(Kiln LANGUAGES CXX)\nadd_executable(Kiln src/gfx/swapchain.cpp)\n"},
+    {"id": "vk-presets", "path": "Developer/kiln-wt/vk-port/CMakePresets.json", "mtime": "2026-11-19T11:00:00", "kind": "json",
+     "content": {"version": 6, "configurePresets": [{"name": "linux-x64-debug", "binaryDir": "build/linux-x64-debug", "cacheVariables": {"KILN_VK_LAYER": "VK_LAYER_KHRONOS_validation"}}, {"name": "mac-arm64-release", "binaryDir": "build/mac-arm64-release"}]},
+     "facts": {"vk-validation-layer": "VK_LAYER_KHRONOS_validation"}},
+    {"id": "vk-settings", "path": "Developer/kiln-wt/vk-port/.vscode/settings.jsonc", "mtime": "2026-11-13T08:50:00", "kind": "json",
+     "content": {"clangd.arguments": ["--compile-commands-dir=build/linux-x64-debug"]},
+     "comments": ["vulkan port editor settings"],
+     "facts": {"vk-clangd-index": "--compile-commands-dir=build/linux-x64-debug"}},
+    {"id": "vk-obj", "path": "Developer/kiln-wt/vk-port/build/linux-x64-debug/CMakeFiles/kiln.dir/src/gfx/swapchain.cpp.o", "mtime": "2026-11-20T18:00:40", "kind": "binary", "size": 28672,
+     "strings": ["vk_swap_recreate_chain", "vk_present_queue_wait"]},
+    {"id": "vk-app", "path": "Developer/kiln-wt/vk-port/build/mac-arm64-release/Kiln.app/Contents/MacOS/Kiln", "mtime": "2026-11-12T17:20:00", "kind": "binary", "size": 3072000,
+     "strings": ["KilnVulkanPort 0.1"]},
+    {"id": "vk-demo", "path": "Developer/kiln-wt/vk-port/build/mac-arm64-demo/Kiln-demo.dmg", "mtime": "2026-11-12T17:25:00", "kind": "binary", "size": 2048000,
+     "strings": ["KilnDemo vk-port"]}
+  ],
+  "events": [
+    {"t": "2026-11-19T11:00:00", "action": "edit", "app": "Zed", "file": "vk-presets"},
+    {"t": "2026-11-20T18:00:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset linux-x64-debug", "cwd": "Developer/kiln-wt/vk-port", "outputs": ["vk-obj"]}
+  ],
+  "cases": [
+    {"id": "ilya-vk-01", "family": "lookup", "query": "which symbol rebuilds the swap chain in the vulkan port object", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "vk-obj", "field": "string:vk_swap_recreate_chain"}},
+    {"id": "ilya-vk-02", "family": "lookup", "query": "validation layer the vulkan port turns on", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "vk-presets", "field": "vk-validation-layer"}},
+    {"id": "ilya-vk-03", "family": "lookup", "query": "clangd indx folder in the vulkan port", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "vk-settings", "field": "vk-clangd-index"}},
+    {"id": "ilya-vk-04", "family": "activity", "query": "the vulkan port object i built on friday", "now": "2026-11-23T08:00:00",
+     "reason": "The build event of Fri 20 Nov 18:00 with the linux preset lists vk-obj as output. It is the only object built in the vulkan port that day.",
+     "expect": {"file": "vk-obj"}},
+    {"id": "ilya-vk-05", "family": "vague", "query": "vulkan cmake", "now": "2026-11-30T08:00:00",
+     "reason": "CMakeLists.txt has no event. CMakePresets.json in the same root folder was edited on 19 Nov, so the pattern points to that folder. The CMake file in that folder is the target.",
+     "expect": {"any_of": ["vk-cmake", "vk-presets"]}},
+    {"id": "ilya-vk-06", "family": "none", "query": "vulkan port windows installer", "now": "2026-11-30T08:00:00",
+     "expect": {"none": true}}
+  ]
+}

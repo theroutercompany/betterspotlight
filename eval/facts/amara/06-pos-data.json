@@ -1,0 +1,50 @@
+{
+  "pack": "06-pos-data",
+  "files": [
+    {"id": "till", "path": "Work/Till/8d2f40ab.sqlite", "mtime": "2025-06-01T07:00:00", "kind": "sqlite",
+     "tables": [
+       {"name": "daily_counts", "columns": ["day", "item", "count"],
+        "rows": [["2025-06-13", "sourdough loaves sold", "38"], ["2025-06-14", "sourdough loaves sold", "41"], ["2025-06-14", "seeded batch sold", "9"]]},
+       {"name": "staff", "columns": ["id", "name"], "rows": [[1, "Ilse Varga"], [2, "Dario Pell"]]}],
+     "facts": {"loaves-14jun": "41"}},
+    {"id": "prices", "path": "Work/Till/4a0c9e7d.json", "mtime": "2025-05-12T10:00:00", "kind": "json",
+     "content": {"currency": "EUR", "valid_from": "2025-05-01",
+                 "items": [{"name": "Sourdough loaf", "price": "3.80"}, {"name": "Brioche bun", "price": "1.90"}, {"name": "Seeded batch", "price": "4.10"}]},
+     "facts": {"sourdough-price": "3.80"}},
+    {"id": "orders", "path": "Work/Till/c93e5f10.jsonl", "mtime": "2025-11-23T21:09:00", "kind": "json",
+     "content": [
+       {"order": "ORD-7731", "type": "pickup", "items": "2 seeded, 1 focaccia"},
+       {"order": "ORD-7732", "type": "delivery", "items": "6 brioche buns"}]},
+    {"id": "costs", "path": "Work/Till/a6d2e819.csv", "mtime": "2025-04-10T09:00:00", "kind": "table",
+     "header": ["recipe", "batch_yield", "cost_per_batch_eur"],
+     "rows": [["Sourdough loaf", "12", "9.40"], ["Seeded batch", "10", "7.85"]]},
+    {"id": "cashup", "path": "Work/Till/0f7b3c95.txt", "mtime": "2025-06-30T18:00:00", "kind": "text",
+     "content": "Cash-up checklist\n1. Count the float.\n2. Export the day from the till.\n3. Send the tally on Mondays.\n"},
+    {"id": "ops", "path": "Work/Till/2c9a8d04.jsonc", "mtime": "2025-03-02T08:00:00", "kind": "json",
+     "content": {"printer": "kitchen-1", "label_size": "58mm"},
+     "comments": ["Receipt printer and label settings"]}
+  ],
+  "events": [
+    {"t": "2025-06-02T08:40:00", "action": "open", "app": "Numbers", "file": "till"},
+    {"t": "2025-06-09T08:35:00", "action": "open", "app": "Numbers", "file": "till"},
+    {"t": "2025-06-16T08:42:00", "action": "open", "app": "Numbers", "file": "till"},
+    {"t": "2025-06-23T08:38:00", "action": "open", "app": "Numbers", "file": "till"},
+    {"t": "2025-11-23T21:10:00", "action": "edit", "app": "TextEdit", "file": "orders"}
+  ],
+  "cases": [
+    {"id": "amara-till-01", "family": "lookup", "query": "what do i charge for a sourdogh loaf", "now": "2025-11-24T08:00:00",
+     "expect": {"file": "prices", "field": "sourdough-price"}},
+    {"id": "amara-till-02", "family": "lookup", "query": "how many sourdough loaves sold on 14 june", "now": "2025-06-15T09:00:00",
+     "expect": {"file": "till", "field": "loaves-14jun"}},
+    {"id": "amara-till-03", "family": "activity", "query": "the order log I edited last night", "now": "2025-11-24T08:00:00",
+     "reason": "The only edit this week on a file in the Till folder is the order log, on Sunday 23 November at 21:10.",
+     "expect": {"file": "orders"}},
+    {"id": "amara-till-04", "family": "lookup", "verb": "open", "query": "open the till database", "now": "2025-06-30T09:00:00",
+     "expect": {"file": "till"}},
+    {"id": "amara-till-05", "family": "vague", "query": "the sales file", "now": "2025-06-30T09:00:00",
+     "reason": "The till file has four open events in June, all at the morning cash-up. The other files in the Till folder have no June event, so the pattern of use points to the till file.",
+     "expect": {"file": "till"}},
+    {"id": "amara-till-06", "family": "none", "query": "seeded loaf price in 2023", "now": "2025-11-24T08:00:00",
+     "expect": {"none": true}}
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "pack": "08-this-week",
+  "files": [
+    {"id": "r0504-log", "path": "Lab/runs/r0504/log.jsonl", "mtime": "2026-05-04T17:30:00", "kind": "json",
+     "content": [
+       {"t": "2026-05-04T09:00:00", "cycle": 1, "event": "start"},
+       {"t": "2026-05-04T17:20:00", "cycle": 160, "event": "stop"}
+     ]},
+    {"id": "r0504-out", "path": "Lab/runs/r0504/out.csv", "mtime": "2026-05-04T17:31:00", "kind": "table",
+     "header": ["cycle", "capacity_mAh_g"],
+     "rows": [["1", "1805"], ["160", "1460"]]},
+    {"id": "r0506-log", "path": "Lab/runs/r0506/log.jsonl", "mtime": "2026-05-06T16:10:00", "kind": "json",
+     "content": [
+       {"t": "2026-05-06T08:55:00", "cycle": 1, "event": "start"},
+       {"t": "2026-05-06T16:05:00", "cycle": 90, "event": "stop"}
+     ]},
+    {"id": "r0507-log", "path": "Lab/runs/r0507/log.jsonl", "mtime": "2026-05-07T18:02:00", "kind": "json",
+     "content": [
+       {"t": "2026-05-07T09:10:00", "cycle": 1, "event": "start"},
+       {"t": "2026-05-07T17:55:00", "cycle": 70, "event": "hold", "note": "gas bubble near tab"}
+     ]},
+    {"id": "r0507-params", "path": "Lab/runs/r0507/params.json", "mtime": "2026-05-07T10:12:00", "kind": "json",
+     "content": {"run": "r0507", "anode": "graphite 92 wt%", "rate": "C/2"},
+     "facts": {"anode": "graphite 92 wt%"}},
+    {"id": "ch4-v1", "path": "Thesis/ch4_v1.md", "mtime": "2026-05-05T14:00:00", "kind": "doc",
+     "title": "Chapter 4: Silicon composites",
+     "sections": [{"heading": "Draft", "body": "Silicon composites hold 1,100 mAh/g over 100 cycles."}]},
+    {"id": "ch4-v2", "path": "Thesis/ch4_v2.md", "mtime": "2026-05-07T20:30:00", "kind": "doc",
+     "title": "Chapter 4: Silicon composites",
+     "sections": [{"heading": "Draft", "body": "Silicon composites hold 1,240 mAh/g over 100 cycles after the new binder."}]}
+  ],
+  "events": [
+    {"t": "2026-05-04T17:35:00", "action": "save", "app": "Terminal", "file": "r0504-out"},
+    {"t": "2026-05-05T14:05:00", "action": "open", "app": "Typora", "file": "ch4-v1"},
+    {"t": "2026-05-07T10:12:00", "action": "edit", "app": "VSCode", "file": "r0507-params"}
+  ],
+  "cases": [
+    {"id": "kenji-week-01", "family": "vague", "query": "latest run", "now": "2026-05-08T09:00:00",
+     "reason": "Run r0507 is the newest run folder. Its log has no event, and its params file was edited on 7 May, so the pattern points to the run folder and its log.",
+     "expect": {"any_of": ["r0507-log", "r0507-params"]}},
+    {"id": "kenji-week-02", "family": "vague", "query": "the chapter", "now": "2026-05-08T09:00:00",
+     "reason": "Chapter 4 is the chapter in use: the newest Thesis event is the open of v1 on 5 May, and v2 is the newest draft (7 May) with no event. Either draft is a good guess.",
+     "expect": {"any_of": ["ch4-v1", "ch4-v2"]}},
+    {"id": "kenji-week-03", "family": "activity", "query": "the run settings i changed on thursday", "now": "2026-05-08T09:00:00",
+     "reason": "The only edit on Thursday 7 May is the params file of run 0507 at 10:12.",
+     "expect": {"file": "r0507-params"}},
+    {"id": "kenji-week-04", "family": "activity", "query": "the sheet i saved from the run on monday", "now": "2026-05-08T09:00:00",
+     "reason": "The only save on Monday 4 May is the run 0504 output table at 17:35.",
+     "expect": {"file": "r0504-out"}},
+    {"id": "kenji-week-05", "family": "none", "query": "the run 0511 log", "now": "2026-05-08T09:00:00",
+     "expect": {"none": true}},
+    {"id": "kenji-week-06", "family": "lookup", "query": "anode matrial in run 0507", "now": "2026-05-08T09:00:00",
+     "expect": {"file": "r0507-params", "field": "anode"}}
+  ]
+}

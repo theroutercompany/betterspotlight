@@ -1,0 +1,108 @@
+{
+  "pack": "09-decoded",
+  "files": [
+    {"id": "mentoring-plan", "path": "Documents/Drafts/5a1e9f.docx", "mtime": "2026-11-16T10:20:00", "kind": "doc",
+     "title": "Mentoring plan for the graphics hires",
+     "sections": [
+       {"heading": "Goals", "body": "Each new hire ships one small pass to the render tree within six weeks."},
+       {"heading": "Pairing", "body": "Pairing sessions run on Tuesday afternoons, 14:00 to 15:30, in the small room."},
+       {"heading": "Reviews", "body": "Progress reviews happen every second Friday, with the lead engineer present."},
+       {"heading": "Reading", "body": "Start with the scene format notes and the streaming cache decision."}
+     ],
+     "facts": {"pairing-window": "14:00 to 15:30"}},
+    {"id": "offsite-plan", "path": "Documents/Drafts/offsite-plan.docx", "mtime": "2026-11-30T09:20:00", "kind": "doc",
+     "title": "Team retreat agenda, February",
+     "sections": [
+       {"heading": "Day one", "body": "Morning: roadmap for the render tree. Afternoon: the lighting review."},
+       {"heading": "Day two", "body": "Morning: asset pipeline demos. Lunch is at the lakeside lodge."},
+       {"heading": "Venue", "body": "We meet at Larkspur Lodge from Monday evening to Wednesday noon."},
+       {"heading": "Budget", "body": "The travel budget for the group is 2,800 EUR in total."}
+     ],
+     "facts": {"retreat-venue": "Larkspur Lodge", "retreat-budget": "2,800 EUR"}},
+    {"id": "running-log", "path": "Documents/Fitness/7d2b44.xlsx", "mtime": "2026-11-22T20:05:00", "kind": "table",
+     "header": ["date", "route", "km", "shoes", "notes"],
+     "rows": [
+       ["2026-10-04", "Riverside loop", "8.2", "Ridgeline 4", "easy"],
+       ["2026-10-11", "Quay steps", "5.0", "Ridgeline 4", "intervals"],
+       ["2026-10-18", "Kestrel Ridge", "21.6", "Swift 2", "long run, cold start"],
+       ["2026-10-25", "Riverside loop", "8.2", "Ridgeline 4", "easy"],
+       ["2026-11-01", "Old quarry", "12.4", "Swift 2", "hills"],
+       ["2026-11-08", "Riverside loop", "10.1", "Ridgeline 4", "tempo last 3 km"],
+       ["2026-11-15", "Kestrel Ridge", "18.0", "Swift 2", "rain"],
+       ["2026-11-22", "Quay steps", "6.3", "Ridgeline 4", "recovery"]
+     ],
+     "facts": {"ridge-long-km": "21.6"}},
+    {"id": "cabin-split", "path": "Documents/Budgets/cabin-split.xlsx", "mtime": "2026-10-19T12:00:00", "kind": "table",
+     "header": ["person", "nights", "share_eur", "paid_by"],
+     "rows": [
+       ["Ilse", "3", "184.50", "Ilse"],
+       ["Tomas", "3", "184.50", "Tomas"],
+       ["Ravi", "2", "122.00", "Ilya"],
+       ["Lena", "3", "184.50", "Lena"],
+       ["Ilya", "3", "184.50", "Ilya"],
+       ["Grace", "1", "61.00", "Grace"]
+     ]},
+    {"id": "sync-log", "path": "Developer/kiln-tools/logs/asset-sync.log.gz", "mtime": "2026-11-24T22:14:00", "kind": "text",
+     "content": "2026-11-24T22:00:03 start sync to shared drive\n2026-11-24T22:00:41 uploaded 412 files\n2026-11-24T22:03:17 skipped shared/textures/brush_cache.bin, locked by another client\n2026-11-24T22:14:52 finished, 1 skipped\n",
+     "facts": {"locked-file": "shared/textures/brush_cache.bin"}},
+    {"id": "seed-list", "path": "Documents/Garden/seedlist-export.csv", "mtime": "2026-11-27T19:02:00", "kind": "table",
+     "encoding": "utf-16",
+     "header": ["variety", "sow_month", "days_to_harvest", "seeds_left"],
+     "rows": [
+       ["Costoluto tomato", "March", "85", "22"],
+       ["Thai basil", "April", "60", "14"],
+       ["Lemon cucumber", "May", "65", "9"],
+       ["Purple kale", "August", "55", "31"],
+       ["Shelling pea", "April", "70", "18"]
+     ],
+     "facts": {"basil-days": "60"}},
+    {"id": "handover-zip", "path": "Downloads/3e09a1.zip", "mtime": "2026-11-14T08:30:00", "kind": "archive",
+     "members": [
+       {"path": "handover/router-admin.txt", "content": "Router admin page: 10.0.4.1\nUser: ops-admin\nThe admin password changed on 14 Nov and is in the team vault.\n"},
+       {"path": "handover/printer.txt", "content": "Floor 2 printer: model HL-L3270, address 10.0.4.22\nDrivers come from the vendor site only.\nToner orders go through the office manager.\n"},
+       {"path": "handover/guest-wifi.txt", "content": "Guest network: Studio-Guest\nGuest code for December: lantern-fjord-72\nThe code rotates on the first Monday of each month.\n"}
+     ]},
+    {"id": "soup-recipe", "path": "Documents/Recipes/soupe-maman.txt", "mtime": "2026-10-05T18:45:00", "kind": "text",
+     "encoding": "latin-1",
+     "content": "Soupe à l'oignon de maman\nRecette de ma mère, Hélène Brûlé.\nOignons: 6 gros, émincés finement.\nBeurre: 60 g. Vin blanc: 10 cl.\nLaisser mijoter 40 minutes, puis servir avec des croûtons grillés.\n",
+     "facts": {"soup-wine": "10 cl"}}
+  ],
+  "events": [
+    {"t": "2026-11-16T10:25:00", "action": "edit", "app": "Word", "file": "mentoring-plan"},
+    {"t": "2026-11-26T18:40:00", "action": "open", "app": "Excel", "file": "running-log"},
+    {"t": "2026-11-27T19:02:00", "action": "download", "app": "Safari", "file": "seed-list"},
+    {"t": "2026-11-30T09:20:00", "action": "save", "app": "Word", "file": "offsite-plan"}
+  ],
+  "cases": [
+    {"id": "ilya-dec-01", "family": "lookup", "query": "when are the pairing sessions with the new graphics hires", "now": "2026-12-01T08:00:00",
+     "expect": {"file": "mentoring-plan", "field": "pairing-window"}},
+    {"id": "ilya-dec-02", "family": "lookup", "query": "where is the team retreat in february", "now": "2026-12-01T08:00:00",
+     "expect": {"file": "offsite-plan", "field": "retreat-venue"}},
+    {"id": "ilya-dec-03", "family": "lookup", "query": "how far was the october kestrell ridge long run", "now": "2026-12-01T08:00:00",
+     "expect": {"file": "running-log", "field": "ridge-long-km"}},
+    {"id": "ilya-dec-04", "family": "lookup", "query": "how many days does thai basil take to harvest", "now": "2026-12-01T08:00:00",
+     "expect": {"file": "seed-list", "field": "basil-days"}},
+    {"id": "ilya-dec-05", "family": "lookup", "query": "which file has the guest wifi details for the office", "now": "2026-12-01T08:00:00",
+     "expect": {"file": "handover-zip"}},
+    {"id": "ilya-dec-06", "family": "lookup", "query": "the upload log to the shared drive last week", "now": "2026-12-01T08:00:00",
+     "expect": {"file": "sync-log"}},
+    {"id": "ilya-dec-07", "family": "tie", "query": "the word docs in my drafts folder", "now": "2026-12-01T08:00:00",
+     "reason": "Both Word files sit in the drafts folder, and both answer the query equally.",
+     "expect": {"any_of": ["mentoring-plan", "offsite-plan"]}},
+    {"id": "ilya-dec-08", "family": "activity", "query": "the word doc i saved yesterday about the team retreat", "now": "2026-12-01T08:00:00",
+     "reason": "The save event of Mon 30 Nov 09:20 in Word lists offsite-plan. No other Word save is in the home on 30 Nov.",
+     "expect": {"file": "offsite-plan"}},
+    {"id": "ilya-dec-09", "family": "activity", "query": "the spreadsheet i opened thursday with my run numbers", "now": "2026-12-01T08:00:00",
+     "reason": "The open event of Thu 26 Nov 18:40 in Excel lists running-log. It is the only Excel event in the home.",
+     "expect": {"file": "running-log"}},
+    {"id": "ilya-dec-10", "family": "vague", "query": "mum's onion soup", "now": "2026-12-01T08:00:00",
+     "reason": "The query is short. The recipe file has no event, and no other recipe file is in the home, so the query means it.",
+     "expect": {"file": "soup-recipe"}},
+    {"id": "ilya-dec-11", "family": "none", "query": "the cabin weekend receipt pdf", "now": "2026-12-01T08:00:00",
+     "expect": {"none": true}},
+    {"id": "ilya-dec-12", "family": "none", "query": "gym membershp renewal from this year", "now": "2026-12-01T08:00:00",
+     "expect": {"none": true}},
+    {"id": "ilya-dec-13", "family": "lookup", "query": "how much white wine goes in the helene brule recipe", "now": "2026-12-01T08:00:00",
+     "expect": {"file": "soup-recipe", "field": "soup-wine"}}
+  ]
+}

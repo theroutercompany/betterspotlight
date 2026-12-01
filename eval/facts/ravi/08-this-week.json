@@ -1,0 +1,53 @@
+{
+  "pack": "08-this-week",
+  "files": [
+    {"id": "yaml-old", "path": "work/pipelines-old/config/pipeline.yaml", "mtime": "2025-10-30T09:00:00", "kind": "text",
+     "content": "loader:\n  max_attempts: 3\n  backoff_seconds: 10\n"},
+    {"id": "toml-old", "path": "work/pipelines-old/config/warehouse.toml", "mtime": "2025-12-09T15:58:00", "kind": "text",
+     "content": "[warehouse]\nhost = \"wh-old.internal\"\nschema = \"transit_legacy\"\n"},
+    {"id": "job-old", "path": "work/pipelines-old/jobs/feed_batch.py", "mtime": "2025-10-30T09:05:00", "kind": "text",
+     "content": "from pipeline.loader import run_load\n\n\ndef main():\n    run_load(config='config/pipeline.yaml', window_days=14)\n\n\nif __name__ == '__main__':\n    main()\n"},
+    {"id": "backfill-old", "path": "work/pipelines-old/jobs/backfill_trips.py", "mtime": "2025-12-10T10:14:00", "kind": "text",
+     "content": "from pipeline.loader import run_load\n\n\ndef main():\n    # Re-fetch trips for days the feed missed.\n    run_load(config='config/pipeline.yaml', window_days=3, mode='backfill')\n\n\nif __name__ == '__main__':\n    main()\n"},
+    {"id": "sql-old", "path": "work/pipelines-old/sql/load_stop_times.sql", "mtime": "2025-10-30T09:10:00", "kind": "text",
+     "content": "-- Copies the raw feed into staging.\nINSERT INTO staging.stop_times (trip_id, stop_id, arrival, departure)\nSELECT trip_id, stop_id, arrival, departure\nFROM raw.feed_stop_times\nWHERE service_date = CURRENT_DATE;\n"},
+    {"id": "run-0909", "path": "logs/pipelines/feed-run-2025-12-09.jsonl", "mtime": "2025-12-09T01:05:00", "kind": "json",
+     "content": [
+       {"ts": "2025-12-09T01:00:02", "level": "info", "msg": "feed fetched", "rows": 48502},
+       {"ts": "2025-12-09T01:04:31", "level": "info", "msg": "load complete", "rows": 48502}
+     ]},
+    {"id": "run-1210", "path": "logs/pipelines/feed-run-2025-12-10.jsonl", "mtime": "2025-12-10T01:06:00", "kind": "json",
+     "content": [
+       {"ts": "2025-12-10T01:00:01", "level": "info", "msg": "feed fetched", "rows": 48577},
+       {"ts": "2025-12-10T01:05:44", "level": "info", "msg": "load complete", "rows": 48577}
+     ]}
+  ],
+  "events": [
+    {"t": "2025-12-09T09:00:00", "action": "run", "app": "Terminal", "file": "job-old", "cmd": "python jobs/feed_batch.py", "cwd": "work/pipelines-old"},
+    {"t": "2025-12-09T16:05:00", "action": "edit", "app": "Editor", "file": "toml-old"},
+    {"t": "2025-12-10T08:40:00", "action": "open", "app": "Log Viewer", "file": "run-0909"},
+    {"t": "2025-12-10T10:15:00", "action": "edit", "app": "Editor", "file": "backfill-old"},
+    {"t": "2025-12-10T14:30:00", "action": "run", "app": "Terminal", "file": "backfill-old", "cmd": "python jobs/backfill_trips.py", "cwd": "work/pipelines-old"}
+  ],
+  "cases": [
+    {"id": "ravi-08-vague-config", "family": "vague", "query": "the config", "now": "2025-12-11T08:00:00",
+     "reason": "warehouse.toml has the latest edit among the config files, on 9 Dec at 16:05, so the pattern of use picks it.",
+     "expect": {"file": "toml-old"}},
+    {"id": "ravi-08-vague-log", "family": "vague", "query": "last nights log", "now": "2025-12-10T08:00:00",
+     "reason": "The run wrote feed-run-2025-12-10 at 01:06 on 10 Dec, the night before now. It is the newest log in the folder, and no event touches it.",
+     "expect": {"file": "run-1210"}},
+    {"id": "ravi-08-vague-fixing", "family": "vague", "query": "the job i was fixing", "now": "2025-12-11T08:00:00",
+     "reason": "backfill_trips.py has an edit on 10 Dec at 10:15 and a run at 14:30. feed_batch.py has no edit.",
+     "expect": {"file": "backfill-old"}},
+    {"id": "ravi-08-vague-nightly-config", "family": "vague", "query": "the config for the nightly job in the old checkout", "now": "2025-12-11T08:00:00",
+     "reason": "feed_batch.py in work/pipelines-old, run on 9 Dec, reads config/pipeline.yaml. No event touches that file, and the folder's edit events are on warehouse.toml.",
+     "expect": {"file": "yaml-old"}},
+    {"id": "ravi-08-vague-job", "family": "vague", "query": "the job", "now": "2025-12-11T08:00:00",
+     "reason": "backfill_trips.py has the latest run event on a job, on 10 Dec at 14:30.",
+     "expect": {"file": "backfill-old"}},
+    {"id": "ravi-08-activity-lunch", "family": "activity", "query": "the job i ran before lunch", "now": "2025-12-09T12:00:00",
+     "reason": "The only run event before noon on 9 Dec is feed_batch.py at 09:00.", "expect": {"file": "job-old"}},
+    {"id": "ravi-08-activity-log", "family": "activity", "query": "the log i was reading this morning", "now": "2025-12-10T09:00:00",
+     "reason": "The only open event on a log on the morning of 10 Dec is feed-run-2025-12-09 at 08:40. The one other open event on a log is on 23 Nov.", "expect": {"file": "run-0909"}}
+  ]
+}

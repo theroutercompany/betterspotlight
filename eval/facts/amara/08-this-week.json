@@ -1,0 +1,49 @@
+{
+  "pack": "08-this-week",
+  "files": [
+    {"id": "van", "path": "Mail/attachments/9f1c2e70.pdf", "mtime": "2025-11-25T10:12:00", "kind": "doc",
+     "title": "Van hire quote, six days",
+     "sections": [
+       {"heading": "Quote", "body": "Hire of one 3.5 tonne van for six days, Monday to Saturday, delivery included."},
+       {"heading": "Terms", "body": "The quote is valid for 14 days. Fuel is returned full."}]},
+    {"id": "scan", "path": "Downloads/scan_0077.pdf", "mtime": "2025-11-27T15:58:00", "kind": "doc",
+     "title": "Car park ticket",
+     "sections": [
+       {"heading": "Ticket", "body": "Market Street car park, 2 hours 40 minutes, paid by card on 26 November."}]},
+    {"id": "sheet", "path": "Desktop/k3.xlsx", "mtime": "2025-11-20T09:00:00", "kind": "binary",
+     "size": 24576, "strings": ["Staff hours Q3"]},
+    {"id": "list", "path": "Desktop/7d10c3b5.txt", "mtime": "2025-11-26T17:40:00", "kind": "text",
+     "content": "Call the van firm about Monday.\nOrder cups and lids.\nChase the printer for the till paper.\n"},
+    {"id": "note2", "path": "Desktop/e0b7a4d1.txt", "mtime": "2025-11-26T09:10:00", "kind": "text",
+     "content": "Phone the printer about the toner.\n"},
+    {"id": "manual", "path": "Downloads/c9a4e116.pdf", "mtime": "2025-11-26T10:58:00", "kind": "doc",
+     "title": "Planetary mixer, instruction manual",
+     "sections": [
+       {"heading": "Capacity", "body": "Maximum bowl capacity is 20 litre; do not exceed 8 kg of dough."},
+       {"heading": "Cleaning", "body": "Wash the bowl by hand. The attachment is dishwasher safe."}],
+     "facts": {"bowl-size": "20 litre"}}
+  ],
+  "events": [
+    {"t": "2025-11-24T09:00:00", "action": "edit", "app": "TextEdit", "file": "list"},
+    {"t": "2025-11-25T10:12:00", "action": "download", "app": "Browser", "file": "van"},
+    {"t": "2025-11-26T09:10:00", "action": "edit", "app": "TextEdit", "file": "note2"},
+    {"t": "2025-11-26T11:00:00", "action": "open", "app": "Preview", "file": "manual"},
+    {"t": "2025-11-26T17:40:00", "action": "edit", "app": "TextEdit", "file": "list"},
+    {"t": "2025-11-27T16:05:00", "action": "print", "app": "Preview", "file": "scan"}
+  ],
+  "cases": [
+    {"id": "amara-week-01", "family": "activity", "query": "the van hire quote I downloaded on tuesday", "now": "2025-11-27T09:00:00",
+     "reason": "The only download this week on Tuesday 25 November is the van quote.",
+     "expect": {"file": "van"}},
+    {"id": "amara-week-02", "family": "activity", "query": "the parking receipt I printed on thursday", "now": "2025-11-28T10:00:00",
+     "reason": "The only print event this week is the car park ticket, on Thursday 27 November at 16:05.",
+     "expect": {"file": "scan"}},
+    {"id": "amara-week-03", "family": "vague", "query": "the sheet on my desktop", "now": "2025-11-29T09:00:00",
+     "reason": "The spreadsheet has no event. The two text notes on the Desktop were edited this week, so the pattern of use points to the Desktop, and the spreadsheet is the only spreadsheet on the Desktop. The other spreadsheets of the home are in Work and Documents.",
+     "expect": {"file": "sheet"}},
+    {"id": "amara-week-04", "family": "lookup", "query": "the mixr manual bowl size", "now": "2025-11-27T09:00:00",
+     "expect": {"file": "manual", "field": "bowl-size"}},
+    {"id": "amara-week-05", "family": "none", "query": "parking fine from october", "now": "2025-11-29T09:00:00",
+     "expect": {"none": true}}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "pack": "03-logs",
+  "files": [
+    {"id": "run-1118", "path": "logs/pipelines/feed-run-2025-11-18.jsonl", "mtime": "2025-11-18T01:05:00", "kind": "json",
+     "content": [
+       {"ts": "2025-11-18T01:00:03", "level": "info", "msg": "feed fetched", "rows": 48211},
+       {"ts": "2025-11-18T01:04:40", "level": "info", "msg": "load complete", "rows": 48211}
+     ]},
+    {"id": "run-1119", "path": "logs/pipelines/feed-run-2025-11-19.jsonl", "mtime": "2025-11-19T01:00:12", "kind": "json",
+     "content": [
+       {"ts": "2025-11-19T01:00:02", "level": "info", "msg": "feed fetched", "rows": 47902},
+       {"ts": "2025-11-19T01:00:09", "level": "error", "msg": "schema mismatch", "table": "stop_times", "expected_cols": 12, "got_cols": 11},
+       {"ts": "2025-11-19T01:00:10", "level": "info", "msg": "job stopped"}
+     ],
+     "facts": {"expected-cols": "\"expected_cols\": 12"}},
+    {"id": "run-1120", "path": "logs/pipelines/feed-run-2025-11-20.jsonl", "mtime": "2025-11-20T01:05:30", "kind": "json",
+     "content": [
+       {"ts": "2025-11-20T01:00:01", "level": "info", "msg": "feed fetched", "rows": 48019},
+       {"ts": "2025-11-20T01:05:02", "level": "error", "msg": "read timeout", "source": "feed", "after_s": 300},
+       {"ts": "2025-11-20T01:05:03", "level": "info", "msg": "job stopped"}
+     ]},
+    {"id": "run-1121", "path": "logs/pipelines/feed-run-2025-11-21.jsonl", "mtime": "2025-11-21T01:04:00", "kind": "json",
+     "content": [
+       {"ts": "2025-11-21T01:00:02", "level": "info", "msg": "feed fetched", "rows": 48090},
+       {"ts": "2025-11-21T01:03:58", "level": "info", "msg": "load complete", "rows": 48090}
+     ]},
+    {"id": "run-1122", "path": "logs/pipelines/feed-run-2025-11-22.jsonl", "mtime": "2025-11-22T01:04:20", "kind": "json",
+     "content": [
+       {"ts": "2025-11-22T01:00:01", "level": "info", "msg": "feed fetched", "rows": 48133},
+       {"ts": "2025-11-22T01:04:15", "level": "info", "msg": "load complete", "rows": 48133}
+     ]},
+    {"id": "fetch-text", "path": "logs/pipelines/fetch-2025-11.log", "mtime": "2025-11-03T09:00:00", "kind": "text",
+     "content": "2025-11-01 fetch ok\n2025-11-02 fetch ok\n2025-11-03 fetch ok\n"}
+  ],
+  "events": [
+    {"t": "2025-11-23T08:30:00", "action": "open", "app": "Log Viewer", "file": "run-1122"}
+  ],
+  "cases": [
+    {"id": "ravi-03-schema-file", "family": "lookup", "query": "the log with the schema error", "now": "2025-11-24T09:00:00",
+     "expect": {"file": "run-1119"}},
+    {"id": "ravi-03-schema-cols", "family": "lookup", "query": "how many columns did the load expect", "now": "2025-11-24T09:00:00",
+     "expect": {"file": "run-1119", "field": "expected-cols"}},
+    {"id": "ravi-03-timeout-spelled", "family": "lookup", "query": "which night had a read timout", "now": "2025-11-24T09:00:00",
+     "expect": {"file": "run-1120"}},
+    {"id": "ravi-03-verb-open", "family": "lookup", "verb": "open", "query": "open the log from the twentieth", "now": "2025-11-24T09:00:00",
+     "expect": {"file": "run-1120"}},
+    {"id": "ravi-03-activity", "family": "activity", "query": "the log i was reading yesterday morning", "now": "2025-11-24T09:00:00",
+     "reason": "The open event at 08:30 on 23 Nov is on run-1122, and no other event of the home falls on 23 Nov.", "expect": {"file": "run-1122"}},
+    {"id": "ravi-03-none", "family": "none", "query": "the deadlock in the nightly log", "now": "2025-11-24T09:00:00",
+     "expect": {"none": true}}
+  ]
+}

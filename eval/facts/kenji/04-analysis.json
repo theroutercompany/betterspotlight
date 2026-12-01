@@ -1,0 +1,47 @@
+{
+  "pack": "04-analysis",
+  "files": [
+    {"id": "arrhenius-fit", "path": "Lab/analysis/fit_arrhenius.py", "mtime": "2026-04-22T11:10:00", "kind": "text",
+     "content": "# Fit Ea from ohmic resistance against temperature.\n# Prefactor fixed by the 2025 calibration.\nEA_EV = 0.31  # activation energy the current code uses\n",
+     "facts": {"ea-value": "EA_EV = 0.31"}},
+    {"id": "arrhenius-old", "path": "Lab/analysis/fit_arrhenius_old.py", "mtime": "2025-11-03T16:00:00", "kind": "text",
+     "content": "# Superseded fit, kept for the old figures.\nEA_EV = 0.27\n",
+     "facts": {"ea-old": "EA_EV = 0.27"}},
+    {"id": "dqdv-r", "path": "Lab/analysis/plot_dqdv.R", "mtime": "2026-04-18T10:30:00", "kind": "text",
+     "content": "library(ggplot2)\nspan <- 0.15  # LOESS span for the dQ/dV curve\n",
+     "facts": {"span": "span <- 0.15"}},
+    {"id": "cell-db", "path": "Lab/analysis/measurements.sqlite", "mtime": "2026-04-09T18:00:00", "kind": "sqlite",
+     "tables": [
+       {"name": "ohmic", "columns": ["cell", "ohmic_resistance", "date"],
+        "rows": [["C17", "42.8 mOhm", "2026-04-09"], ["C18", "39.1 mOhm", "2026-04-09"]]}
+     ],
+     "facts": {"cell17-ohm": "42.8 mOhm"}},
+    {"id": "dqdv-notebook", "path": "Lab/analysis/dqdv_sweep.ipynb", "mtime": "2026-04-28T16:30:00", "kind": "json",
+     "content": {"nbformat": 4, "nbformat_minor": 5,
+                 "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3"}},
+                 "cells": [{"cell_type": "markdown", "metadata": {}, "source": ["Derivative sweep. Tail above 4.4 V excluded."]}]},
+     "facts": {"tail-cut": "Tail above 4.4 V excluded"}},
+    {"id": "analysis-notes", "path": "Lab/analysis/notes.txt", "mtime": "2026-04-27T09:00:00", "kind": "text",
+     "content": "ask Dmitri about the 4.4 V tail\nrerun the sweep with a wider window\n"}
+  ],
+  "events": [
+    {"t": "2026-04-22T11:12:00", "action": "edit", "app": "VSCode", "file": "arrhenius-fit"},
+    {"t": "2026-04-28T16:30:00", "action": "edit", "app": "Jupyter", "file": "dqdv-notebook"},
+    {"t": "2026-04-29T09:00:00", "action": "open", "app": "DB Browser", "file": "cell-db"}
+  ],
+  "cases": [
+    {"id": "kenji-fits-01", "family": "lookup", "query": "activation energy the current code uses", "now": "2026-04-30T09:00:00",
+     "expect": {"file": "arrhenius-fit", "field": "ea-value"}},
+    {"id": "kenji-fits-02", "family": "lookup", "query": "ohmic resistance for cell 17", "now": "2026-04-30T09:00:00",
+     "expect": {"file": "cell-db", "field": "cell17-ohm"}},
+    {"id": "kenji-fits-03", "family": "vague", "query": "the notebook", "now": "2026-04-30T09:00:00",
+     "reason": "The sweep notebook is the only notebook in Lab/analysis, and its last edit (28 Apr) is the newest edit event in Lab/analysis.",
+     "expect": {"file": "dqdv-notebook"}},
+    {"id": "kenji-fits-04", "family": "lookup", "query": "smoothng span in the R file for the derivative", "now": "2026-04-30T09:00:00",
+     "expect": {"file": "dqdv-r", "field": "span"}},
+    {"id": "kenji-fits-05", "family": "tie", "query": "the fit script", "now": "2026-04-30T09:00:00",
+     "expect": {"any_of": ["arrhenius-fit", "arrhenius-old"]}},
+    {"id": "kenji-fits-06", "family": "none", "query": "impedance spectrum for cell 17", "now": "2026-04-30T09:00:00",
+     "expect": {"none": true}}
+  ]
+}

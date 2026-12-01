@@ -1,0 +1,66 @@
+{
+  "pack": "06-gear",
+  "files": [
+    {"id": "cards-1", "path": "Documents/Gear/6a2f9e10.pdf", "mtime": "2025-02-11T13:10:00", "kind": "receipt",
+     "currency": "USD", "symbol": "$", "symbol_after": false, "number_style": "1,234.56", "layout": "table",
+     "total_position": "after_charges", "total_label": "Total charged (USD)",
+     "header": ["Kestrel Camera Exchange", "Receipt 88104"],
+     "meta": [["Date", "11 Feb 2025"], ["Payment", "Visa ending 4410"]],
+     "charges": [["SanDisk Extreme Pro 128GB CFexpress", 214.0], ["Card reader, USB-C", 49.0]],
+     "decoys": [["Loyalty credit applied", 15.0]]},
+    {"id": "cards-2", "path": "Documents/Gear/b71c4d88.pdf", "mtime": "2025-04-08T10:45:00", "kind": "receipt",
+     "currency": "USD", "symbol": "$", "symbol_after": false, "number_style": "1,234.56", "layout": "table",
+     "total_position": "top", "total_sentence": "You paid {total} for the second batch of cards.",
+     "header": ["Kestrel Camera Exchange", "Receipt 88391"],
+     "meta": [["Date", "08 Apr 2025"]],
+     "charges": [["SanDisk Extreme Pro 256GB CFexpress", 389.0], ["Card wallet", 22.5]],
+     "decoys": [["Gift card balance", 50.0]]},
+    {"id": "strobe", "path": "Documents/Gear/c0d3e9a7.pdf", "mtime": "2025-06-03T15:00:00", "kind": "receipt",
+     "currency": "EUR", "symbol": "€", "symbol_after": true, "number_style": "1.234,56", "layout": "inline",
+     "total_position": "bottom", "total_label": "Amount paid (EUR)",
+     "header": ["Lumen Strobe Supply", "Receipt L-2291"],
+     "meta": [["Order", "L-2291"], ["Date", "03 Jun 2025"]],
+     "charges": [["Studio flash head, 600 Ws", 1049.0], ["Softbox, octagonal", 149.0]],
+     "decoys": [["Shipping refund", 25.0]]},
+    {"id": "policy", "path": "Documents/Gear/4e12ab90.pdf", "mtime": "2025-01-20T09:00:00", "kind": "doc",
+     "title": "Equipment insurance policy",
+     "pages": 20,
+     "filler": [
+       "Cover applies to the insured equipment while it is on location, in transit or in a locked vehicle boot.",
+       "Claims must be notified within thirty days of the loss and supported by a crime reference where theft is alleged.",
+       "The insurer may inspect the equipment after a claim and may require a repair estimate from an approved workshop.",
+       "Premiums are reviewed each year against the declared replacement value of each item on the schedule."
+     ],
+     "sections": [
+       {"heading": "Schedule of equipment", "body": "Canon EOS R5 body, serial 2451009873. Canon RF 85mm F1.2L, serial 4420018765.", "at": 0.4},
+       {"heading": "Cover", "body": "Accidental damage and theft are covered up to the declared value of each item."}
+     ],
+     "facts": {"serial-r5": "2451009873", "serial-85": "4420018765"}},
+    {"id": "repair", "path": "Downloads/7a0d33.md", "mtime": "2025-09-30T12:00:00", "kind": "doc",
+     "title": "Repair quote: shutter unit",
+     "sections": [
+       {"heading": "Work", "body": "Replace shutter unit and recalibrate. Parts GBP 180 and labour GBP 95."},
+       {"heading": "Turnaround", "body": "Turnaround: 14 working days from drop-off."}
+     ],
+     "facts": {"turnaround": "14 working days"}},
+    {"id": "gear-table", "path": "Documents/Gear/8d3f0a61.csv", "mtime": "2025-06-04T08:00:00", "kind": "table",
+     "header": ["item", "serial", "bought"],
+     "rows": [["Canon EOS R5", "-", "2024-03-02"], ["Canon RF 85mm F1.2L", "-", "2024-07-19"], ["Strobe head 600", "ST-77120", "2025-06-03"]],
+     "facts": {"strobe-serial": "ST-77120"}}
+  ],
+  "events": [],
+  "cases": [
+    {"id": "lucia-gear-sum-cards", "family": "sum", "query": "what i spent on memory cards in total", "now": "2025-07-01T10:00:00",
+     "expect": {"sum": ["cards-1", "cards-2"], "field": "total"}},
+    {"id": "lucia-gear-policy-serial", "family": "lookup", "query": "serial for the camera body on the insurence", "now": "2025-07-01T10:00:00",
+     "expect": {"file": "policy", "field": "serial-r5"}},
+    {"id": "lucia-gear-repair", "family": "lookup", "query": "how long the shutter fix takes at the shop", "now": "2025-10-01T10:00:00",
+     "expect": {"file": "repair", "field": "turnaround"}},
+    {"id": "lucia-gear-none-march", "family": "none", "query": "receipt for memory cards from march", "now": "2025-07-01T10:00:00",
+     "expect": {"none": true}},
+    {"id": "lucia-gear-strobe-cost", "family": "lookup", "query": "what i paid for the lighting head and softbox in euros", "now": "2025-07-01T10:00:00",
+     "expect": {"file": "strobe", "field": "total"}},
+    {"id": "lucia-gear-kit-serial", "family": "lookup", "query": "serial of the flash head on my kit list", "now": "2025-07-01T10:00:00",
+     "expect": {"file": "gear-table", "field": "strobe-serial"}}
+  ]
+}

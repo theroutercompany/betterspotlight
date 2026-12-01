@@ -1,0 +1,66 @@
+{
+  "pack": "03-clients",
+  "files": [
+    {"id": "inv-31", "path": "Work/out/INV-0031.pdf", "mtime": "2025-01-14T10:00:00", "kind": "receipt",
+     "currency": "EUR", "symbol": "€", "symbol_after": true, "number_style": "1.234,56", "layout": "table",
+     "charges": [["Translation DE to EN, 4,200 words", 1260.00], ["Proofreading, 2 hours", 180.00]],
+     "decoys": [["Advance paid in December, already credited", 400.00]],
+     "total_label": "Amount due (EUR)", "total_position": "bottom",
+     "header": ["Invoice 0031", "Bill to: Brenner Verlag GmbH"],
+     "footer": ["Mara Okonjo-Lindqvist, freelance translator"],
+     "meta": [["Issued", "14 Jan 2025"], ["Due", "13 Feb 2025"]]},
+    {"id": "inv-32", "path": "Work/out/INV-0032.pdf", "mtime": "2025-06-02T15:05:00", "kind": "receipt",
+     "currency": "USD", "symbol": "$", "symbol_after": false, "number_style": "1,234.56", "layout": "inline",
+     "charges": [["Legal translation, 3 pages", 540.00], ["Rush fee", 120.00]],
+     "decoys": [["Deposit received 2 Jun", 250.00]],
+     "total_sentence": "Balance due: {total}. Please pay within 30 days.", "total_position": "bottom",
+     "header": ["Invoice 0032", "Harlow Press Inc."],
+     "footer": ["Bank details on request."],
+     "meta": [["Issued", "2 Jun 2025"]]},
+    {"id": "inv-33", "path": "Work/out/INV-0033.pdf", "mtime": "2025-12-04T09:30:00", "kind": "receipt",
+     "currency": "EUR", "symbol": "€", "symbol_after": true, "number_style": "1.234,56", "layout": "inline",
+     "charges": [["Editing, 6 hours", 390.00], ["Travel time", 45.00], ["Terminology work", 96.50]],
+     "decoys": [["Quote 0033-Q, not payable", 700.00]],
+     "total_label": "Total (EUR)", "total_position": "after_charges",
+     "header": ["Invoice 0033", "Bill to: Brenner Verlag GmbH"],
+     "footer": ["Payment within 30 days."],
+     "meta": [["Issued", "4 Dec 2025"]]},
+    {"id": "rate-card", "path": "Work/ratecard_v3.csv", "mtime": "2025-01-02T11:00:00", "kind": "table",
+     "header": ["service", "unit", "rate_eur"],
+     "rows": [
+       ["Translation DE-EN", "per word", 0.12],
+       ["Translation EN-DE", "per word", 0.13],
+       ["Proofreading", "per hour", 45],
+       ["Editing", "per hour", 65],
+       ["Terminology", "per hour", 55]
+     ]},
+    {"id": "contract", "path": "Work/docs/agr-2025.pdf", "mtime": "2025-01-06T08:00:00", "kind": "doc",
+     "title": "Framework agreement",
+     "sections": [
+       {"heading": "Scope", "body": "Translation and editing services for Brenner Verlag GmbH, 2025."},
+       {"heading": "Late payment", "body": "Invoices unpaid after 45 days accrue interest at 1.5 percent per month.", "at": 0.7}
+     ],
+     "pages": 30,
+     "filler": [
+       "The parties keep a copy of every notice they send.",
+       "Schedules may be updated by written agreement of both parties.",
+       "Headings are included for convenience only.",
+       "Notices are sent to the address named on the first page.",
+       "This document does not change any earlier work order."
+     ]},
+    {"id": "po", "path": "Work/in/PO-44127.pdf", "mtime": "2025-01-08T13:00:00", "kind": "doc",
+     "title": "Purchase order 44127",
+     "sections": [
+       {"heading": "Order", "body": "Edit and proofread the annual report, delivered by 31 Jan 2025. Client: Brenner Verlag GmbH."}
+     ]}
+  ],
+  "events": [],
+  "cases": [
+    {"id": "mara-clients-01", "family": "lookup", "query": "the bill to brenner from january", "now": "2025-12-10T09:00:00", "expect": {"file": "inv-31", "field": "total"}},
+    {"id": "mara-clients-02", "family": "tie", "query": "invoices I sent to brenner verlag", "now": "2025-12-10T09:00:00", "expect": {"any_of": ["inv-31", "inv-33"]}},
+    {"id": "mara-clients-03", "family": "sum", "query": "total billed to brenner across my invoices", "now": "2025-12-10T09:00:00", "expect": {"sum": ["inv-31", "inv-33"], "field": "total"}},
+    {"id": "mara-clients-04", "family": "lookup", "query": "my per word prices", "now": "2025-12-10T09:00:00", "expect": {"file": "rate-card"}},
+    {"id": "mara-clients-05", "family": "lookup", "query": "how much interest they charge on overdue bills", "now": "2025-12-10T09:00:00", "expect": {"file": "contract"}},
+    {"id": "mara-clients-06", "family": "none", "query": "invoice from the dentist in berlin", "now": "2025-12-10T09:00:00", "expect": {"none": true}}
+  ]
+}

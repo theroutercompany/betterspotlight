@@ -1,0 +1,52 @@
+{
+  "pack": "06-review",
+  "files": [
+    {"id": "r2-letter", "path": "Review/letter_0611_R2.md", "mtime": "2026-06-11T09:00:00", "kind": "doc",
+     "title": "Reviewer 2 comments on manuscript MS-2026-0417",
+     "sections": [
+       {"heading": "Major points", "body": "The sample size of eight cells per condition is too small to support the claim."},
+       {"heading": "Minor points", "body": "Label the axes of figure 4 in volts."}
+     ]},
+    {"id": "r1-letter", "path": "Review/letter_0611_R1.md", "mtime": "2026-06-11T08:40:00", "kind": "doc",
+     "title": "Reviewer 1 comments on manuscript MS-2026-0417",
+     "sections": [
+       {"heading": "Major points", "body": "Please report a power analysis for the sample size of each condition.", "at": 0.3}
+     ],
+     "facts": {"power-note": "power analysis for the sample size"}},
+    {"id": "response-v2", "path": "Review/response_draft_v2.md", "mtime": "2026-06-10T23:30:00", "kind": "doc",
+     "title": "Response to reviewers, draft 2",
+     "sections": [{"heading": "Reviewer 1", "body": "We added a power analysis in section 2.3."}]},
+    {"id": "decision", "path": "Review/J-0702.pdf", "mtime": "2026-07-02T08:00:00", "kind": "doc",
+     "title": "Editorial decision on MS-2026-0417",
+     "sections": [{"heading": "Verdict", "body": "Verdict: major revision. Resubmit within 60 days."}],
+     "facts": {"verdict": "major revision"}},
+    {"id": "cover", "path": "Review/cover_0609.pdf", "mtime": "2026-06-09T14:00:00", "kind": "doc",
+     "title": "Cover letter to the editor",
+     "sections": [{"heading": "Letter", "body": "Dear editor, we submit MS-2026-0417 with the cell data as before."}]},
+    {"id": "rebuttal-scratch", "path": "Review/rebuttal_scratch.txt", "mtime": "2026-06-11T10:20:00", "kind": "text",
+     "content": "R2: rerun with 12 cells\nR1: power table\n"}
+  ],
+  "events": [
+    {"t": "2026-06-10T23:40:00", "action": "edit", "app": "Typora", "file": "response-v2"},
+    {"t": "2026-06-11T08:40:00", "action": "open", "app": "Preview", "file": "r1-letter"},
+    {"t": "2026-07-02T09:10:00", "action": "open", "app": "Preview", "file": "decision"}
+  ],
+  "cases": [
+    {"id": "kenji-review-01", "family": "lookup", "query": "the verdict the journal gave", "now": "2026-07-03T09:00:00",
+     "expect": {"file": "decision", "field": "verdict"}},
+    {"id": "kenji-review-02", "family": "tie", "query": "the sample size comment", "now": "2026-06-11T09:30:00",
+     "expect": {"any_of": ["r1-letter", "r2-letter"]}},
+    {"id": "kenji-review-03", "family": "activity", "query": "the reply i edited last night", "now": "2026-06-11T08:00:00",
+     "reason": "The only edit on the night of 10 Jun is the response draft at 23:40.",
+     "expect": {"file": "response-v2"}},
+    {"id": "kenji-review-04", "family": "vague", "query": "reviewer 2 comments", "now": "2026-06-11T09:30:00",
+     "reason": "The reviewer 2 letter has no event. The events in Review are on the reviewer 1 letter and the response draft, and the letter is the only file from reviewer 2.",
+     "expect": {"file": "r2-letter"}},
+    {"id": "kenji-review-05", "family": "none", "query": "the reviewer 3 note", "now": "2026-06-11T09:30:00",
+     "expect": {"none": true}},
+    {"id": "kenji-review-06", "family": "lookup", "verb": "open", "query": "open the letter to the editor", "now": "2026-06-11T09:30:00",
+     "expect": {"file": "cover"}},
+    {"id": "kenji-review-07", "family": "lookup", "query": "what the first reviewer asked for the power", "now": "2026-06-11T09:30:00",
+     "expect": {"file": "r1-letter", "field": "power-note"}}
+  ]
+}

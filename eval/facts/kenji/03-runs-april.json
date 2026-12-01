@@ -1,0 +1,48 @@
+{
+  "pack": "03-runs-april",
+  "files": [
+    {"id": "log-0403", "path": "Lab/runs/r0403/log.jsonl", "mtime": "2026-04-03T15:12:00", "kind": "json",
+     "content": [
+       {"t": "2026-04-03T08:50:00", "cycle": 1, "event": "start"},
+       {"t": "2026-04-03T15:10:00", "cycle": 100, "event": "note", "note": "gas bubble near tab"}
+     ]},
+    {"id": "out-0403", "path": "Lab/runs/r0403/out.csv", "mtime": "2026-04-07T19:08:00", "kind": "table",
+     "header": ["cycle", "capacity_mAh_g", "coulombic_eff"],
+     "rows": [["1", "1790", "0.9915"], ["100", "1502", "0.9961"]],
+     "facts": {"cap-100": "1502"}},
+    {"id": "params-0403", "path": "Lab/runs/r0403/params.json", "mtime": "2026-04-02T11:30:00", "kind": "json",
+     "content": {"run": "r0403", "anode": "graphite 92 wt%", "anode_loading": "3.6 mg/cm2", "rate": "C/2", "temp_C": 30},
+     "facts": {"anode-loading": "3.6 mg/cm2"}},
+    {"id": "log-0412", "path": "Lab/runs/r0412/log.jsonl", "mtime": "2026-04-14T07:59:00", "kind": "json",
+     "content": [
+       {"t": "2026-04-12T08:45:00", "cycle": 1, "event": "start"},
+       {"t": "2026-04-14T07:58:00", "cycle": 142, "event": "pause"}
+     ]},
+    {"id": "out-0412", "path": "Lab/runs/r0412/out.csv", "mtime": "2026-04-14T07:57:00", "kind": "table",
+     "header": ["cycle", "capacity_mAh_g", "coulombic_eff"],
+     "rows": [["1", "1811", "0.9924"], ["100", "1622", "0.9972"], ["200", "1480", "0.9978"]],
+     "facts": {"cap-100": "1622"}},
+    {"id": "params-0412", "path": "Lab/runs/r0412/params.json", "mtime": "2026-04-12T08:20:00", "kind": "json",
+     "content": {"run": "r0412", "anode": "Si-C 30 wt%", "electrolyte": "LP57 + 2% FEC", "separator": "Veltrix 19um", "rate": "C/5"},
+     "facts": {"separator": "Veltrix 19um"}}
+  ],
+  "events": [
+    {"t": "2026-04-07T19:10:00", "action": "save", "app": "Terminal", "file": "out-0403"},
+    {"t": "2026-04-14T08:10:00", "action": "open", "app": "Preview", "file": "log-0412"}
+  ],
+  "cases": [
+    {"id": "kenji-april-01", "family": "lookup", "query": "capacity at cycle 100 in run 0412", "now": "2026-04-14T10:00:00",
+     "expect": {"file": "out-0412", "field": "cap-100"}},
+    {"id": "kenji-april-02", "family": "lookup", "query": "capcity at cycle 100 in run 0403", "now": "2026-04-14T10:00:00",
+     "expect": {"file": "out-0403", "field": "cap-100"}},
+    {"id": "kenji-april-03", "family": "lookup", "query": "anode loading for run 0403", "now": "2026-04-14T10:00:00",
+     "expect": {"file": "params-0403", "field": "anode-loading"}},
+    {"id": "kenji-april-04", "family": "tie", "query": "the setup file from april", "now": "2026-04-14T10:00:00",
+     "expect": {"any_of": ["params-0403", "params-0412"]}},
+    {"id": "kenji-april-05", "family": "activity", "query": "the log i opened this morning", "now": "2026-04-14T10:00:00",
+     "reason": "The only open event on 14 Apr before 10:00 is the run 0412 log at 08:10.",
+     "expect": {"file": "log-0412"}},
+    {"id": "kenji-april-06", "family": "none", "query": "capacity at cycle 100 in run 0421", "now": "2026-04-14T10:00:00",
+     "expect": {"none": true}}
+  ]
+}

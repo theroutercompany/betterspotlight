@@ -1,0 +1,44 @@
+{
+  "pack": "06-slides-drafts",
+  "files": [
+    {"id": "v2", "path": "Documents/Slides/q3-ops-outline_v2.txt", "mtime": "2025-10-22T15:00:00", "kind": "text",
+     "content": "Q3 operations review\n1. Volume up 6 percent\n2. Dwell time down\n3. Cold chain pilot\nTarget on-time 95 percent\n"},
+    {"id": "final", "path": "Documents/Slides/q3-ops-outline_final.txt", "mtime": "2025-11-06T11:30:00", "kind": "text",
+     "content": "Q3 operations review (final)\n1. Volume up 6 percent\n2. Dwell time down to 36.9 hours\n3. Cold chain pilot\nTarget on-time 96 percent\n"},
+    {"id": "final2", "path": "Documents/Slides/q3-ops-outline_final2.txt", "mtime": "2025-11-27T18:20:00", "kind": "text",
+     "content": "Q3 operations review (final 2)\n1. Volume up 6 percent\n2. Dwell time down to 36.9 hours\n3. Cold chain pilot, Leeds and Glasgow\n4. Asks for next quarter\nTarget on-time 96 percent\n",
+     "facts": {"final2-pilot-sites": "Leeds and Glasgow"}},
+    {"id": "dup1", "path": "Documents/Slides/q3-ops-outline (1).txt", "mtime": "2025-11-14T09:45:00", "kind": "text",
+     "content": "Q3 operations review (final)\n1. Volume up 6 percent\n2. Dwell time down to 36.9 hours\n3. Cold chain pilot, Leeds only\nTarget on-time 95 percent\n"},
+    {"id": "copy", "path": "Documents/Slides/q3-ops-outline copy.txt", "mtime": "2025-10-29T12:00:00", "kind": "text",
+     "content": "Q3 operations review (old layout)\n1. Volume up 4 percent\n2. Dwell time down\n"},
+    {"id": "notes", "path": "Documents/Slides/q3-speaker-notes.txt", "mtime": "2025-11-19T20:10:00", "kind": "text",
+     "content": "Speaker notes\nOpen with the cold chain pilot numbers from Glasgow.\nKeep the dwell slide short.\nPause on the Leeds door 3 fix.\n"},
+    {"id": "glasgow-notes", "path": "Downloads/3c7e91a4.txt", "mtime": "2025-11-03T10:00:00", "kind": "text",
+     "content": "Glasgow pilot: 14 reefer units, temperature logged every 30 minutes.\nPilot brief drafted by Helen.\n",
+     "facts": {"glasgow-reefers": "14 reefer units"}}
+  ],
+  "events": [
+    {"t": "2025-11-12T09:00:00", "action": "open", "app": "TextEdit", "file": "copy"},
+    {"t": "2025-11-20T08:10:00", "action": "open", "app": "TextEdit", "file": "final"},
+    {"t": "2025-11-24T19:40:00", "action": "edit", "app": "TextEdit", "file": "final2"},
+    {"t": "2025-11-25T19:55:00", "action": "edit", "app": "TextEdit", "file": "final2"},
+    {"t": "2025-11-26T20:05:00", "action": "edit", "app": "TextEdit", "file": "final2"},
+    {"t": "2025-11-27T18:10:00", "action": "edit", "app": "TextEdit", "file": "final2"}
+  ],
+  "cases": [
+    {"id": "tomas-q3-deck-vague", "family": "vague", "query": "the q3 deck", "now": "2025-11-28T09:00:00",
+     "reason": "Edits on 24, 25, 26 and 27 Nov touch the final 2 outline. The other outline versions have no edit that week. The other files edited that week are a budget sheet and an expenses claim form, which are not decks.",
+     "expect": {"file": "final2"}},
+    {"id": "tomas-talk-script-vague", "family": "vague", "query": "the talk script", "now": "2025-11-30T09:00:00",
+     "reason": "No event touches the speaker notes. The outline folder holds the edits, and final 2 was edited on four days in a row, 24 to 27 Nov, so the notes in that folder are the script he reads from.",
+     "expect": {"file": "notes"}},
+    {"id": "tomas-glasgow-reefers-lookup-spelling", "family": "lookup", "query": "how many reefer units went to the glasgw trial", "now": "2025-11-30T09:00:00",
+     "expect": {"file": "glasgow-notes", "field": "glasgow-reefers"}},
+    {"id": "tomas-draft-bus-activity", "family": "activity", "query": "the draft i had open on the bus", "now": "2025-11-20T09:00:00",
+     "reason": "The only open event on the bus, 20 Nov at 08:10, is for the final outline. No other version has an event that morning.",
+     "expect": {"file": "final"}},
+    {"id": "tomas-doncaster-pilot-none", "family": "none", "query": "doncaster pilot numbers for the cold chain", "now": "2025-11-30T09:00:00",
+     "expect": {"none": true}}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "pack": "01-shoot-vineyard",
+  "files": [
+    {"id": "vine-raw-4410", "path": "Pictures/Sessions/2025-09-14/_DSC4410.cr3", "mtime": "2025-09-14T16:02:11", "kind": "binary", "size": 14872, "strings": ["Canon EOS R5"]},
+    {"id": "vine-raw-4411", "path": "Pictures/Sessions/2025-09-14/_DSC4411.cr3", "mtime": "2025-09-14T16:04:40", "kind": "binary", "size": 15230, "strings": ["RF 85mm F1.2L"]},
+    {"id": "vine-psd", "path": "Pictures/Sessions/2025-09-14/IMG_0092.psd", "mtime": "2025-09-15T10:41:00", "kind": "binary", "size": 19400, "strings": ["Halden and Pryce"]},
+    {"id": "vine-jpg", "path": "Pictures/Sessions/2025-09-14/IMG_0093.jpg", "mtime": "2025-09-15T11:20:00", "kind": "binary", "size": 7820, "strings": ["sRGB IEC61966-2.1"]},
+    {"id": "vine-camera-log", "path": "Pictures/Sessions/2025-09-14/camera-log.json", "mtime": "2025-09-14T18:30:00", "kind": "json",
+     "content": {"body": "Canon EOS R5", "firmware": "1.8.1", "shutter_count": 48210,
+                 "frames": [{"file": "_DSC4410.cr3", "iso": 200, "aperture": "f/2.8"}, {"file": "_DSC4411.cr3", "iso": 400, "aperture": "f/1.8"}]},
+     "facts": {"shutter-count": "48210"}},
+    {"id": "vine-shot-list", "path": "Pictures/Sessions/2025-09-14/shot-list.txt", "mtime": "2025-09-13T20:00:00", "kind": "text",
+     "content": "Halden and Pryce vineyard, east block\nRows 4 to 9, golden hour\nGroup of six at the press house\nPour shot on the terrace\n"},
+    {"id": "vine-call-sheet", "path": "Pictures/Sessions/2025-09-14/call-sheet.md", "mtime": "2025-09-13T20:10:00", "kind": "doc",
+     "title": "Call sheet: Halden and Pryce",
+     "sections": [{"heading": "Crew", "body": "Second shooter Ansel. Assistant Noor."},
+                  {"heading": "Meet point", "body": "Gate C on the Harrow Road. Park behind the press house. Gate code 2208."}],
+     "facts": {"meet-code": "2208"}}
+  ],
+  "events": [
+    {"t": "2025-09-14T17:10:00", "action": "open", "app": "Grade", "file": "vine-raw-4410"},
+    {"t": "2025-09-15T10:02:00", "action": "edit", "app": "Grade", "file": "vine-psd"},
+    {"t": "2025-09-15T10:41:00", "action": "save", "app": "Grade", "file": "vine-psd"}
+  ],
+  "cases": [
+    {"id": "lucia-vine-gate", "family": "lookup", "query": "gate code for the vinyard job", "now": "2025-09-16T09:00:00",
+     "expect": {"file": "vine-call-sheet", "field": "meet-code"}},
+    {"id": "lucia-vine-lens", "family": "lookup", "query": "which lens took the eighty five millimetre frame", "now": "2025-09-16T09:00:00",
+     "expect": {"file": "vine-raw-4411", "field": "string:RF 85mm F1.2L"}},
+    {"id": "lucia-vine-clicks", "family": "lookup", "query": "how many clicks has the body done in total", "now": "2025-09-16T09:00:00",
+     "expect": {"file": "vine-camera-log", "field": "shutter-count"}},
+    {"id": "lucia-vine-open", "family": "lookup", "verb": "open", "query": "open the layered vineyard file", "now": "2025-09-16T09:00:00",
+     "expect": {"file": "vine-psd"}},
+    {"id": "lucia-vine-shoot", "family": "vague", "query": "the vineyard shoot", "now": "2025-09-20T09:00:00",
+     "reason": "Grade edited and saved IMG_0092.psd on 15 Sep. Those are the only edit and save events in the vineyard folder, so the pattern of use points to that file.",
+     "expect": {"file": "vine-psd"}},
+    {"id": "lucia-vine-monday", "family": "activity", "query": "the file i saved in grade on monday", "now": "2025-09-16T08:00:00",
+     "reason": "The only save event in the home, on Monday 15 Sep at 10:41, names IMG_0092.psd.",
+     "expect": {"file": "vine-psd"}}
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "pack": "09-decoded",
+  "files": [
+    {"id": "visit-plan", "path": "Travel/visit_plan.docx", "mtime": "2026-05-11T16:20:00", "kind": "doc",
+     "title": "Zurich visit plan",
+     "sections": [
+       {"heading": "Dates", "body": "Arrive Monday 8 June and leave Friday 12 June 2026."},
+       {"heading": "Host", "body": "Dr. Anja Brenner runs the coin cell lab in room HG E 22."},
+       {"heading": "Equipment", "body": "Bring the crimper, 40 coin cell cases and 19 um separator samples."},
+       {"heading": "Travel", "body": "Take the train from Basel to Zurich main station, about 50 minutes."}
+     ]},
+    {"id": "seminar-abstract", "path": "Talks/seminar_abstract.docx", "mtime": "2026-05-14T11:00:00", "kind": "doc",
+     "title": "Seminar abstract for the Zurich group",
+     "sections": [
+       {"heading": "Title", "body": "Thermal runaway onset in 1 Ah pouch cells under nail penetration"},
+       {"heading": "Abstract", "body": "We record the onset temperature of thermal runaway in pouch cells at three states of charge. Onset falls as the state of charge rises."},
+       {"heading": "Format", "body": "Forty five minute talk with fifteen minutes for questions."},
+       {"heading": "Keywords", "body": "nail test, pouch cell, state of charge, safety"}
+     ]},
+    {"id": "budget-sheet", "path": "Admin/4fd1e8.xlsx", "mtime": "2026-05-19T10:15:00", "kind": "table",
+     "header": ["Item", "Category", "Planned 2026 EUR", "Spent to date EUR"],
+     "rows": [
+       ["Confocal microscope service", "Equipment", "2,480 EUR", "2,310 EUR"],
+       ["Cell tabs 100 pack", "Consumables", "95 EUR", "60 EUR"],
+       ["Conference registration", "Travel", "450 EUR", "0 EUR"],
+       ["Workshop train tickets", "Travel", "310 EUR", "0 EUR"],
+       ["Glove box gloves", "Safety", "380 EUR", "210 EUR"],
+       ["Gas cylinder for purge", "Safety", "905 EUR", "0 EUR"],
+       ["Coin cell cases 500 pack", "Consumables", "620 EUR", "455 EUR"]
+     ],
+     "facts": {"planned-service": "2,480 EUR"}},
+    {"id": "practical-rota", "path": "Teaching/practical_rota.xlsx", "mtime": "2026-05-08T09:00:00", "kind": "table",
+     "header": ["Week", "Session", "Room", "TA"],
+     "rows": [
+       ["1", "Mon 10:00", "HG E 22", "TBL"],
+       ["2", "Wed 14:00", "HG E 22", "OHN"],
+       ["3", "Mon 10:00", "HG E 22", "PDS"],
+       ["4", "Wed 14:00", "HG E 22", "TBL"],
+       ["5", "Mon 10:00", "HG E 22", "OHN"],
+       ["6", "Wed 14:00", "HG E 22", "PDS"]
+     ]},
+    {"id": "freezer-log", "path": "Lab/logs/9d0a.csv.gz", "mtime": "2026-05-17T15:00:00", "kind": "table",
+     "header": ["time", "setpoint_C", "reading_C", "door"],
+     "rows": [
+       ["2026-05-15T08:00", "-80", "-79.6", "closed"],
+       ["2026-05-16T02:10", "-80", "-61.4", "open"],
+       ["2026-05-16T02:40", "-80", "-74.9", "closed"],
+       ["2026-05-17T08:00", "-80", "-79.8", "closed"],
+       ["2026-05-17T14:30", "-80", "-80.2", "closed"]
+     ],
+     "facts": {"door-spike-reading": "-61.4"}},
+    {"id": "stock-export", "path": "Lab/stock/consumables_export.csv", "mtime": "2026-05-12T15:00:00", "kind": "table",
+     "encoding": "utf-16",
+     "header": ["sku", "item", "on_hand", "reorder_at"],
+     "rows": [
+       ["PC-50", "PP pouch cell 50 pack", "41 packs", "20 packs"],
+       ["SEP-19", "Separator roll 19 um", "6 rolls", "4 rolls"],
+       ["GF-C47", "Glass fibre filter 47 mm", "120 sheets", "50 sheets"],
+       ["CR-20", "Coin cell case 20 mm", "880 pieces", "300 pieces"],
+       ["LI-FOIL", "Lithium foil 0.45 mm", "3 sheets", "2 sheets"],
+       ["CU-9", "Copper foil 9 um", "14 rolls", "5 rolls"]
+     ],
+     "facts": {"pouch-on-hand": "41 packs"}},
+    {"id": "handover-zip", "path": "Downloads/c31f8a.zip", "mtime": "2026-05-19T16:39:00", "kind": "archive",
+     "members": [
+       {"path": "handover/notes.txt", "content": "Raman bench left in order on 14 May.\nAsk Dr. Halvorsen before you use the 785 nm laser.\n"},
+       {"path": "handover/calibration.txt", "content": "Raman reference: silicon peak at 520.7 per cm.\nCalibration factor for the reference cell: 1.0213\n"},
+       {"path": "handover/contacts.txt", "content": "Laser service: Lumenta Service, ticket line only.\n"}
+     ],
+     "facts": {"cal-factor": "1.0213"}},
+    {"id": "safety-note", "path": "Teaching/hinweise_0518.txt", "mtime": "2026-05-15T10:30:00", "kind": "text",
+     "encoding": "latin-1",
+     "content": "Praktikum Batterien: Sicherheitshinweise für Studierende\nSchutzbrille und Nitrilhandschuhe immer tragen.\nLithiumfolie nur in der Glovebox öffnen.\nRückfragen zu den Zellen: Jürgen Köhler, Raum HG E 22.\n"}
+  ],
+  "events": [
+    {"t": "2026-05-18T09:05:00", "action": "open", "app": "TextEdit", "file": "safety-note"},
+    {"t": "2026-05-19T10:15:00", "action": "save", "app": "Numbers", "file": "budget-sheet"},
+    {"t": "2026-05-19T16:40:00", "action": "download", "app": "Browser", "file": "handover-zip"}
+  ],
+  "cases": [
+    {"id": "kenji-dec-01", "family": "lookup", "query": "what reading the minus eigthy freezer gave at two in the morning on the 16th", "now": "2026-05-20T09:00:00",
+     "expect": {"file": "freezer-log", "field": "door-spike-reading"}},
+    {"id": "kenji-dec-02", "family": "lookup", "query": "how much I had budgeted for the scope servicing", "now": "2026-05-20T09:00:00",
+     "expect": {"file": "budget-sheet", "field": "planned-service"}},
+    {"id": "kenji-dec-03", "family": "lookup", "query": "the calibration number the leaving postdoc put in his folder", "now": "2026-05-20T09:00:00",
+     "expect": {"file": "handover-zip", "field": "cal-factor"}},
+    {"id": "kenji-dec-04", "family": "lookup", "query": "how many pouch cell packs are left in stock", "now": "2026-05-20T09:00:00",
+     "expect": {"file": "stock-export", "field": "pouch-on-hand"}},
+    {"id": "kenji-dec-05", "family": "lookup", "query": "the talk summary I drafted for the group in may", "now": "2026-05-20T09:00:00",
+     "expect": {"file": "seminar-abstract"}},
+    {"id": "kenji-dec-06", "family": "lookup", "verb": "open", "query": "open the lab course safety sheet with jurgen kohler", "now": "2026-05-20T09:00:00",
+     "expect": {"file": "safety-note"}},
+    {"id": "kenji-dec-07", "family": "lookup", "query": "the zurich word file about the trip", "now": "2026-05-20T09:00:00",
+     "expect": {"file": "visit-plan"}},
+    {"id": "kenji-dec-08", "family": "none", "query": "the peltor receipt from may", "now": "2026-05-20T09:00:00",
+     "expect": {"none": true}},
+    {"id": "kenji-dec-09", "family": "none", "query": "the spending outline for 2025", "now": "2026-05-20T09:00:00",
+     "expect": {"none": true}},
+    {"id": "kenji-dec-10", "family": "activity", "query": "the zip i downloaded yesterday", "now": "2026-05-20T09:00:00",
+     "reason": "The only download event on 19 May is the zip at 16:40.",
+     "expect": {"file": "handover-zip"}},
+    {"id": "kenji-dec-11", "family": "activity", "query": "the sheet i saved yesterday", "now": "2026-05-20T09:00:00",
+     "reason": "The only save event on 19 May is the budget workbook at 10:15.",
+     "expect": {"file": "budget-sheet"}},
+    {"id": "kenji-dec-12", "family": "vague", "query": "ta shifts", "now": "2026-05-20T09:00:00",
+     "reason": "The rota has no event. The only event in Teaching is the open of the German safety note on 18 May, and the query asks for shifts, which only the rota holds.",
+     "expect": {"file": "practical-rota"}}
+  ]
+}

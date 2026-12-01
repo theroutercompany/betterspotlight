@@ -1,0 +1,50 @@
+{
+  "pack": "04-staff",
+  "files": [
+    {"id": "payroll", "path": "Work/Staff/5c0d8e21.csv", "mtime": "2025-07-02T09:00:00", "kind": "table",
+     "header": ["employee", "month", "hours", "net_pay_eur"],
+     "rows": [["Ilse Varga", "June 2025", "142", "1,604.20"], ["Dario Pell", "June 2025", "118", "1,071.35"], ["Ilse Varga", "May 2025", "136", "1,540.10"]],
+     "facts": {"ilse-june-hours": "142"}},
+    {"id": "contract-baker", "path": "Work/Staff/a1f9d032.md", "mtime": "2024-06-01T10:00:00", "kind": "doc",
+     "title": "Employment contract, baker",
+     "sections": [
+       {"heading": "Pay", "body": "Hourly rate: 14.20 EUR gross, paid monthly in arrears."},
+       {"heading": "Hours", "body": "Up to 38 hours a week, starting between 04:30 and 06:00."}],
+     "facts": {"rate-baker": "14.20"}},
+    {"id": "contract-porter", "path": "Work/Staff/7b44c9e0.pdf", "mtime": "2025-02-10T10:00:00", "kind": "doc",
+     "title": "Contract of employment, porter",
+     "sections": [
+       {"heading": "Pay", "body": "Hourly rate of 12.75 EUR, paid monthly in arrears."},
+       {"heading": "Hours", "body": "Up to 24 hours a week, Tuesday to Saturday."}],
+     "facts": {"rate-porter": "12.75"}},
+    {"id": "shift-a", "path": "Work/Staff/0e9a4c7b.csv", "mtime": "2025-10-06T08:00:00", "kind": "table",
+     "header": ["day", "start", "end", "who"],
+     "rows": [["Mon 6 Oct", "04:30", "12:30", "Ilse Varga"], ["Tue 7 Oct", "04:30", "12:30", "Ilse Varga"], ["Wed 8 Oct", "12:00", "18:00", "Dario Pell"]]},
+    {"id": "shift-b", "path": "Work/Staff/0e9b1f25.csv", "mtime": "2025-10-09T08:00:00", "kind": "table",
+     "header": ["day", "start", "end", "who"],
+     "rows": [["Mon 13 Oct", "04:30", "12:30", "Ilse Varga"], ["Tue 14 Oct", "12:00", "18:00", "Dario Pell"]]},
+    {"id": "notes", "path": "Work/Staff/c4e8a0d6.md", "mtime": "2025-07-20T09:00:00", "kind": "text",
+     "content": "Holiday request from Dario Pell: three days in August, approved on 22 July.\n",
+     "facts": {"dario-holiday": "three days"}}
+  ],
+  "events": [
+    {"t": "2025-10-07T17:30:00", "action": "edit", "app": "Numbers", "file": "shift-a"},
+    {"t": "2025-10-10T16:50:00", "action": "edit", "app": "Numbers", "file": "shift-b"}
+  ],
+  "cases": [
+    {"id": "amara-staff-01", "family": "lookup", "query": "ilse june hours on the payrol", "now": "2025-07-03T09:00:00",
+     "expect": {"file": "payroll", "field": "ilse-june-hours"}},
+    {"id": "amara-staff-02", "family": "lookup", "query": "hourly rate in the baker contract", "now": "2025-10-12T10:00:00",
+     "expect": {"file": "contract-baker", "field": "rate-baker"}},
+    {"id": "amara-staff-03", "family": "lookup", "verb": "open", "query": "open the porter contract", "now": "2025-10-12T10:00:00",
+     "expect": {"file": "contract-porter"}},
+    {"id": "amara-staff-04", "family": "activity", "query": "the shift plan I edited on tuesday", "now": "2025-10-08T09:00:00",
+     "reason": "shift-a has an edit event on Tuesday 7 October. shift-b was edited on Friday 10 October, after the case's now.",
+     "expect": {"file": "shift-a"}},
+    {"id": "amara-staff-05", "family": "vague", "query": "payroll", "now": "2025-10-12T10:00:00",
+     "reason": "The payroll table has no event. The two shift plans in the same Staff folder were edited in the week before, so the pattern of use points to that folder, and the payroll table is the file there that lists what each employee was paid each month.",
+     "expect": {"file": "payroll"}},
+    {"id": "amara-staff-06", "family": "lookup", "query": "dario holiday request for august", "now": "2025-07-25T10:00:00",
+     "expect": {"file": "notes", "field": "dario-holiday"}}
+  ]
+}

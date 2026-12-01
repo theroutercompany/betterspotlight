@@ -1,0 +1,48 @@
+{
+  "pack": "05-samples",
+  "files": [
+    {"id": "stops-csv", "path": "samples/stops_sample.csv", "mtime": "2025-10-28T12:00:00", "kind": "table",
+     "header": ["stop_id", "name", "lat", "lon", "zone"],
+     "rows": [["S-2001", "Ferry Terminal", "44.6488", "-63.5752", "Z-02"], ["S-2002", "Citadel Hill", "44.6473", "-63.5800", "Z-05"]],
+     "facts": {"ferry-zone": "Z-02"}},
+    {"id": "export-csv", "path": "samples/export_0412.csv", "mtime": "2025-11-12T15:00:00", "kind": "table",
+     "header": ["stop_id", "lat", "lon"],
+     "rows": [["S-3010", "44.6511", "-63.5703"], ["S-3011", "44.6602", "-63.6104"]]},
+    {"id": "rates", "path": "samples/weekend_rates.tsv", "mtime": "2025-11-05T08:00:00", "kind": "table",
+     "header": ["fare_class", "product", "price"],
+     "rows": [["express", "day pass", "CAD 6.00"], ["local", "day pass", "CAD 4.25"]],
+     "facts": {"express-day-pass": "CAD 6.00"}},
+    {"id": "record", "path": "samples/schema/record_v3.json", "mtime": "2025-09-01T11:00:00", "kind": "json",
+     "content": {"$schema": "http://json-schema.org/draft-07/schema#", "title": "Stop record", "type": "object",
+                 "properties": {"name": {"type": "string", "maxLength": 48}}},
+     "facts": {"name-max": "\"maxLength\": 48"}},
+    {"id": "rejects", "path": "samples/rejects.jsonl", "mtime": "2025-11-21T07:30:00", "kind": "json",
+     "content": [
+       {"line": 318, "reason": "missing trip_id", "stop_id": "S-2002"},
+       {"line": 319, "reason": "unparseable time", "text": "bad time 25:10", "stop_id": "S-2001"}
+     ],
+     "facts": {"line-319-problem": "bad time 25:10"}},
+    {"id": "notes", "path": "samples/notes.txt", "mtime": "2025-10-28T12:10:00", "kind": "doc",
+     "title": "Sample notes",
+     "sections": [{"heading": "Origin", "body": "Exports from the vendor arrive with names like export_0412. Do not edit them by hand."}]}
+  ],
+  "events": [
+    {"t": "2025-11-17T10:00:00", "action": "open", "app": "Numbers", "file": "export-csv"}
+  ],
+  "cases": [
+    {"id": "ravi-05-tie-coords", "family": "tie", "query": "the csv with the stop coordinates", "now": "2025-11-24T12:00:00",
+     "expect": {"any_of": ["stops-csv", "export-csv"]}},
+    {"id": "ravi-05-ferry-zone", "family": "lookup", "query": "what zone code does ferry terminal have", "now": "2025-11-24T12:00:00",
+     "expect": {"file": "stops-csv", "field": "ferry-zone"}},
+    {"id": "ravi-05-name-max", "family": "lookup", "query": "how long can a stop name get in the schema", "now": "2025-11-24T12:00:00",
+     "expect": {"file": "record", "field": "name-max"}},
+    {"id": "ravi-05-line-319", "family": "lookup", "query": "what text was unparseable on line 319", "now": "2025-11-24T12:00:00",
+     "expect": {"file": "rejects", "field": "line-319-problem"}},
+    {"id": "ravi-05-spelling", "family": "lookup", "query": "what is the expres day pass price", "now": "2025-11-24T12:00:00",
+     "expect": {"file": "rates", "field": "express-day-pass"}},
+    {"id": "ravi-05-activity", "family": "activity", "query": "the csv i opened on monday", "now": "2025-11-18T09:00:00",
+     "reason": "The only open event on a csv before 18 Nov is export_0412 on Monday 17 Nov at 10:00.", "expect": {"file": "export-csv"}},
+    {"id": "ravi-05-none", "family": "none", "query": "the pay for the night shift crew", "now": "2025-11-24T12:00:00",
+     "expect": {"none": true}}
+  ]
+}

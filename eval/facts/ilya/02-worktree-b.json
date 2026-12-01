@@ -1,0 +1,45 @@
+{
+  "pack": "02-worktree-b",
+  "files": [
+    {"id": "am-ring-cpp", "path": "Developer/kiln-wt/audio-mix/src/audio/ring_buffer.cpp", "mtime": "2026-11-18T10:00:00", "kind": "text",
+     "content": "// Audio mix ring path\n#include \"ring_buffer.h\"\n\nvoid am_ring_flush_tail(Ring& r) {\n    r.drain_to_mixer();\n}\n"},
+    {"id": "am-cmake", "path": "Developer/kiln-wt/audio-mix/CMakeLists.txt", "mtime": "2026-11-10T12:30:00", "kind": "text",
+     "content": "cmake_minimum_required(VERSION 3.28)\nproject(Kiln LANGUAGES CXX)\nadd_executable(Kiln src/audio/ring_buffer.cpp)\n"},
+    {"id": "am-probe", "path": "Developer/kiln-wt/audio-mix/tools/xrun_probe.py", "mtime": "2026-11-14T16:05:00", "kind": "text",
+     "content": "import sys\n\nSAMPLES = 4096  # window for the dropout checker\n\ndef main():\n    print(SAMPLES, sys.argv[1:])\n",
+     "facts": {"am-probe-samples": "4096"}},
+    {"id": "am-presets", "path": "Developer/kiln-wt/audio-mix/CMakePresets.json", "mtime": "2026-11-09T18:40:00", "kind": "json",
+     "content": {"version": 6, "configurePresets": [{"name": "mac-arm64-release", "binaryDir": "build/mac-arm64-release"}, {"name": "mac-arm64-demo", "binaryDir": "build/mac-arm64-demo"}]}},
+    {"id": "am-settings", "path": "Developer/kiln-wt/audio-mix/.vscode/settings.jsonc", "mtime": "2026-11-16T11:15:00", "kind": "json",
+     "content": {"editor.formatOnSave": true, "clang-format.executable": "/opt/llvm-18/bin/clang-format"},
+     "comments": ["audio mix editor settings"],
+     "facts": {"am-clang-format": "/opt/llvm-18/bin/clang-format"}},
+    {"id": "am-obj", "path": "Developer/kiln-wt/audio-mix/build/mac-arm64-release/CMakeFiles/kiln.dir/src/audio/ring_buffer.cpp.o", "mtime": "2026-11-25T16:00:20", "kind": "binary", "size": 36864,
+     "strings": ["am_ring_flush_tail", "am_mixer_gain_table"]},
+    {"id": "am-app", "path": "Developer/kiln-wt/audio-mix/build/mac-arm64-release/Kiln.app/Contents/MacOS/Kiln", "mtime": "2026-11-25T16:01:05", "kind": "binary", "size": 3014656,
+     "strings": ["KilnAudioMix 1.2.0"]},
+    {"id": "am-demo", "path": "Developer/kiln-wt/audio-mix/build/mac-arm64-demo/Kiln-demo.dmg", "mtime": "2026-11-19T10:40:00", "kind": "binary", "size": 1966080,
+     "strings": ["KilnDemo am-mix"]}
+  ],
+  "events": [
+    {"t": "2026-11-18T10:05:00", "action": "edit", "app": "Zed", "file": "am-ring-cpp"},
+    {"t": "2026-11-19T10:35:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset mac-arm64-demo", "cwd": "Developer/kiln-wt/audio-mix", "outputs": ["am-demo"]},
+    {"t": "2026-11-25T16:00:00", "action": "build", "app": "Terminal", "cmd": "cmake --build --preset mac-arm64-release", "cwd": "Developer/kiln-wt/audio-mix", "outputs": ["am-app", "am-obj"]}
+  ],
+  "cases": [
+    {"id": "ilya-am-01", "family": "lookup", "query": "which symbol flushes the tail in the audio mix object", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "am-obj", "field": "string:am_ring_flush_tail"}},
+    {"id": "ilya-am-02", "family": "lookup", "query": "how many samples does the dropout checker window use", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "am-probe", "field": "am-probe-samples"}},
+    {"id": "ilya-am-03", "family": "activity", "query": "the app the audio mix tree built on wednesday", "now": "2026-11-30T08:00:00",
+     "reason": "The build event of Wed 25 Nov 16:00 with the release preset lists am-app and am-obj as outputs. am-app is the only app, the other output is an object file.",
+     "expect": {"file": "am-app"}},
+    {"id": "ilya-am-04", "family": "vague", "query": "audio flush code", "now": "2026-11-30T08:00:00",
+     "reason": "The query is short. The only audio source with the flush function was edited on 18 Nov, and that edit is the only event on it.",
+     "expect": {"file": "am-ring-cpp"}},
+    {"id": "ilya-am-05", "family": "none", "query": "the windows installer for the audio mix", "now": "2026-11-30T08:00:00",
+     "expect": {"none": true}},
+    {"id": "ilya-am-06", "family": "lookup", "query": "clang formater path in the audio mix editor", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "am-settings", "field": "am-clang-format"}}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "pack": "90-from-memory",
+  "cases": [
+    {"id": "mara-clients-01-m", "pair": "mara-clients-01", "family": "lookup", "query": "german publisher first invoice this year amount owed", "now": "2025-12-10T09:00:00", "expect": {"file": "03-clients:inv-31", "field": "total"}},
+    {"id": "mara-clients-04-m", "pair": "mara-clients-04", "family": "lookup", "query": "price sheet translation proofreading per word rate", "now": "2025-12-10T09:00:00", "expect": {"file": "03-clients:rate-card"}},
+    {"id": "mara-clients-05-m", "pair": "mara-clients-05", "family": "lookup", "query": "framework contract late payment interest rate", "now": "2025-12-10T09:00:00", "expect": {"file": "03-clients:contract"}},
+    {"id": "mara-misc-01-m", "pair": "mara-misc-01", "family": "lookup", "query": "german english term list english word for", "now": "2025-06-30T09:00:00", "expect": {"file": "05-notes-misc:glossary"}},
+    {"id": "mara-misc-02-m", "pair": "mara-misc-02", "family": "lookup", "query": "name of the cafe in may expense export", "now": "2025-06-30T09:00:00", "expect": {"file": "05-notes-misc:expenses", "field": "vendor"}},
+    {"id": "mara-misc-03-m", "pair": "mara-misc-03", "family": "lookup", "query": "log line for the failed backup run storage full", "now": "2025-06-30T09:00:00", "expect": {"file": "05-notes-misc:synclog"}},
+    {"id": "mara-misc-04-m", "pair": "mara-misc-04", "family": "lookup", "query": "packing list city trip gadgets medicine", "now": "2025-06-30T09:00:00", "expect": {"file": "05-notes-misc:bag"}},
+    {"id": "mara-stays24-01-m", "pair": "mara-stays24-01", "family": "lookup", "query": "final total paid lisbon old quarter studio", "now": "2025-03-01T10:00:00", "expect": {"file": "01-stays-2024:rcpt-alfama", "field": "total"}},
+    {"id": "mara-stays24-04-m", "pair": "mara-stays24-04", "family": "lookup", "query": "lisbon old quarter studio checkout day keys", "now": "2025-03-01T10:00:00", "expect": {"file": "01-stays-2024:rcpt-alfama", "field": "meta:Check-out"}},
+    {"id": "mara-stays24-07-m", "pair": "mara-stays24-07", "family": "lookup", "query": "lisbon river flat booking confermation code", "now": "2025-03-01T10:00:00", "expect": {"file": "01-stays-2024:conf-oct", "field": "code"}},
+    {"id": "mara-stays25-01-m", "pair": "mara-stays25-01", "family": "lookup", "query": "edinburgh flat week rental total paid", "now": "2025-12-01T09:00:00", "expect": {"file": "02-stays-2025:rcpt-edi", "field": "total"}},
+    {"id": "mara-stays25-02-m", "pair": "mara-stays25-02", "family": "lookup", "query": "mexico city stay total paid early summer", "now": "2025-12-01T09:00:00", "expect": {"file": "02-stays-2025:rcpt-cdmx", "field": "total"}},
+    {"id": "mara-stays25-03-m", "pair": "mara-stays25-03", "family": "lookup", "query": "porto apartment arrival day november", "now": "2025-12-01T09:00:00", "expect": {"file": "02-stays-2025:rcpt-porto", "field": "meta:Check-in"}},
+    {"id": "mara-stays25-04-m", "pair": "mara-stays25-04", "family": "lookup", "query": "porto apartment key pickup instructions email", "now": "2025-12-01T09:00:00", "expect": {"file": "02-stays-2025:doc-porto"}},
+    {"id": "mara-tax-01-m", "pair": "mara-tax-01", "family": "lookup", "query": "tax office deadline to confirm next year payments", "now": "2025-12-01T09:00:00", "expect": {"file": "04-tax-admin:tax-letter"}},
+    {"id": "mara-tax-02-m", "pair": "mara-tax-02", "family": "lookup", "query": "travel insurance certificate what it covers abroad", "now": "2025-12-01T09:00:00", "expect": {"file": "04-tax-admin:travel-ins"}},
+    {"id": "mara-tax-03-m", "pair": "mara-tax-03", "family": "lookup", "query": "freelance translation insurance maximum claim amount", "now": "2025-12-01T09:00:00", "expect": {"file": "04-tax-admin:liab-policy"}},
+    {"id": "mara-tax-04-m", "pair": "mara-tax-04", "family": "lookup", "query": "show heat pump manual maintenance section", "now": "2025-12-01T09:00:00", "expect": {"file": "04-tax-admin:manual"}},
+    {"id": "mara-tax-05-m", "pair": "mara-tax-05", "family": "lookup", "query": "health insurance card member number", "now": "2025-12-01T09:00:00", "expect": {"file": "04-tax-admin:scan"}}
+  ]
+}

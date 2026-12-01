@@ -1,0 +1,53 @@
+{
+  "pack": "06-recent-activity",
+  "files": [
+    {"id": "ch03a", "path": "Work/trans/ch03_draft_a.md", "mtime": "2025-05-10T20:30:00", "kind": "text",
+     "content": "Chapter 3, first pass. Terminology still open in sections 2 and 4.\n"},
+    {"id": "ch03b", "path": "Work/trans/ch03_draft_b.md", "mtime": "2025-05-26T21:05:00", "kind": "text",
+     "content": "Chapter 3, working copy. Sections 1 to 3 revised, section 4 pending review.\n"},
+    {"id": "ch03c", "path": "Work/trans/ch03_final.md", "mtime": "2025-05-27T09:30:00", "kind": "text",
+     "content": "Chapter 3, final text for client review.\n"},
+    {"id": "ticket", "path": "Downloads/ticket-7721.pdf", "mtime": "2025-05-26T11:40:00", "kind": "doc",
+     "title": "Train ticket",
+     "sections": [
+       {"heading": "Trip", "body": "Porto to Lisbon, 2 June 2025, seat 14C."}
+     ]},
+    {"id": "bankcsv", "path": "Downloads/bank_export_0527.csv", "mtime": "2025-05-27T13:08:00", "kind": "table",
+     "header": ["date", "text", "amount"],
+     "rows": [
+       ["2025-05-20", "Rent May", -860.00],
+       ["2025-05-22", "Client payment Brenner", 1260.00],
+       ["2025-05-26", "Card fee", -4.50]
+     ]},
+    {"id": "ideas", "path": "Notes/ideas-2025.md", "mtime": "2025-04-01T12:00:00", "kind": "text",
+     "content": "# Brainstorm\n\n- Sample pages for a publisher\n- Offer a rush tier for legal work\n"}
+  ],
+  "events": [
+    {"t": "2025-05-10T20:30:00", "action": "edit", "app": "TextEdit", "file": "ch03a"},
+    {"t": "2025-05-22T21:10:00", "action": "edit", "app": "TextEdit", "file": "ch03b"},
+    {"t": "2025-05-23T21:35:00", "action": "edit", "app": "TextEdit", "file": "ch03b"},
+    {"t": "2025-05-24T20:50:00", "action": "edit", "app": "TextEdit", "file": "ch03b"},
+    {"t": "2025-05-25T21:15:00", "action": "edit", "app": "TextEdit", "file": "ch03b"},
+    {"t": "2025-05-26T21:05:00", "action": "edit", "app": "TextEdit", "file": "ch03b"},
+    {"t": "2025-05-26T11:45:00", "action": "print", "app": "Preview", "file": "ticket"},
+    {"t": "2025-05-27T09:30:00", "action": "open", "app": "TextEdit", "file": "ch03c"},
+    {"t": "2025-05-27T13:08:00", "action": "download", "app": "Safari", "outputs": ["bankcsv"]},
+    {"t": "2025-05-28T08:00:00", "action": "open", "app": "Preview", "file": "ideas"}
+  ],
+  "cases": [
+    {"id": "mara-recent-01", "family": "activity", "query": "the train pass I printed on monday", "now": "2025-05-28T20:00:00",
+     "reason": "Print event on the train pass file, 2025-05-26 11:45, before now.",
+     "expect": {"file": "ticket"}},
+    {"id": "mara-recent-02", "family": "activity", "query": "the account file I grabbed from the web on tuesday", "now": "2025-05-28T20:00:00",
+     "reason": "Download event on the bank export CSV, 2025-05-27 13:08, which is a Tuesday and before now.",
+     "expect": {"file": "bankcsv"}},
+    {"id": "mara-recent-03", "family": "vague", "query": "chapter drft", "now": "2025-05-28T20:00:00",
+     "reason": "Edit events on the draft B copy on five evenings, 22 to 26 May, at 20:50 to 21:35. The other two copies were touched once each, so draft B is the file she works on every evening.",
+     "expect": {"file": "ch03b"}},
+    {"id": "mara-recent-04", "family": "activity", "query": "the brainstorm file open this morning", "now": "2025-05-28T20:00:00",
+     "reason": "Open event on the ideas file, 2025-05-28 08:00, before now.",
+     "expect": {"file": "ideas"}},
+    {"id": "mara-recent-05", "family": "none", "query": "the wedding seating plan from last night", "now": "2025-05-28T20:00:00",
+     "expect": {"none": true}}
+  ]
+}

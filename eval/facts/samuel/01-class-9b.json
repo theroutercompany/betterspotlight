@@ -1,0 +1,38 @@
+{
+  "pack": "01-class-9b",
+  "files": [
+    {"id": "9b-quiz3", "path": "School/9B/Quiz/quiz3.md", "mtime": "2026-10-12T16:05:00", "kind": "doc", "title": "Quiz 3: forces and motion (9B)",
+     "sections": [{"heading": "Questions", "body": "Q1. A 4 kg trolley is pulled by a force of 12 N. Find its acceleration. Q2. Define the newton. Q3. Why does a seatbelt reduce injury in a sudden stop?"},
+                  {"heading": "Answer key", "body": "Q1: 3 m/s squared. Q2: the force that gives 1 kg an acceleration of 1 m/s squared. Q3: it spreads the stopping force over a longer time."}],
+     "facts": {"9b-quiz3-q1-answer": "3 m/s squared"}},
+    {"id": "9b-lesson", "path": "School/9B/Lessons/lesson-07.md", "mtime": "2026-10-06T09:10:00", "kind": "doc", "title": "Lesson 7 plan (9B)",
+     "sections": [{"heading": "Starter", "body": "Roll a ball down a ramp and ask pupils to predict its speed at the bottom. Allow 8 minutes."},
+                  {"heading": "Main task", "body": "Pupils time a trolley over 1 m with one and then two masses."}],
+     "facts": {"9b-lesson7-starter": "Allow 8 minutes"}},
+    {"id": "9b-worksheet", "path": "School/9B/Handouts/9b-ws-forces.txt", "mtime": "2026-10-13T08:02:00", "kind": "doc", "title": "Forces worksheet (9B)",
+     "sections": [{"heading": "Part A", "body": "Name the forces acting on a book resting on a table. Draw and label the arrows."},
+                  {"heading": "Part B", "body": "A car of mass 900 kg speeds up at 2 m/s squared. Calculate the resultant force. Answer key: 1800 N."}],
+     "facts": {"9b-ws-partB-force": "1800 N"}},
+    {"id": "9b-grades", "path": "School/9B/Grades/9B-marks-term2.csv", "mtime": "2026-10-12T17:30:00", "kind": "table",
+     "header": ["student", "quiz1", "quiz2", "quiz3"],
+     "rows": [["Ines Halvorsen", "11", "15", "17.5"], ["Tobiah Nwosu", "9", "12", "14.5"], ["Maren Okonedo-Lind", "18", "16", "19"]],
+     "facts": {"9b-tobiah-quiz3": "14.5"}},
+    {"id": "9b-exam-a", "path": "School/9B/Exams/9B-paper-A.pdf", "mtime": "2026-10-02T11:00:00", "kind": "doc", "title": "End of term test, paper A (9B)",
+     "sections": [{"heading": "Section 1", "body": "Ten short questions on forces, pressure and energy. Allow 40 minutes."}]},
+    {"id": "9b-exam-b", "path": "School/9B/Exams/9B-paper-B.pdf", "mtime": "2026-10-02T11:05:00", "kind": "doc", "title": "End of term test, paper B (9B)",
+     "sections": [{"heading": "Section 1", "body": "Ten short questions on forces, pressure and energy. Allow 40 minutes."}]}
+  ],
+  "events": [
+    {"t": "2026-10-06T09:12:00", "action": "print", "app": "Preview", "file": "9b-lesson"},
+    {"t": "2026-10-12T16:10:00", "action": "edit", "app": "TextEdit", "file": "9b-quiz3"},
+    {"t": "2026-10-13T08:04:00", "action": "print", "app": "Preview", "file": "9b-worksheet"}
+  ],
+  "cases": [
+    {"id": "samuel-09b-01", "family": "lookup", "query": "mark for tobias nwsou on quiz 3", "now": "2026-10-20T10:00:00", "expect": {"file": "9b-grades", "field": "9b-tobiah-quiz3"}},
+    {"id": "samuel-09b-02", "family": "lookup", "query": "answer to question one on the 9b quiz", "now": "2026-10-20T10:00:00", "expect": {"file": "9b-quiz3", "field": "9b-quiz3-q1-answer"}},
+    {"id": "samuel-09b-03", "family": "lookup", "query": "how long is the starter in lesson seven", "now": "2026-10-20T10:00:00", "expect": {"file": "9b-lesson", "field": "9b-lesson7-starter"}},
+    {"id": "samuel-09b-04", "family": "none", "query": "quiz 7 for 9b", "now": "2026-10-20T10:00:00", "expect": {"none": true}},
+    {"id": "samuel-09b-05", "family": "tie", "query": "9b end of term test", "now": "2026-10-20T10:00:00", "expect": {"any_of": ["9b-exam-a", "9b-exam-b"]}},
+    {"id": "samuel-09b-06", "family": "activity", "query": "the handout i printed this morning for 9b", "now": "2026-10-13T11:00:00", "reason": "The only print event on 13 Oct before 11:00 is the 9B worksheet. The lesson plan was printed on 6 Oct.", "expect": {"file": "9b-worksheet"}}
+  ]
+}

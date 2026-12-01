@@ -1,0 +1,51 @@
+{
+  "pack": "06-school",
+  "files": [
+    {"id": "school-letter", "path": "Documents/School/3a7f5e10.pdf", "mtime": "2025-10-28T08:00:00", "kind": "doc",
+     "title": "Letter to parents: autumn term",
+     "sections": [{"heading": "Parents evening", "body": "Parents evening is on 14 November. Book a slot through the school app."}],
+     "facts": {"parents-evening-date": "14 November"}},
+    {"id": "trip-a", "path": "Downloads/document.pdf", "mtime": "2025-11-18T20:10:00", "kind": "doc",
+     "title": "Permission form: museum visit",
+     "sections": [{"heading": "Consent", "body": "I give permission for Ilse Valtonen to travel by coach to the science museum on 4 December. Return this slip by 28 November."}],
+     "facts": {"trip-date": "4 December"}},
+    {"id": "trip-b", "path": "Documents/School/0b6e9c44.pdf", "mtime": "2025-11-19T07:00:00", "kind": "doc",
+     "title": "Permission form: museum visit",
+     "sections": [{"heading": "Consent", "body": "I give permission for Ilse Valtonen to travel by coach to the science museum on 4 December. Return this slip by 28 November."}],
+     "facts": {"trip-date": "4 December"}},
+    {"id": "calendar", "path": "Documents/School/6e21a0d7.json", "mtime": "2025-09-02T09:00:00", "kind": "json",
+     "content": {"term": "Autumn 2025", "dates": [
+       {"date": "2025-11-14", "event": "Parents evening"},
+       {"date": "2025-12-04", "event": "Museum trip"},
+       {"date": "2025-12-19", "event": "Last day before break"}]}},
+    {"id": "lunch-table", "path": "Documents/School/9c4d1f02.csv", "mtime": "2025-11-24T17:00:00", "kind": "table",
+     "header": ["child", "term", "paid_eur", "balance_eur"],
+     "rows": [["Ilse", "Autumn 2025", "45.00", "12.50"], ["Mateo", "Autumn 2025", "40.00", "-3.00"]],
+     "facts": {"ilse-lunch-balance": "12.50"}},
+    {"id": "uniform-letter", "path": "Documents/School/4f77d2a9.md", "mtime": "2025-11-12T08:00:00", "kind": "doc",
+     "title": "Uniform sale",
+     "sections": [{"heading": "Date", "body": "The second-hand uniform sale is on 22 November in the hall."}],
+     "facts": {"uniform-sale-date": "22 November"}}
+  ],
+  "events": [
+    {"t": "2025-11-10T07:50:00", "action": "open", "app": "Preview", "file": "school-letter"},
+    {"t": "2025-11-10T07:52:00", "action": "open", "app": "Preview", "file": "calendar"},
+    {"t": "2025-11-18T20:12:00", "action": "download", "app": "Browser", "file": "trip-a"}
+  ],
+  "cases": [
+    {"id": "greta-school-01", "family": "tie", "query": "school trip form", "now": "2025-11-20T09:00:00",
+     "expect": {"any_of": ["trip-a", "trip-b"]}},
+    {"id": "greta-school-02", "family": "lookup", "query": "parents evening date in the school letter", "now": "2025-11-01T12:00:00",
+     "expect": {"file": "school-letter", "field": "parents-evening-date"}},
+    {"id": "greta-school-03", "family": "lookup", "query": "lunch balnce for ilse", "now": "2025-11-25T10:00:00",
+     "expect": {"file": "lunch-table", "field": "ilse-lunch-balance"}},
+    {"id": "greta-school-04", "family": "activity", "query": "the paper i downloaded on the 18th", "now": "2025-11-19T09:00:00",
+     "reason": "The only download event in the school files is trip-a, on 18 Nov.",
+     "expect": {"file": "trip-a"}},
+    {"id": "greta-school-05", "family": "vague", "query": "uniform", "now": "2025-11-25T09:00:00",
+     "reason": "The uniform letter has no event. Greta opened the school letter and the calendar on 10 Nov, so the school pattern points to this folder, and it is the only uniform file.",
+     "expect": {"file": "uniform-letter"}},
+    {"id": "greta-school-06", "family": "none", "query": "school trip to the zoo", "now": "2025-11-20T09:00:00",
+     "expect": {"none": true}}
+  ]
+}

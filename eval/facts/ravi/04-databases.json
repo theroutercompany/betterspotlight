@@ -1,0 +1,42 @@
+{
+  "pack": "04-databases",
+  "files": [
+    {"id": "stops", "path": "data/feeds/stops_index.sqlite", "mtime": "2025-11-03T06:00:00", "kind": "sqlite",
+     "tables": [{"name": "stops", "columns": ["stop_id", "name", "zone"],
+                 "rows": [["S-1001", "Harbour Street", "Z-07"], ["S-1002", "Quarry Road", "Z-03"]]}],
+     "facts": {"harbour-zone": "Z-07"}},
+    {"id": "timetable", "path": "data/feeds/timetable.db", "mtime": "2025-11-10T06:00:00", "kind": "sqlite",
+     "tables": [
+       {"name": "trips", "columns": ["trip_id", "route", "service"], "rows": [["T-5521", "R-12", "weekday"]]},
+       {"name": "stop_times", "columns": ["trip_id", "stop_id", "arrival"],
+        "rows": [["T-5521", "S-1001", "06:42:00"], ["T-5521", "S-1002", "06:58:30"]]}
+     ],
+     "facts": {"quarry-arrival": "06:58:30", "trip-route": "R-12"}},
+    {"id": "fares", "path": "data/feeds/fares.sqlite", "mtime": "2025-10-20T06:00:00", "kind": "sqlite",
+     "tables": [{"name": "fare_zones", "columns": ["zone", "adult_fare", "youth_fare"],
+                 "rows": [["Z-03", "CAD 2.75", "CAD 1.90"], ["Z-07", "CAD 3.40", "CAD 2.10"]]}],
+     "facts": {"zone-7-adult": "CAD 3.40", "zone-3-youth": "CAD 1.90"}},
+    {"id": "readme", "path": "data/feeds/README.md", "mtime": "2025-10-02T10:00:00", "kind": "doc",
+     "title": "Feed databases",
+     "sections": [{"heading": "Layout", "body": "Stops, timetable and fares are separate files. Rebuild them with the script in this folder."}]},
+    {"id": "rebuild", "path": "data/feeds/rebuild.sh", "mtime": "2025-10-02T10:05:00", "kind": "text",
+     "content": "#!/bin/sh\nset -e\nsqlite3 stops_index.sqlite < schema/stops.sql\nsqlite3 timetable.db < schema/timetable.sql\n"},
+    {"id": "schema", "path": "data/feeds/schema/timetable.sql", "mtime": "2025-10-02T10:06:00", "kind": "text",
+     "content": "CREATE TABLE stop_times (\n  trip_id TEXT,\n  stop_id TEXT,\n  arrival TEXT\n);\n"}
+  ],
+  "events": [],
+  "cases": [
+    {"id": "ravi-04-zone", "family": "lookup", "query": "what zone is the harbour street stop in", "now": "2025-11-20T10:00:00",
+     "expect": {"file": "stops", "field": "harbour-zone"}},
+    {"id": "ravi-04-arrival", "family": "lookup", "query": "what time does trip T-5521 reach quarry road", "now": "2025-11-20T10:00:00",
+     "expect": {"file": "timetable", "field": "quarry-arrival"}},
+    {"id": "ravi-04-fare", "family": "lookup", "query": "what does a zone seven adult ticket cost", "now": "2025-11-20T10:00:00",
+     "expect": {"file": "fares", "field": "zone-7-adult"}},
+    {"id": "ravi-04-verb-open", "family": "lookup", "verb": "open", "query": "open the zone pricing database", "now": "2025-11-20T10:00:00",
+     "expect": {"file": "fares"}},
+    {"id": "ravi-04-spelling", "family": "lookup", "query": "which db has the stp times", "now": "2025-11-20T10:00:00",
+     "expect": {"file": "timetable"}},
+    {"id": "ravi-04-none", "family": "none", "query": "the db with the shape points", "now": "2025-11-20T10:00:00",
+     "expect": {"none": true}}
+  ]
+}

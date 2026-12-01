@@ -1,0 +1,69 @@
+{
+  "pack": "06-docs-notes",
+  "files": [
+    {"id": "dn-streaming", "path": "Developer/kiln-notes/design/streaming-cache-decision.md", "mtime": "2026-11-08T17:00:00", "kind": "doc",
+     "title": "Streaming cache decision",
+     "sections": [
+       {"heading": "Decision", "body": "We keep 512 MB of decoded scene data in memory and evict by least recent use."},
+       {"heading": "Open questions", "body": "Whether the demo reel needs a second tier on disk."}
+     ],
+     "facts": {"streaming-cache-size": "512 MB"}},
+    {"id": "dn-spec", "path": "Developer/kiln-notes/spec/kiln-scene-format-v3.pdf", "mtime": "2026-10-30T09:00:00", "kind": "doc",
+     "title": "Kiln scene format v3",
+     "pages": 25,
+     "filler": ["This paragraph restates the scope of the format and needs no action.",
+                "Readers should treat the examples in this section as illustrative only.",
+                "The section numbering follows the draft review of the spring.",
+                "Unused chunk types are reserved for later revisions of the format."],
+     "sections": [
+       {"heading": "Overview", "body": "The scene file is a sequence of chunks.", "at": 0.0},
+       {"heading": "Vendor notes", "body": "Corvane Media audio assets are out of scope for v3.", "at": 0.4},
+       {"heading": "Chunk headers", "body": "Each chunk header is padded to 16-byte alignment so mapped reads stay aligned.", "at": 0.72}
+     ],
+     "facts": {"scene-align": "16-byte alignment"}},
+    {"id": "dn-chk14", "path": "Developer/kiln-notes/release/checklist-1.4.md", "mtime": "2026-10-14T18:00:00", "kind": "doc",
+     "title": "Release checklist 1.4",
+     "sections": [
+       {"heading": "Before tagging", "body": "Run the demo reel on both presets. Update the changelog."},
+       {"heading": "After upload", "body": "Check that the notarized image opens on a clean account."}
+     ]},
+    {"id": "dn-chk15", "path": "Developer/kiln-notes/release/checklist-1.5.md", "mtime": "2026-10-28T11:00:00", "kind": "doc",
+     "title": "Release checklist 1.5",
+     "sections": [
+       {"heading": "Before tagging", "body": "Run the demo reel on both presets. Confirm the shader cache is cleared."},
+       {"heading": "After upload", "body": "Check that the notarized image opens on a clean account."}
+     ]},
+    {"id": "dn-scan", "path": "Developer/kiln-notes/inbox/c4f19d.pdf", "mtime": "2026-11-11T08:40:00", "kind": "doc",
+     "title": "Scanned ticket sheet",
+     "pages": 3,
+     "filler": ["Handwritten margin notes are transcribed where they are legible.",
+                "The sheet was scanned at 300 dpi on the office copier."],
+     "sections": [
+       {"heading": "Ticket", "body": "Ticket KLN-2291 was opened for the shader cache race."}
+     ],
+     "facts": {"scan-ticket": "KLN-2291"}},
+    {"id": "dn-trials", "path": "Developer/kiln-notes/design/shader-trials.txt", "mtime": "2026-11-06T14:00:00", "kind": "text",
+     "content": "Trial 1: blur pass off, 1080p.\nTrial 2: blur pass on, 4 samples.\nTrial 3: blur pass on, 8 samples, frame time up 12 percent.\n"}
+  ],
+  "events": [
+    {"t": "2026-11-08T17:10:00", "action": "edit", "app": "Typora", "file": "dn-streaming"},
+    {"t": "2026-11-09T10:00:00", "action": "open", "app": "Preview", "file": "dn-spec"},
+    {"t": "2026-11-11T08:40:00", "action": "download", "app": "Mail", "file": "dn-scan"}
+  ],
+  "cases": [
+    {"id": "ilya-dn-01", "family": "lookup", "query": "how big did we pick for the scene buffer", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "dn-streaming", "field": "streaming-cache-size"}},
+    {"id": "ilya-dn-02", "family": "lookup", "query": "what alignment do the chunk headers in the spec need", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "dn-spec", "field": "scene-align"}},
+    {"id": "ilya-dn-03", "family": "lookup", "query": "what ticket number is on the scaned page from the inbox", "now": "2026-11-30T08:00:00",
+     "expect": {"file": "dn-scan", "field": "scan-ticket"}},
+    {"id": "ilya-dn-04", "family": "tie", "query": "the release checklist from last month", "now": "2026-11-30T08:00:00",
+     "reason": "Both checklists were written in October, and both answer the query equally.",
+     "expect": {"any_of": ["dn-chk14", "dn-chk15"]}},
+    {"id": "ilya-dn-05", "family": "activity", "query": "the pdf i downloaded from the mail this morning", "now": "2026-11-11T12:00:00",
+     "reason": "The download event of 11 Nov 08:40 from Mail lists dn-scan. It is the only download on 11 Nov and the only download from Mail.",
+     "expect": {"file": "dn-scan"}},
+    {"id": "ilya-dn-06", "family": "none", "query": "the buffer notes from the windows port", "now": "2026-11-30T08:00:00",
+     "expect": {"none": true}}
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "pack": "01-papers",
+  "files": [
+    {"id": "dendrite-paper", "path": "Papers/1-s2.0-S0378.pdf", "mtime": "2025-12-04T10:15:00", "kind": "doc",
+     "title": "Onset of dendrite growth in thin-film lithium anodes",
+     "sections": [
+       {"heading": "Authors", "body": "Ilse Varga, Tomas Oyelaran, Min-jae Roth.", "at": 0.0},
+       {"heading": "Abstract", "body": "We map where dendrites start to grow on thin-film lithium anodes as the current density rises.", "at": 0.02},
+       {"heading": "Results", "body": "Dendrite onset in every cell sits at 2.4 mA/cm2 when the stack is held at 25 C.", "at": 0.7}
+     ],
+     "pages": 30,
+     "filler": ["The electrode slurry was cast onto copper foil and dried at 80 C for twelve hours.", "Cells were assembled in an argon glovebox where moisture stayed below 0.1 ppm.", "Impedance spectra were fitted with an equivalent circuit that includes a charge transfer element.", "Cycling data were exported in acquisition order and checked for internal shorts before analysis."],
+     "facts": {"critical-current": "2.4 mA/cm2"}},
+    {"id": "silicon-paper", "path": "Papers/zz_4417.pdf", "mtime": "2025-10-22T08:40:00", "kind": "doc",
+     "title": "Volume swelling of silicon-carbon anodes over 200 cycles",
+     "sections": [
+       {"heading": "Authors", "body": "Hana Ferreira, Dagfinn Lobo.", "at": 0.0},
+       {"heading": "Results", "body": "Electrode thickness grew by 187 percent after 200 cycles.", "at": 0.6}
+     ],
+     "pages": 24,
+     "filler": ["The electrode slurry was cast onto copper foil and dried at 80 C for twelve hours.", "Cells were assembled in an argon glovebox where moisture stayed below 0.1 ppm.", "Impedance spectra were fitted with an equivalent circuit that includes a charge transfer element.", "Cycling data were exported in acquisition order and checked for internal shorts before analysis."],
+     "facts": {"swelling": "187 percent"}},
+    {"id": "lfp-paper", "path": "Papers/3f9c1a0e.pdf", "mtime": "2025-08-14T13:00:00", "kind": "doc",
+     "title": "Fast charging of lithium iron phosphate cells",
+     "sections": [
+       {"heading": "Protocol", "body": "The fast protocol used a charge cutoff of 3.65 V.", "at": 0.55}
+     ],
+     "pages": 22,
+     "filler": ["The electrode slurry was cast onto copper foil and dried at 80 C for twelve hours.", "Cells were assembled in an argon glovebox where moisture stayed below 0.1 ppm.", "Impedance spectra were fitted with an equivalent circuit that includes a charge transfer element.", "Cycling data were exported in acquisition order and checked for internal shorts before analysis."],
+     "facts": {"cutoff": "3.65 V"}},
+    {"id": "nmc-paper", "path": "Papers/scan_0042.pdf", "mtime": "2025-06-03T09:30:00", "kind": "doc",
+     "title": "Crack initiation in nickel-rich layered cathodes",
+     "sections": [
+       {"heading": "Results", "body": "Cracks first appeared above 4.1 V on the secondary particles.", "at": 0.8}
+     ],
+     "pages": 36,
+     "filler": ["The electrode slurry was cast onto copper foil and dried at 80 C for twelve hours.", "Cells were assembled in an argon glovebox where moisture stayed below 0.1 ppm.", "Impedance spectra were fitted with an equivalent circuit that includes a charge transfer element.", "Cycling data were exported in acquisition order and checked for internal shorts before analysis."],
+     "facts": {"crack-voltage": "4.1 V"}},
+    {"id": "sei-survey", "path": "Papers/SEI_survey_0c.pdf", "mtime": "2025-03-19T16:45:00", "kind": "doc",
+     "title": "A survey of solid electrolyte interphase chemistries",
+     "sections": [
+       {"heading": "Chemistry", "body": "Best cycle life came at fluoride fraction 0.31.", "at": 0.65}
+     ],
+     "pages": 40,
+     "filler": ["The electrode slurry was cast onto copper foil and dried at 80 C for twelve hours.", "Cells were assembled in an argon glovebox where moisture stayed below 0.1 ppm.", "Impedance spectra were fitted with an equivalent circuit that includes a charge transfer element.", "Cycling data were exported in acquisition order and checked for internal shorts before analysis."],
+     "facts": {"fluoride-fraction": "fluoride fraction 0.31"}},
+    {"id": "library-export", "path": "Papers/library_export.txt", "mtime": "2026-01-05T12:00:00", "kind": "text",
+     "content": "Varga I., Oyelaran T., Roth M.-J. (2023). Onset of dendrite growth in thin-film lithium anodes.\nFerreira H., Lobo D. (2022). Volume swelling of silicon-carbon anodes over 200 cycles.\n"}
+  ],
+  "events": [
+    {"t": "2026-02-10T20:05:00", "action": "open", "app": "Preview", "file": "silicon-paper"},
+    {"t": "2026-02-12T09:30:00", "action": "open", "app": "Preview", "file": "lfp-paper"},
+    {"t": "2026-02-15T18:20:00", "action": "download", "app": "Browser", "file": "nmc-paper"},
+    {"t": "2026-02-17T22:40:00", "action": "open", "app": "Preview", "file": "dendrite-paper"}
+  ],
+  "cases": [
+    {"id": "kenji-papers-01", "family": "lookup", "query": "what critical current the dendrite paper reported", "now": "2026-02-18T08:00:00",
+     "expect": {"file": "dendrite-paper", "field": "critical-current"}},
+    {"id": "kenji-papers-02", "family": "lookup", "query": "silicon anode swlling percent in that paper", "now": "2026-02-18T08:00:00",
+     "expect": {"file": "silicon-paper", "field": "swelling"}},
+    {"id": "kenji-papers-03", "family": "activity", "query": "the paper i opened last night", "now": "2026-02-18T08:00:00",
+     "reason": "The only open event between 18:00 on 17 Feb and 08:00 on 18 Feb is the dendrite paper at 22:40.",
+     "expect": {"file": "dendrite-paper"}},
+    {"id": "kenji-papers-04", "family": "none", "query": "the sodium cathode paper oyelaran wrote", "now": "2026-02-18T08:00:00",
+     "expect": {"none": true}},
+    {"id": "kenji-papers-05", "family": "vague", "query": "the sei one", "now": "2026-02-18T08:00:00",
+     "reason": "The SEI survey has no event. The other papers in Papers have open or download events, and the query names only the SEI file.",
+     "expect": {"file": "sei-survey"}},
+    {"id": "kenji-papers-06", "family": "lookup", "verb": "open", "query": "open the nickel cathode cracking paper", "now": "2026-02-18T08:00:00",
+     "expect": {"file": "nmc-paper"}}
+  ]
+}

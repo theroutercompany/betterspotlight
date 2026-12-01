@@ -1,0 +1,30 @@
+{
+  "pack": "90-from-memory",
+  "cases": [
+    {"id": "ravi-01-timeout-m", "pair": "ravi-01-timeout", "family": "lookup", "query": "query time limt database connection settings regular project", "now": "2025-11-26T10:00:00", "expect": {"file": "01-pipelines-main:toml", "field": "statement-timeout"}},
+    {"id": "ravi-01-verb-open-m", "pair": "ravi-01-verb-open", "family": "lookup", "query": "open script that reloads missed feed days regular project", "now": "2025-11-26T10:00:00", "expect": {"file": "01-pipelines-main:backfill"}},
+    {"id": "ravi-01-what-retry-m", "pair": "ravi-01-what-retry", "family": "lookup", "query": "how many retries loads regular project", "now": "2025-11-26T10:00:00", "expect": {"file": "01-pipelines-main:yaml", "field": "retry-limit"}},
+    {"id": "ravi-01-where-retry-m", "pair": "ravi-01-where-retry", "family": "lookup", "query": "config file max retries for loads regular project", "now": "2025-11-26T10:00:00", "expect": {"file": "01-pipelines-main:yaml"}},
+    {"id": "ravi-02-timeout-spelled-m", "pair": "ravi-02-timeout-spelled", "family": "lookup", "query": "query time limit in patch copy db connection", "now": "2025-11-28T07:00:00", "expect": {"file": "02-pipelines-hotfix:toml", "field": "statement-timeout"}},
+    {"id": "ravi-02-verb-run-m", "pair": "ravi-02-verb-run", "family": "lookup", "query": "run script to refill trip gaps in patch copy", "now": "2025-11-28T07:00:00", "expect": {"file": "02-pipelines-hotfix:backfill"}},
+    {"id": "ravi-02-what-retry-m", "pair": "ravi-02-what-retry", "family": "lookup", "query": "retry count in patch copy config", "now": "2025-11-28T07:00:00", "expect": {"file": "02-pipelines-hotfix:yaml", "field": "retry-limit"}},
+    {"id": "ravi-02-where-retry-m", "pair": "ravi-02-where-retry", "family": "lookup", "query": "which config file sets retry count in patch copy", "now": "2025-11-28T07:00:00", "expect": {"file": "02-pipelines-hotfix:yaml"}},
+    {"id": "ravi-02-window-m", "pair": "ravi-02-window", "family": "lookup", "query": "look-back days in patch copy feed config", "now": "2025-11-28T07:00:00", "expect": {"file": "02-pipelines-hotfix:settings", "field": "feed-window"}},
+    {"id": "ravi-03-schema-cols-m", "pair": "ravi-03-schema-cols", "family": "lookup", "query": "field count loader expected for mismatched table", "now": "2025-11-24T09:00:00", "expect": {"file": "03-logs:run-1119", "field": "expected-cols"}},
+    {"id": "ravi-03-schema-file-m", "pair": "ravi-03-schema-file", "family": "lookup", "query": "nightly data job log from last week table didn't line up", "now": "2025-11-24T09:00:00", "expect": {"file": "03-logs:run-1119"}},
+    {"id": "ravi-03-timeout-spelled-m", "pair": "ravi-03-timeout-spelled", "family": "lookup", "query": "which night nightly loder timed out waiting on source", "now": "2025-11-24T09:00:00", "expect": {"file": "03-logs:run-1120"}},
+    {"id": "ravi-03-verb-open-m", "pair": "ravi-03-verb-open", "family": "lookup", "query": "open log from thursday source went quiet", "now": "2025-11-24T09:00:00", "expect": {"file": "03-logs:run-1120"}},
+    {"id": "ravi-04-arrival-m", "pair": "ravi-04-arrival", "family": "lookup", "query": "quarry stop arrival time weekday trip", "now": "2025-11-20T10:00:00", "expect": {"file": "04-databases:timetable", "field": "quarry-arrival"}},
+    {"id": "ravi-04-spelling-m", "pair": "ravi-04-spelling", "family": "lookup", "query": "open the stop times database from the feed download", "now": "2025-11-20T10:00:00", "expect": {"file": "04-databases:timetable"}},
+    {"id": "ravi-04-verb-open-m", "pair": "ravi-04-verb-open", "family": "lookup", "query": "open price database in feeds folder", "now": "2025-11-20T10:00:00", "expect": {"file": "04-databases:fares"}},
+    {"id": "ravi-04-zone-m", "pair": "ravi-04-zone", "family": "lookup", "query": "zone code for the harbuor stop", "now": "2025-11-20T10:00:00", "expect": {"file": "04-databases:stops", "field": "harbour-zone"}},
+    {"id": "ravi-05-ferry-zone-m", "pair": "ravi-05-ferry-zone", "family": "lookup", "query": "ferry terminal zone in test list", "now": "2025-11-24T12:00:00", "expect": {"file": "05-samples:stops-csv", "field": "ferry-zone"}},
+    {"id": "ravi-05-name-max-m", "pair": "ravi-05-name-max", "family": "lookup", "query": "stop name character limit in schema", "now": "2025-11-24T12:00:00", "expect": {"file": "05-samples:record", "field": "name-max"}},
+    {"id": "ravi-05-spelling-m", "pair": "ravi-05-spelling", "family": "lookup", "query": "fast service day pass price", "now": "2025-11-24T12:00:00", "expect": {"file": "05-samples:rates", "field": "express-day-pass"}},
+    {"id": "ravi-06-oncall-spelled-m", "pair": "ravi-06-oncall-spelled", "family": "lookup", "query": "who covers fare side on call this quarter", "now": "2025-11-10T09:00:00", "expect": {"file": "06-incidents:rota"}},
+    {"id": "ravi-06-pager-m", "pair": "ravi-06-pager", "family": "lookup", "query": "weekend pager handvoer time", "now": "2025-11-10T09:00:00", "expect": {"file": "06-incidents:handoff"}},
+    {"id": "ravi-07-cert-spelled-m", "pair": "ravi-07-cert-spelled", "family": "lookup", "query": "data quality course certificate score percentage", "now": "2025-12-02T09:00:00", "expect": {"file": "07-admin:cert", "field": "score"}},
+    {"id": "ravi-07-invoice-m", "pair": "ravi-07-invoice", "family": "lookup", "query": "cloud hosting bill reference number november", "now": "2025-12-02T09:00:00", "expect": {"file": "07-admin:nov-hosting", "field": "meta:Invoice"}},
+    {"id": "ravi-07-notice-m", "pair": "ravi-07-notice", "family": "lookup", "query": "cloud hosting contract notice period", "now": "2025-12-02T09:00:00", "expect": {"file": "07-admin:contract", "field": "notice-days"}}
+  ]
+}

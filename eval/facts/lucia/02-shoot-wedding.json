@@ -1,0 +1,35 @@
+{
+  "pack": "02-shoot-wedding",
+  "files": [
+    {"id": "wed-raw-5102", "path": "Pictures/Sessions/2025-05-17/_DSC5102.cr3", "mtime": "2025-05-17T14:20:05", "kind": "binary", "size": 16040, "strings": ["EF 24-70mm f/2.8L"]},
+    {"id": "wed-raw-5133", "path": "Pictures/Sessions/2025-05-17/_DSC5133.cr3", "mtime": "2025-05-17T15:44:30", "kind": "binary", "size": 15880, "strings": ["EOS R6 Mark II"]},
+    {"id": "wed-psd", "path": "Pictures/Sessions/2025-05-17/IMG_0301.psd", "mtime": "2025-05-19T09:12:00", "kind": "binary", "size": 18300, "strings": ["Oyelaran"]},
+    {"id": "wed-jpg", "path": "Pictures/Sessions/2025-05-17/IMG_0302.jpg", "mtime": "2025-05-19T11:40:00", "kind": "binary", "size": 6510, "strings": ["Mireille Oyelaran"]},
+    {"id": "wed-sidecar", "path": "Pictures/Sessions/2025-05-17/sidecar-export.json", "mtime": "2025-05-17T22:05:00", "kind": "json",
+     "content": {"body": "Canon EOS R6 Mark II", "iso_ceiling": 6400, "ceremony_iso": 3200, "white_balance": "shade"},
+     "facts": {"ceremony-iso": "3200"}},
+    {"id": "wed-run-of-day", "path": "Pictures/Sessions/2025-05-17/run-of-day.txt", "mtime": "2025-05-16T19:00:00", "kind": "text",
+     "content": "09:30 bride getting ready, Ashcombe Hall\n14:00 ceremony, garden side\n16:30 portraits by the lake\n19:00 first dance\n"},
+    {"id": "wed-crew-brief", "path": "Pictures/Sessions/2025-05-17/crew-brief.md", "mtime": "2025-05-16T19:20:00", "kind": "doc",
+     "title": "Crew brief: Oyelaran wedding",
+     "sections": [{"heading": "Arrival", "body": "Load-in from the east gate. Keep the second body on the tripod by the garden door."},
+                  {"heading": "Contacts", "body": "Planner Hester, mobile on the back of the card."}]}
+  ],
+  "events": [
+    {"t": "2025-05-19T09:12:00", "action": "edit", "app": "Grade", "file": "wed-psd"},
+    {"t": "2025-05-19T11:40:00", "action": "print", "app": "Preview", "file": "wed-jpg"}
+  ],
+  "cases": [
+    {"id": "lucia-wed-lens", "family": "lookup", "query": "which zoom lense did i use for the vows", "now": "2025-05-20T09:00:00",
+     "expect": {"file": "wed-raw-5102", "field": "string:EF 24-70mm f/2.8L"}},
+    {"id": "lucia-wed-iso", "family": "lookup", "query": "what iso did the ceremony use", "now": "2025-05-20T09:00:00",
+     "expect": {"file": "wed-sidecar", "field": "ceremony-iso"}},
+    {"id": "lucia-wed-tie-raw", "family": "tie", "query": "a raw from the wedding", "now": "2025-05-20T09:00:00",
+     "expect": {"any_of": ["wed-raw-5102", "wed-raw-5133"]}},
+    {"id": "lucia-wed-none-june", "family": "none", "query": "wedding photos from the ceremony in june", "now": "2025-07-02T10:00:00",
+     "expect": {"none": true}},
+    {"id": "lucia-wed-print-monday", "family": "activity", "query": "the file i printed on monday", "now": "2025-05-19T18:00:00",
+     "reason": "The only print event on Monday 19 May, at 11:40, names IMG_0302.jpg. The only earlier print event in the home is on a Thursday in April.",
+     "expect": {"file": "wed-jpg"}}
+  ]
+}

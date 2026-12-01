@@ -1,0 +1,65 @@
+{
+  "pack": "05-contracts",
+  "files": [
+    {"id": "licence", "path": "Documents/Contracts/0e7a19c4.pdf", "mtime": "2025-09-22T11:00:00", "kind": "doc",
+     "title": "Image licence agreement: Halden and Pryce Wines",
+     "pages": 30,
+     "filler": [
+       "The licensor grants the licensee a non-exclusive right to use the licensed images as set out in this agreement.",
+       "Each party shall keep the other informed of any change to contact details, billing address or company registration.",
+       "Nothing in this agreement transfers ownership of copyright in the images, which remains with the licensor at all times.",
+       "Images may not be altered beyond colour correction, cropping and retouching without written consent from the licensor.",
+       "Any dispute arising under this agreement shall first be referred to mediation before any court proceedings are started."
+     ],
+     "sections": [
+       {"heading": "Parties", "body": "Licensor: Lucia Brennan-Akintola. Licensee: Halden and Pryce Wines Ltd."},
+       {"heading": "Licence period", "body": "The licence period is 1 October 2025 to 30 September 2026 for web and print use.", "at": 0.7},
+       {"heading": "Fees", "body": "Fees are invoiced on signature."}
+     ],
+     "facts": {"licence-period": "1 October 2025 to 30 September 2026"}},
+    {"id": "release-dancer", "path": "Documents/Contracts/a4c8f1d2.pdf", "mtime": "2025-08-09T21:00:00", "kind": "doc",
+     "title": "Model release",
+     "sections": [
+       {"heading": "Model", "body": "Model: Marisol Vance. Shoot date: 9 August 2025. Studio: Corvin Dance Studio."},
+       {"heading": "Terms", "body": "The model permits publication of the images in print and online."},
+       {"heading": "Reference", "body": "Release reference MR-0917."}
+     ],
+     "facts": {"release-ref": "MR-0917"}},
+    {"id": "release-vineyard", "path": "Documents/Contracts/5f0b77ca.pdf", "mtime": "2025-09-14T19:30:00", "kind": "doc",
+     "title": "Model release",
+     "sections": [
+       {"heading": "Model", "body": "Model: Tessa Ruiz. Shoot date: 14 September 2025. Location: Halden and Pryce vineyard."},
+       {"heading": "Terms", "body": "The model permits publication of the images in print and online."},
+       {"heading": "Reference", "body": "Release reference MR-0922."}
+     ],
+     "facts": {"model-name": "Tessa Ruiz"}},
+    {"id": "venue", "path": "Documents/Contracts/scan_0042.pdf", "mtime": "2025-02-11T09:40:00", "kind": "doc",
+     "title": "Venue agreement: Ashcombe Hall",
+     "sections": [
+       {"heading": "Booking", "body": "Date of booking: 17 May 2025, full day, Ashcombe Hall, Millbrook Lane."},
+       {"heading": "Access", "body": "Load-in opens at 9 am through the east gate."}
+     ],
+     "facts": {"venue-date": "17 May 2025"}},
+    {"id": "mail-licence-copy", "path": "Mail/attachments/0a6c51e9.md", "mtime": "2025-09-23T08:15:00", "kind": "doc",
+     "title": "Your signed licence copy",
+     "sections": [{"heading": "Reference", "body": "Contract reference HP-2025-07, attached as signed."}],
+     "facts": {"licence-ref": "HP-2025-07"}},
+    {"id": "note-send-copy", "path": "Downloads/e3b9.txt", "mtime": "2025-09-24T16:00:00", "kind": "text",
+     "content": "Send the signed licence copy to the vineyard by Friday.\n"}
+  ],
+  "events": [],
+  "cases": [
+    {"id": "lucia-con-licence", "family": "lookup", "query": "how long the licnce runs on the vineyard pictures", "now": "2025-10-01T09:00:00",
+     "expect": {"file": "licence", "field": "licence-period"}},
+    {"id": "lucia-con-dancer-release", "family": "lookup", "query": "model release for the dancer", "now": "2025-08-20T09:00:00",
+     "expect": {"file": "release-dancer"}},
+    {"id": "lucia-con-tie-release", "family": "tie", "query": "a model release i got signed", "now": "2025-10-01T09:00:00",
+     "expect": {"any_of": ["release-dancer", "release-vineyard"]}},
+    {"id": "lucia-con-none-nov", "family": "none", "query": "model release for the dancer in november", "now": "2025-11-10T09:00:00",
+     "expect": {"none": true}},
+    {"id": "lucia-con-venue-date", "family": "lookup", "query": "what day the ashcombe hall booking was for", "now": "2025-06-01T09:00:00",
+     "expect": {"file": "venue", "field": "venue-date"}},
+    {"id": "lucia-con-model", "family": "lookup", "query": "who was the model at the vineyard tasting", "now": "2025-10-01T09:00:00",
+     "expect": {"file": "release-vineyard", "field": "model-name"}}
+  ]
+}

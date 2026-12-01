@@ -1,0 +1,30 @@
+{
+  "pack": "90-from-memory",
+  "cases": [
+    {"id": "ilya-am-01-m", "pair": "ilya-am-01", "family": "lookup", "query": "audio mixer queue object function that empties at end", "now": "2026-11-30T08:00:00", "expect": {"file": "02-worktree-b:am-obj", "field": "string:am_ring_flush_tail"}},
+    {"id": "ilya-am-02-m", "pair": "ilya-am-02", "family": "lookup", "query": "what chunk size does my audio glitch python script use", "now": "2026-11-30T08:00:00", "expect": {"file": "02-worktree-b:am-probe", "field": "am-probe-samples"}},
+    {"id": "ilya-am-06-m", "pair": "ilya-am-06", "family": "lookup", "query": "full path to clang-format format on save audio", "now": "2026-11-30T08:00:00", "expect": {"file": "02-worktree-b:am-settings", "field": "am-clang-format"}},
+    {"id": "ilya-bd-04-m", "pair": "ilya-bd-04", "family": "lookup", "query": "open shadow rework trial disk image last thursday", "now": "2026-11-30T08:30:00", "expect": {"file": "04-builds-this-week:sf-dmg"}},
+    {"id": "ilya-dn-01-m", "pair": "ilya-dn-01", "family": "lookup", "query": "memory amount decoded scene data cache agreed", "now": "2026-11-30T08:00:00", "expect": {"file": "06-docs-notes:dn-streaming", "field": "streaming-cache-size"}},
+    {"id": "ilya-dn-02-m", "pair": "ilya-dn-02", "family": "lookup", "query": "byte boundary chunk header padding spec pdf", "now": "2026-11-30T08:00:00", "expect": {"file": "06-docs-notes:dn-spec", "field": "scene-align"}},
+    {"id": "ilya-dn-03-m", "pair": "ilya-dn-03", "family": "lookup", "query": "reference on handwritten sheet email race bug shader", "now": "2026-11-30T08:00:00", "expect": {"file": "06-docs-notes:dn-scan", "field": "scan-ticket"}},
+    {"id": "ilya-ma-01-m", "pair": "ilya-ma-01", "family": "lookup", "query": "how much did i pay for the graphics card receipt", "now": "2026-11-30T08:00:00", "expect": {"file": "08-money-admin:ma-gpu", "field": "total"}},
+    {"id": "ilya-ma-02-m", "pair": "ilya-ma-02", "family": "lookup", "query": "order reference on radiator kit invoice", "now": "2026-11-30T08:00:00", "expect": {"file": "08-money-admin:ma-cooling", "field": "meta:Order no"}},
+    {"id": "ilya-ma-05-m", "pair": "ilya-ma-05", "family": "lookup", "query": "how many days notice to landlord rental agreement", "now": "2026-11-30T08:00:00", "expect": {"file": "08-money-admin:ma-lease", "field": "lease-notice"}},
+    {"id": "ilya-ma-06-m", "pair": "ilya-ma-06", "family": "lookup", "query": "total paid conferance ticket plus workshop", "now": "2026-11-30T08:00:00", "expect": {"file": "08-money-admin:ma-conf", "field": "total"}},
+    {"id": "ilya-rp-01-m", "pair": "ilya-rp-01", "family": "lookup", "query": "compiled function name that sorts render pass order", "now": "2026-11-30T08:00:00", "expect": {"file": "01-worktree-a:rp-obj", "field": "string:rp_graph_compile_v2"}},
+    {"id": "ilya-rp-02-m", "pair": "ilya-rp-02", "family": "lookup", "query": "linux debug build folder render project presets", "now": "2026-11-30T08:00:00", "expect": {"file": "01-worktree-a:rp-presets", "field": "rp-linux-debug-dir"}},
+    {"id": "ilya-rp-03-m", "pair": "ilya-rp-03", "family": "lookup", "query": "what flag did i set for clangd in render project preferences", "now": "2026-11-30T08:00:00", "expect": {"file": "01-worktree-a:rp-editor-settings", "field": "rp-clangd-query"}},
+    {"id": "ilya-tl-01-m", "pair": "ilya-tl-01", "family": "lookup", "query": "machine name in the tag release workflow file", "now": "2026-11-30T08:00:00", "expect": {"file": "07-tools-config:tl-gh-release", "field": "ci-runner-os"}},
+    {"id": "ilya-tl-02-m", "pair": "ilya-tl-02", "family": "lookup", "query": "extra switch debugger demo scene launch config", "now": "2026-11-30T08:00:00", "expect": {"file": "07-tools-config:tl-launch", "field": "launch-demo-args"}},
+    {"id": "ilya-tl-03-m", "pair": "ilya-tl-03", "family": "lookup", "query": "version number in shared scripts package file", "now": "2026-11-30T08:00:00", "expect": {"file": "07-tools-config:tl-tooling", "field": "tooling-version"}},
+    {"id": "ilya-tl-04-m", "pair": "ilya-tl-04", "family": "lookup", "query": "run the game art prep script again", "now": "2026-11-30T08:00:00", "expect": {"file": "07-tools-config:tl-cook"}},
+    {"id": "ilya-tp-01-m", "pair": "ilya-tp-01", "family": "lookup", "query": "error code texure packer mac compressed texture failed", "now": "2026-11-30T08:00:00", "expect": {"file": "05-logs-caches:tp-log-mac", "field": "tp-mac-error-code"}},
+    {"id": "ilya-tp-02-m", "pair": "ilya-tp-02", "family": "lookup", "query": "fingerprint for base colour texture artifacts db", "now": "2026-11-30T08:00:00", "expect": {"file": "05-logs-caches:tp-cache", "field": "tp-cache-hash"}},
+    {"id": "ilya-tp-03-m", "pair": "ilya-tp-03", "family": "lookup", "query": "fault type latest crash texture packer console", "now": "2026-11-30T08:00:00", "expect": {"file": "05-logs-caches:tp-crash", "field": "tp-crash-signal"}},
+    {"id": "ilya-tp-04-m", "pair": "ilya-tp-04", "family": "lookup", "query": "include option texture format headers mac build", "now": "2026-11-30T08:00:00", "expect": {"file": "05-logs-caches:tp-compile-db", "field": "tp-ktx-include"}},
+    {"id": "ilya-vk-01-m", "pair": "ilya-vk-01", "family": "lookup", "query": "object function that rebuilds presentation buffers after resize", "now": "2026-11-30T08:00:00", "expect": {"file": "03-worktree-c:vk-obj", "field": "string:vk_swap_recreate_chain"}},
+    {"id": "ilya-vk-02-m", "pair": "ilya-vk-02", "family": "lookup", "query": "vulakn validation layer name build presets", "now": "2026-11-30T08:00:00", "expect": {"file": "03-worktree-c:vk-presets", "field": "vk-validation-layer"}},
+    {"id": "ilya-vk-03-m", "pair": "ilya-vk-03", "family": "lookup", "query": "clangd build data folder option vulkan port", "now": "2026-11-30T08:00:00", "expect": {"file": "03-worktree-c:vk-settings", "field": "vk-clangd-index"}}
+  ]
+}

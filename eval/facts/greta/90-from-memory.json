@@ -1,0 +1,24 @@
+{
+  "pack": "90-from-memory",
+  "cases": [
+    {"id": "greta-car-03-m", "pair": "greta-car-03", "family": "lookup", "query": "washing machine cover end date", "now": "2026-01-15T09:00:00", "expect": {"file": "05-car-home:warranty", "field": "wm-cover-end"}},
+    {"id": "greta-car-04-m", "pair": "greta-car-04", "family": "lookup", "query": "most economicl wash setting name manual", "now": "2026-01-15T09:00:00", "expect": {"file": "05-car-home:manual", "field": "dish-programme"}},
+    {"id": "greta-car-06-m", "pair": "greta-car-06", "family": "lookup", "query": "order reference kitchen appliance shop receipt", "now": "2026-01-15T09:00:00", "expect": {"file": "05-car-home:dish-receipt", "field": "meta:Order number"}},
+    {"id": "greta-ins-01-m", "pair": "greta-ins-01", "family": "lookup", "query": "car cover policy schedule reference", "now": "2026-02-20T09:00:00", "expect": {"file": "04-insurance:car-policy", "field": "car-policy-number"}},
+    {"id": "greta-ins-02-m", "pair": "greta-ins-02", "family": "lookup", "query": "home policy excess per claim", "now": "2026-02-20T09:00:00", "expect": {"file": "04-insurance:home-policy", "field": "home-excess"}},
+    {"id": "greta-ins-03-m", "pair": "greta-ins-03", "family": "lookup", "query": "insurer water damage claim reference number", "now": "2026-01-20T10:00:00", "expect": {"file": "04-insurance:claim-letter", "field": "kitchen-claim-ref"}},
+    {"id": "greta-med-02-m", "pair": "greta-med-02", "family": "lookup", "query": "what do i owe clinic tomas december", "now": "2026-01-05T09:00:00", "expect": {"file": "03-medical:clinic-tomas", "field": "total"}},
+    {"id": "greta-med-03-m", "pair": "greta-med-03", "family": "lookup", "query": "code for the measles jab mateo clinic", "now": "2026-02-01T10:00:00", "expect": {"file": "03-medical:vacc-record", "field": "mmr-batch"}},
+    {"id": "greta-school-02-m", "pair": "greta-school-02", "family": "lookup", "query": "what day is the teachers meeting in the school letter", "now": "2025-11-01T12:00:00", "expect": {"file": "06-school:school-letter", "field": "parents-evening-date"}},
+    {"id": "greta-tax-04-m", "pair": "greta-tax-04", "family": "lookup", "query": "reference number for last summer tax return", "now": "2026-02-01T09:00:00", "expect": {"file": "07-tax-bank:tax-2024", "field": "tax-2024-ref"}},
+    {"id": "greta-tax-05-m", "pair": "greta-tax-05", "family": "lookup", "query": "how much went out for electricity in november", "now": "2026-02-01T09:00:00", "expect": {"file": "07-tax-bank:bank-a", "field": "northvale-nov-debit"}},
+    {"id": "greta-util-01-m", "pair": "greta-util-01", "family": "lookup", "query": "how much do i owe power bill arrived early december", "now": "2026-01-12T10:00:00", "expect": {"file": "01-utilities:el-nov", "field": "total"}},
+    {"id": "greta-util-04-m", "pair": "greta-util-04", "family": "lookup", "query": "open power bill scanned in october", "now": "2025-11-01T12:00:00", "expect": {"file": "01-utilities:el-sep"}},
+    {"id": "greta-util-05-m", "pair": "greta-util-05", "family": "lookup", "query": "total i have to pay power bill last week", "now": "2026-02-10T10:00:00", "expect": {"file": "01-utilities:el-jan", "field": "total"}},
+    {"id": "greta-water-01-m", "pair": "greta-water-01", "family": "lookup", "query": "open water bill for the summer months", "now": "2025-11-20T09:00:00", "expect": {"file": "02-water-internet:water-oct"}},
+    {"id": "greta-water-02-m", "pair": "greta-water-02", "family": "lookup", "query": "how much to pay watter bill winter", "now": "2026-02-02T10:00:00", "expect": {"file": "02-water-internet:water-jan", "field": "total"}},
+    {"id": "greta-water-03-m", "pair": "greta-water-03", "family": "lookup", "query": "which month was the internet late payment penalty", "now": "2025-12-03T10:00:00", "expect": {"file": "02-water-internet:net-nov", "field": "meta:Billing period"}},
+    {"id": "greta-week-04-m", "pair": "greta-week-04", "family": "lookup", "query": "print the kids travel renewl list", "now": "2026-11-28T18:00:00", "expect": {"file": "08-this-week:passport"}},
+    {"id": "greta-week-05-m", "pair": "greta-week-05", "family": "lookup", "query": "garden building estimate price", "now": "2026-11-28T18:00:00", "expect": {"file": "08-this-week:shed-quote", "field": "shed-price"}}
+  ]
+}
